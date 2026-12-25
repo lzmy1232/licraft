@@ -628,3 +628,15 @@ html.intro .menu-btns .mc-btn{animation-duration:.25s!important}
 .menu-btns .mc-btn-primary{min-height:62px!important;font-size:18px!important}
 /* 320矮屏不超高 */
 @media(max-width:340px){.logo{font-size:54px!important}.menu{gap:10px!important}}
+
+/* v137 overnight critic fixes */
+.splash,#splash{line-height:1.1!important;padding:2px 8px!important;font-size:clamp(13px,1.6vw,16px)!important;bottom:-30px!important;animation:splash-pulse 2.8s ease-in-out infinite!important}
+@keyframes splash-pulse{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(-5deg) scale(1.04)}}
+.menu-btns .mc-btn-main{min-height:62px!important;font-size:18px!important}
+@media(max-width:430px){.menu-btns .mc-btn-main{min-height:56px!important;font-size:16px!important}.topbar .icon-btn{width:64px!important;min-width:64px;height:52px!important;min-height:52px!important}.icon-label{font-size:12.5px!important;white-space:nowrap}}
+.hero-text::before{background:radial-gradient(closest-side,rgba(4,24,36,.72),rgba(4,24,36,.42) 62%,rgba(4,24,36,.12) 88%,transparent 100%)!important}
+html{scroll-padding-bottom:120px}
+@media(max-height:640px){.menu{padding-top:64px!important;padding-bottom:40px!important}.menu-corner{display:none!important}.hero-text{margin-top:36px!important}}
+@media(max-height:500px){.hero-line{display:block!important;font-size:12.5px!important}.splash{display:block!important;font-size:11px!important}}
+@media(hover:none){.inv-slot:hover{box-shadow:none}}
+.profile-row .text-link{align-self:center}
