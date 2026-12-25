@@ -498,3 +498,9 @@ html.intro .menu-inner,html.intro .topbar{pointer-events:auto!important}
   .splash,#splash{right:-30px;bottom:-12px}
   .hero-text{margin-top:36px!important}
 }
+/* v127 overnight: readability, mobile rhythm, calmer splash */
+.hero-text::before{background:radial-gradient(ellipse 68% 72% at 50% 50%,rgba(3,24,36,.62) 0%,rgba(3,24,36,.38) 55%,rgba(3,24,36,0) 80%)}
+.hero-line{font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+.splash,#splash{right:-64px;bottom:-26px}
+#splash{animation-duration:3.2s}
+@media(max-width:760px){.menu-inner{justify-content:center!important;padding-top:8vh}.logo-wrap{margin-bottom:0!important;padding-top:0}.hero-text{margin-top:48px}.splash,#splash{right:-18px;bottom:-24px}}
