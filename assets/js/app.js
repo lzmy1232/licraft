@@ -118,12 +118,7 @@ async function setDusk(on,persist){
   labelDusk.textContent=on?"白天":"黄昏";
   if(persist)safeSet("licraft-dusk",on?"1":"0");
 }
-/* Save-Data 不预加载；hover 预载改 idle 门控，共享 promise */
-if(!saveData&&!(navigator.connection&&/(2g|3g)/.test(navigator.connection.effectiveType||""))){
-  const btnD=document.querySelector("#btn-daynight");let hovT=0;
-  if(btnD){btnD.addEventListener("pointerenter",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},1200)});
-    btnD.addEventListener("pointerleave",()=>clearTimeout(hovT));}
-}
+/* v160: 取消 hover 预载黄昏图，停留读标签不再白下载 */
 btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
 if(root.classList.contains("dusk-pending")&&!(saveData&&!root.classList.contains("dusk-from-query"))){
   /* ?dusk 只是本次预览，不落盘；Save-Data 不自动恢复黄昏图 */
@@ -221,6 +216,8 @@ function focusAfterScroll(t,detail){
   focusFinish=()=>{if(done)return;done=true;removeEventListener("scrollend",focusFinish);focusFinish=null;land()};
   addEventListener("scrollend",focusFinish,{once:true});
   focusTimer=setTimeout(focusFinish,900); /* scrollend 不支持时兜底 */
+  const cancel=()=>{if(done)return;done=true;clearTimeout(focusTimer);removeEventListener("scrollend",focusFinish);focusFinish=null};
+  addEventListener("keydown",cancel,{once:true});addEventListener("pointerdown",cancel,{once:true,passive:true});
 }
 /* 锚点统一落焦：快捷栏/主菜单/跳过链接/回顶都走同一路 */
 document.addEventListener("click",e=>{
@@ -326,8 +323,7 @@ function drawSea(){
     const rawX=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
     const x=Math.min(rawX,seaW*W-12);
     /* 量化闪烁:3档硬切,方块簇拼焦散,不用柔光椭圆 */
-    const tw=Math.floor((.5+.5*Math.sin(t*b.sp*2+b.ph*2))*3)/2;
-    if(tw<=0)continue;
+    const tw=.25+.75*(.5+.5*Math.sin(t*b.sp*2+b.ph*2));
     const u=1+Math.round(b.d*2); /* 方块边长2-5 */
     const n=2+Math.round(b.d*3);
     ctx.globalAlpha=(dusk?.28:.38)*(.3+b.d*.7)*tw;
@@ -350,10 +346,10 @@ function frame(now){
   if(coarse){tx=0;ty=0}
   const k=1-Math.exp(-dt*5.5);
   cx+=(tx-cx)*k;cy+=(ty-cy)*k;
-  const pan=Math.sin(panoTime/26*Math.PI*2)*42; /* 75s 全景慢移，全程 56px */
+  const pan=Math.sin(panoTime/64*Math.PI*2)*24; /* v160: 64s 全景慢移，振幅 24px */
   bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
   /* 内容静止，只动背景，按钮不漂移 */
-  if(cv)cv.style.transform="translateX("+(pan+cx*-18).toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
+  if(cv)cv.style.transform="translateX("+((pan+cx*-18)*.55).toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
@@ -383,7 +379,7 @@ new IntersectionObserver(es=>es.forEach(en=>{
   heroVisible=en.isIntersecting;
   root.classList.toggle("hero-off",!heroVisible); /* 离屏暂停 splash/peek 动画并释放 will-change */
   if(heroVisible)startLoop();else stopLoop();
-}),{threshold:.25}).observe($(".menu"));
+}),{threshold:0}).observe($(".menu"));
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden)stopLoop();else startLoop();
 });
