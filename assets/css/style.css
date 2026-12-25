@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=150") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=152") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -802,3 +802,23 @@ body.motion-off .splash{animation:none!important}
 .chunk-load{grid-template-columns:repeat(8,1fr)!important;grid-auto-rows:1fr!important;height:100%!important}
 .sea-canvas{opacity:.75}
 @media(max-width:640px){.menu{padding-bottom:12vh!important}.corner-br{display:none!important}}
+
+/* v152 critic fixes: undo v151 regressions, sea above overlay, print readable */
+.hud:not(.show){visibility:visible!important}
+.hud:not(.show):not(:focus-within){opacity:0;pointer-events:none}
+.hud:focus-within{opacity:1!important;pointer-events:auto}
+.hud.show.idle{opacity:.62!important}
+.hud.show.idle:hover,.hud.show.idle:focus-within{opacity:1!important}
+.hero-text::before{opacity:.82!important}
+.logo-sub,.hero-line{background:transparent;box-shadow:none;padding:0;display:block;text-shadow:2px 2px 0 rgba(0,0,0,.75),-1px 0 0 rgba(0,0,0,.55),1px 0 0 rgba(0,0,0,.55),0 -1px 0 rgba(0,0,0,.55)}
+.logo span{text-shadow:none!important}
+.splash{background:rgba(20,28,18,.62)!important;box-shadow:0 0 0 2px rgba(0,0,0,.55)!important;padding:.18em .45em;animation:splash-pulse 2.8s ease-in-out infinite!important}
+html.intro .splash{animation:splash-in .4s cubic-bezier(.2,1.4,.3,1) .35s both,splash-pulse 2.8s ease-in-out .8s infinite!important}
+html[data-motion="off"] .splash,html.no-motion .splash{animation:none!important;transform:rotate(-5deg)}
+.sea-canvas{z-index:3!important;opacity:.9}
+.menu-overlay{z-index:2!important}
+.chunk-load{z-index:4}.fx-canvas,#fx-canvas{z-index:5!important}
+@media(max-width:640px){.menu{padding-bottom:6vh!important}.menu-corner-r{display:none!important}}
+@media(max-width:380px){.mc-btn{font-size:12.5px}}
+@media(orientation:portrait){.chunk-load{grid-template-columns:repeat(4,1fr)!important}}
+@media print{.logo-sub,.hero-line,.splash{background:none!important;box-shadow:none!important;color:#000!important;text-shadow:none!important}.skill-group>h3,.p-name span{color:#000!important}}
