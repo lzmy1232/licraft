@@ -63,7 +63,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=124">
+<link rel="stylesheet" href="assets/css/style.css?v=125">
 </head>
 <body>
 <a class="skip" href="#profile">跳到个人档案</a>
@@ -120,6 +120,7 @@
       <span class="icon-label">GitHub</span>
     </a>
   </nav>
+  <p class="sr-only" id="live-status" aria-live="polite"></p>
 
   <div class="menu-inner" id="menu-inner">
     <div class="logo-wrap">
@@ -127,19 +128,19 @@
       <p class="splash" id="splash" aria-hidden="true">方块世界，认真做后端</p>
     </div>
     <div class="hero-text">
-      <p class="logo-sub"><span class="nw">后端 / 大模型应用开发</span> · <span class="nw">湖南涉外经济学院本科 2027 届</span></p>
+      <p class="logo-sub"><span class="nw">后端 / 大模型应用开发 · 长沙</span> · <span class="nw">湖南涉外经济学院本科 2027 届</span></p>
       <p class="hero-line">正在学习用 Python / FastAPI 做后端，<br>练习 RAG / Agent / LangGraph 应用。</p>
     </div>
 
     <nav class="menu-btns" aria-label="主菜单">
-      <a class="mc-btn mc-btn-main" href="assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载简历 PDF</a>
-      <a class="mc-btn" href="resume.html">查看简历</a>
-      <a class="mc-btn mc-btn-ghost" href="#profile">进入世界 <span aria-hidden="true">→</span></a>
+      <a class="mc-btn mc-btn-main" href="assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载简历 PDF（公开版）</a>
+      <a class="mc-btn" href="resume.html">在线简历</a>
+      <a class="mc-btn mc-btn-ghost" href="#profile">查看档案与项目 <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 
   <p class="menu-corner menu-corner-l" aria-hidden="true">LiCraft</p>
-  <p class="menu-corner menu-corner-r" aria-hidden="true">向下滚动 ↓</p>
+  <a class="menu-corner menu-corner-r" href="#profile">向下滚动 ↓</a>
 </header>
 
 <main class="world" id="world">
@@ -196,10 +197,10 @@
           <div><dt>目标</dt><dd>做一个招聘方能快速看清姓名、方向与简历入口的个人主页。</dd></div>
           <div><dt>约束</dt><dd>纯静态站、无第三方脚本、手机与桌面都要能用、动效可关。</dd></div>
           <div><dt>决策</dt><dd>游戏主菜单式首屏 + 海面焦散 + 黄昏切换 + HUD 快捷栏；纹理程序自绘，不用游戏原始贴图。</dd></div>
-          <div><dt>结果</dt><dd>已部署 GitHub Pages，附在线简历与 PDF 下载，源码公开。</dd></div>
-          <div><dt>本人负责</dt><dd>定位、内容取舍与验收标准，确认可公开的信息边界。</dd></div>
-          <div><dt>AI 辅助</dt><dd>代码实现与多轮审查由 AI 辅助完成，本站即 AI 协作产出。</dd></div>
-          <div><dt>能讲清</dt><dd>动效三态（跟随系统 / 开 / 关，含省流量与减动效判定）、Canvas 像素头像逐像素绘制、黄昏双图预载与失败回滚、HUD 阅读进度。</dd></div>
+          <div><dt>结果</dt><dd>已部署 GitHub Pages，附在线简历与 PDF 下载，源码公开；AI 辅助实现，本人负责定位、取舍与验收。</dd></div>
+          
+          
+          
         </dl>
         <p class="chest-links"><a href="#top">回到主菜单</a> · <a href="https://github.com/lzmy1232/licraft" target="_blank" rel="noopener" aria-label="LiCraft 源码仓库（在新窗口打开）">看源码</a></p>
       </div>
@@ -240,7 +241,7 @@
   </nav>
 </div>
 
-<script src="assets/js/app.js?v=124" defer></script>
+<script src="assets/js/app.js?v=125" defer></script>
 <noscript><style>.hud{visibility:visible;position:static;transform:none;margin:20px auto}.topbar{display:none}.chunk-load{display:none}</style></noscript>
 </body>
 </html>
