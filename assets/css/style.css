@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=162") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=163") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -998,3 +998,18 @@ html{scrollbar-color:#14506b #051c28}
 .mc-btn{background:linear-gradient(180deg,#6f6f6f,#565656 45%,#454545)!important}
 @media(forced-colors:active){.bg-wrap,.sea-canvas,.menu-overlay{display:none!important}.menu{background:Canvas!important}.logo{background:Canvas!important;padding:0 12px}}
 .mc-btn-main{background:linear-gradient(180deg,#357a2b,#2e7a26 45%,#1e5c18)!important}
+
+/* v163: 手机HUD压高/太阳入画/石板实心/次按钮压暗/左角去框/splash底衬/按钮错峰 */
+.hero-text{background:rgba(10,34,44,.88)!important}
+.splash{background:rgba(10,24,14,.78)!important}
+.mc-btn{background:linear-gradient(180deg,#5a5a5a,#4c4c4c 45%,#3d3d3d)!important}
+.mc-btn-main{background:linear-gradient(180deg,#357a2b,#2e7a26 45%,#1e5c18)!important}
+.menu-corner-l{background:none!important;border:none!important;box-shadow:none!important;min-height:0!important;padding:4px 2px!important;opacity:.85}
+@media(max-width:760px){
+ .bg-img{object-position:36% 55%!important}
+ .hud .slot{aspect-ratio:auto!important;height:52px!important}
+ .hud-bars{display:none!important}
+ .hud.idle{opacity:.62!important}
+}
+@media(min-width:761px){.bg-img{object-position:18% 55%!important}}
+@media print{.hero-text{background:none!important}}
