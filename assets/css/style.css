@@ -669,3 +669,14 @@ html{scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 @media(max-width:360px){.menu-btns,.btn-row{grid-template-columns:1fr!important}}
 @media(max-height:500px){.hero-line,.splash{display:none!important}}
 @media(max-width:760px){.topbar button{min-width:56px}}
+
+/* v141 overnight */
+html.intro .topbar,html.intro .menu-btns{pointer-events:auto!important}
+.splash{right:-118px!important;bottom:-34px!important}
+@media(max-width:760px){.splash{right:-8px!important;bottom:-44px!important}}
+@media(max-width:360px){.menu-btns{grid-template-columns:1fr 1fr!important}.menu-btns .mc-btn-main{grid-column:1/-1}}
+.hud.idle{opacity:.35!important}
+.hud.idle:hover,.hud.idle:focus-within{opacity:1!important}
+@media(max-height:500px){.hero-line{display:block!important;font-size:12px!important}.splash{display:none!important}}
+.logo{filter:none!important}
+@media(min-width:761px) and (max-width:1023px){.menu-btns{width:560px!important;max-width:90vw}.topbar{height:56px!important}}
