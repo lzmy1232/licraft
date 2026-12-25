@@ -119,9 +119,9 @@ async function setDusk(on,persist){
   if(persist)safeSet("licraft-dusk",on?"1":"0");
 }
 /* Save-Data 不预加载；hover 预载改 idle 门控，共享 promise */
-if(!saveData&&!(navigator.connection&&/2g/.test(navigator.connection.effectiveType||""))){
+if(!saveData&&!(navigator.connection&&/(2g|3g)/.test(navigator.connection.effectiveType||""))){
   const btnD=document.querySelector("#btn-daynight");let hovT=0;
-  if(btnD){btnD.addEventListener("pointerenter",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},1200)});
+  if(btnD){btnD.addEventListener("focus",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},1200)});btnD.addEventListener("pointerenter",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},1200)});
     btnD.addEventListener("pointerleave",()=>clearTimeout(hovT));}
 }
 btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
