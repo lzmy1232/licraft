@@ -22,7 +22,7 @@ function endIntro(){
 if(root.classList.contains("intro")){
   ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>
     addEventListener(ev,endIntro,{once:true,passive:true}));
-  setTimeout(endIntro,980);
+  setTimeout(endIntro,600);
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
 /* ---- splash：固定定位句，随机一条 ---- */
