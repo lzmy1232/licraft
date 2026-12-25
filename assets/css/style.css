@@ -220,15 +220,15 @@ html.intro-fade .menu-inner,html.intro-fade .topbar{animation:intro-fade .28s ea
 .chest-links a{color:#8fd8ff;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
 
 .sign-wrap{position:relative;max-width:1020px;margin:0 auto var(--sp-4)}
-.sign{padding:36px clamp(20px,4vw,42px);text-align:center;color:#241804;
-  background:linear-gradient(180deg,#b8935c,#96733f);border:3px solid #4a3010;
+.sign{padding:36px clamp(20px,4vw,42px);text-align:center;color:#1d1204;
+  background:linear-gradient(180deg,#c9a468,#a87f47);border:3px solid #4a3010;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 rgba(0,0,0,.3)}
 .sign h2{font-family:var(--pixel);font-size:26px;margin-bottom:14px}
 .sign-btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;font-weight:700;
   background:#241804;color:#ffe9b0;border:2px solid #120a01;
   box-shadow:inset 2px 2px 0 rgba(255,255,255,.25),inset -2px -3px 0 rgba(0,0,0,.5)}
 .sign-btn:active{transform:translateY(2px)}
-.sign-sub{margin-top:12px;font-size:13.5px;font-weight:700;color:#241804}
+.sign-sub{margin-top:12px;font-size:13.5px;font-weight:700;color:#1d1204}
 .foot{position:relative;background:#051c28;padding:28px 16px calc(132px + env(safe-area-inset-bottom));
   text-align:center;color:var(--ink-faint);font-size:var(--fs-s)}
 .foot-small{margin:8px auto 0;max-width:1020px;font-size:var(--fs-xs);line-height:1.7}
