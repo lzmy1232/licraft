@@ -14,12 +14,14 @@ const motionOn=()=>!still&&(mode==="on"||(mode==="auto"&&!reducedMQ.matches&&!sa
 
 /* ---- 开屏 0.6s 可跳过 ---- */
 function endIntro(){
+  document.querySelectorAll(".topbar,.menu-btns").forEach(el=>el.removeAttribute("inert"));
   if(root.classList.contains("intro")){
     root.classList.remove("intro");root.classList.add("intro-done");
     try{sessionStorage.setItem("licraft-intro","1")}catch(e){}
   }
 }
 if(root.classList.contains("intro")){
+  document.querySelectorAll(".topbar,.menu-btns").forEach(el=>el.setAttribute("inert",""));
   ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>
     addEventListener(ev,endIntro,{once:true,passive:true}));
   setTimeout(endIntro,900);
@@ -111,7 +113,7 @@ async function setDusk(on,persist){
   syncThemeColor(on);
   if(!motionOn())drawStaticSea(); /* 关动效切黄昏重画静态海 */
   btnDusk.setAttribute("aria-pressed",String(on));
-  btnDusk.setAttribute("aria-label",on?"切换白天模式":"切换黄昏模式");
+  btnDusk.setAttribute("aria-label","黄昏模式");
   btnDusk.title=on?"切换白天模式":"切换黄昏模式";
   labelDusk.textContent=on?"白天":"黄昏";
   if(persist)safeSet("licraft-dusk",on?"1":"0");
@@ -129,7 +131,7 @@ if(root.classList.contains("dusk-pending")&&!(saveData&&!root.classList.contains
 
 /* ---- 动效三态：auto 跟随系统 / on 开（覆盖 Save-Data）/ off 关；still 锁定 ---- */
 const modeLabel={auto:"动效·自动，点击切换为开",on:"动效·开，点击切换为关",off:"动效·关，点击切换为跟随系统"};
-const modeShort={auto:"动效·自动",on:"动效·开",off:"动效·关"}; /* 标签改动效，状态看图标与 aria */
+const modeShort={auto:"自动",on:"开",off:"关"}; /* 标签改动效，状态看图标与 aria */
 function syncMotion(){
   root.dataset.motion=mode;
   root.classList.toggle("no-motion",!motionOn());
@@ -137,7 +139,7 @@ function syncMotion(){
     btnMotion.setAttribute("aria-label","动效：截图模式已锁定");
     btnMotion.title="动效：截图模式已锁定";
     btnMotion.setAttribute("aria-disabled","true");
-    labelMotion.textContent="动效";
+    labelMotion.textContent="自动";
     return;
   }
   btnMotion.setAttribute("aria-label",modeLabel[mode]+(saveData&&mode!=="on"?"（省流量模式下默认关，手动开可覆盖）":""));
@@ -317,13 +319,23 @@ function drawSea(){
   const t=seaTime,dusk=root.classList.contains("dusk");
   ctx.clearRect(0,0,W,H);
   ctx.globalCompositeOperation="lighter";
+  ctx.fillStyle=dusk?"#ffd9a0":"#eaffff";
   for(const b of blobs){
     const y=H*(.08+b.d*.88);
-    const seaW=W<H?.5:.68;const x=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7); /* 焦散只洒左侧水面 */
-    const tw=.5+.5*Math.sin(t*b.sp*2+b.ph*2);
-    const rx=(7+b.d*34)*(.7+tw*.5),ry=rx*(.2+b.d*.12);
-    ctx.globalAlpha=(dusk?.28:.42)*(.25+b.d*.75)*(.35+tw*.65);
-    ctx.drawImage(sprite,x-rx,y-ry,rx*2,ry*2);
+    const seaW=W<H?.45:.52;
+    const x=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
+    /* 量化闪烁:3档硬切,方块簇拼焦散,不用柔光椭圆 */
+    const tw=Math.floor((.5+.5*Math.sin(t*b.sp*2+b.ph*2))*3)/2;
+    if(tw<=0)continue;
+    const u=2+Math.round(b.d*3); /* 方块边长2-5 */
+    const n=3+Math.round(b.d*4);
+    ctx.globalAlpha=(dusk?.26:.38)*(.3+b.d*.7)*tw;
+    for(let k=0;k<n;k++){
+      const ox=Math.round((x+((k*37+b.ph*10)%17-8)*(1+b.d))/4)*4;
+      const oy=Math.round((y+((k*23)%7-3))/2)*2;
+      const w=u*(k%3===0?3:2);
+      ctx.fillRect(ox,oy,w,Math.max(1,u-1));
+    }
   }
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
 }
@@ -331,7 +343,7 @@ let raf=0,running=false,lastT=0,lastFrame=0,heroVisible=true,panoTime=0;
 function frame(now){
   if(!running)return;
   raf=requestAnimationFrame(frame);
-  if(now-lastFrame<20)return; /* 33ms 节流合并所有层更新 */
+  if(now-lastFrame<33)return; /* 33ms 节流合并所有层更新 */
   const dt=Math.min(.08,(now-lastT)/1000||.033);lastT=now;lastFrame=now;
   seaTime+=dt;panoTime+=dt; /* 累计时间：重启不跳变 */
   if(coarse){tx=0;ty=0}
@@ -340,7 +352,7 @@ function frame(now){
   const pan=Math.sin(panoTime/36*Math.PI*2)*36; /* 75s 全景慢移，全程 56px */
   bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
   /* 内容静止，只动背景，按钮不漂移 */
-  drawSea();drawFx(dt);
+  if(cv)cv.style.transform="translateX("+(pan*.6).toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
@@ -401,4 +413,4 @@ if(m)m.addEventListener("click",function(){setTimeout(function(){say("动效设�
 })();
 
 /* v138 HUD idle fade */
-(function(){const h=document.querySelector('#hud');if(!h)return;let t;const wake=()=>{h.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('idle')},3000)};['scroll','pointermove','touchstart','keydown'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()})();
+(function(){const h=document.querySelector('#hud');if(!h)return;let t;const wake=()=>{h.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('idle')},3000)};['scroll','touchstart','keydown'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()})();
