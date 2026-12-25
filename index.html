@@ -29,7 +29,7 @@
     var pl=document.createElement("link");pl.rel="preload";pl.as="image";
     if(portrait){
       pl.href="assets/img/mobile-day-540.webp";
-      if(!saveData){pl.imageSrcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w";pl.imageSizes="170vw";}
+      if(!saveData){pl.imageSrcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w";pl.imageSizes="100vw";}
     }else{
       pl.href="assets/img/pano-day-1280.webp";
       if(!saveData){pl.imageSrcset="assets/img/pano-day-1280.webp 1280w, assets/img/pano-day-1920.webp 1920w, assets/img/pano-day-2560.webp 2560w";pl.imageSizes="calc(100vw + 152px)";}
@@ -63,7 +63,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=110">
+<link rel="stylesheet" href="assets/css/style.css?v=120">
 </head>
 <body>
 <a class="skip" href="#profile">跳到个人档案</a>
@@ -72,13 +72,13 @@
   <div class="bg-wrap" aria-hidden="true">
     <div class="bg-parallax" id="bg-parallax">
       <picture class="bg-pic">
-        <source media="(max-width:1023px) and (orientation:portrait)" srcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" sizes="170vw">
+        <source media="(max-width:1023px) and (orientation:portrait)" srcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" sizes="100vw">
         <img class="bg-img bg-day" src="assets/img/pano-day-1920.webp"
              srcset="assets/img/pano-day-1280.webp 1280w, assets/img/pano-day-1920.webp 1920w, assets/img/pano-day-2560.webp 2560w"
              sizes="calc(100vw + 152px)" alt="" fetchpriority="high" decoding="async">
       </picture>
       <picture class="bg-pic">
-        <source media="(max-width:1023px) and (orientation:portrait)" data-srcset="assets/img/mobile-dusk-540.webp 540w, assets/img/mobile-dusk-810.webp 810w" sizes="170vw">
+        <source media="(max-width:1023px) and (orientation:portrait)" data-srcset="assets/img/mobile-dusk-540.webp 540w, assets/img/mobile-dusk-810.webp 810w" sizes="100vw">
         <img class="bg-img bg-dusk" data-src="assets/img/pano-dusk-1920.webp"
              data-srcset="assets/img/pano-dusk-1280.webp 1280w, assets/img/pano-dusk-1920.webp 1920w, assets/img/pano-dusk-2560.webp 2560w"
              sizes="calc(100vw + 152px)" alt="" loading="lazy" decoding="async">
@@ -87,12 +87,12 @@
     <canvas class="sea-canvas" id="sea-canvas"></canvas>
     <div class="fg-layer" id="fg-layer">
       <picture>
-        <source media="(max-width:1023px) and (orientation:portrait)" srcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" sizes="170vw">
+        <source media="(max-width:1023px) and (orientation:portrait)" srcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" sizes="100vw">
         <img class="fg-img fg-day" src="assets/img/pano-day-1920.webp"
              srcset="assets/img/pano-day-1280.webp 1280w, assets/img/pano-day-1920.webp 1920w, assets/img/pano-day-2560.webp 2560w" sizes="calc(100vw + 152px)" alt="" decoding="async">
       </picture>
       <picture>
-        <source media="(max-width:1023px) and (orientation:portrait)" data-srcset="assets/img/mobile-dusk-540.webp 540w, assets/img/mobile-dusk-810.webp 810w" sizes="170vw">
+        <source media="(max-width:1023px) and (orientation:portrait)" data-srcset="assets/img/mobile-dusk-540.webp 540w, assets/img/mobile-dusk-810.webp 810w" sizes="100vw">
         <img class="fg-img fg-dusk" data-src="assets/img/pano-dusk-1920.webp"
              data-srcset="assets/img/pano-dusk-1280.webp 1280w, assets/img/pano-dusk-1920.webp 1920w, assets/img/pano-dusk-2560.webp 2560w" sizes="calc(100vw + 152px)" alt="" loading="lazy" decoding="async">
       </picture>
@@ -237,7 +237,7 @@
   </nav>
 </div>
 
-<script src="assets/js/app.js?v=110" defer></script>
+<script src="assets/js/app.js?v=120" defer></script>
 <noscript><style>.hud{visibility:visible;position:static;transform:none;margin:20px auto}.topbar{display:none}.chunk-load{display:none}</style></noscript>
 </body>
 </html>
