@@ -352,7 +352,7 @@ function startLoop(){
 function stopLoop(){running=false;cancelAnimationFrame(raf)}
 function drawStaticSea(){
   if(!sprite)makeSprite();
-  resizeSea();resizeFx();drawSea();drawFx(0); /* 关动效保留静态海面一帧 */
+  resizeSea();resizeFx();drawSea();particles.length=0;if(fxCtx)fxCtx.clearRect(0,0,fxW,fxH); /* 关动效只留静态海面 */
 }
 function resetTransforms(){
   cx=cy=tx=ty=0;

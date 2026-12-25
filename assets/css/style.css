@@ -441,7 +441,7 @@ html.intro .menu-inner,html.intro .topbar{pointer-events:auto!important}
 .menu-corner-r{text-decoration:none;cursor:pointer}
 @media(max-height:500px){.splash{font-size:11.5px!important;bottom:-34px!important}.hero-text{margin-top:44px!important}}
 @media(max-width:760px){.menu-inner{justify-content:flex-start!important;padding-top:16vh}.hero-text{margin-top:52px}}
-@media(max-width:1023px) and (orientation:portrait){.bg-parallax{inset:-36px!important}}
+@media(max-width:1023px) and (orientation:portrait){.bg-parallax{inset:-52px!important}}
 @media(max-width:760px){.mc-btn{white-space:nowrap;font-size:15px;padding-left:8px;padding-right:8px}}
 
 /* ===== v126 挑刺优先项 ===== */
