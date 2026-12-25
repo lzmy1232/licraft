@@ -146,7 +146,7 @@ function syncMotion(){
 }
 btnMotion.addEventListener("click",()=>{
   if(still)return;
-  mode=mode==="auto"?(reducedMQ.matches||saveData?"off":"on"):mode==="on"?"off":"auto";
+  mode=mode==="auto"?(reducedMQ.matches||saveData?"on":"off"):mode==="on"?"off":"auto";
   safeSet("licraft-motion",mode);
   syncMotion();applyMotionState();
 });
@@ -209,7 +209,7 @@ function focusAfterScroll(t){
   if(focusFinish)removeEventListener("scrollend",focusFinish); /* 摘除旧监听 */
   const land=()=>{
     document.querySelectorAll(".anchor-focus").forEach(el=>el.classList.remove("anchor-focus"));
-    t.classList.add("anchor-focus");
+    if(e.detail===0)t.classList.add("anchor-focus");
     t.focus({preventScroll:true});
     t.addEventListener("blur",()=>t.classList.remove("anchor-focus"),{once:true});
   };
@@ -322,7 +322,7 @@ function drawSea(){
     const seaW=W<H?.5:.68;const x=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7); /* 焦散只洒左侧水面 */
     const tw=.5+.5*Math.sin(t*b.sp*2+b.ph*2);
     const rx=(7+b.d*34)*(.7+tw*.5),ry=rx*(.2+b.d*.12);
-    ctx.globalAlpha=(dusk?.12:.18)*(.25+b.d*.75)*(.35+tw*.65);
+    ctx.globalAlpha=(dusk?.28:.42)*(.25+b.d*.75)*(.35+tw*.65);
     ctx.drawImage(sprite,x-rx,y-ry,rx*2,ry*2);
   }
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
@@ -337,7 +337,7 @@ function frame(now){
   if(coarse){tx=0;ty=0}
   const k=1-Math.exp(-dt*5.5);
   cx+=(tx-cx)*k;cy+=(ty-cy)*k;
-  const pan=Math.sin(panoTime/75*Math.PI*2)*28; /* 75s 全景慢移，全程 56px */
+  const pan=Math.sin(panoTime/36*Math.PI*2)*36; /* 75s 全景慢移，全程 56px */
   bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
   /* 内容静止，只动背景，按钮不漂移 */
   drawSea();drawFx(dt);
