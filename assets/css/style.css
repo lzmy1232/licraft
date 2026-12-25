@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=136") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=138") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -640,3 +640,18 @@ html{scroll-padding-bottom:120px}
 @media(max-height:500px){.hero-line{display:block!important;font-size:12.5px!important}.splash{display:block!important;font-size:11px!important}}
 @media(hover:none){.inv-slot:hover{box-shadow:none}}
 .profile-row .text-link{align-self:center}
+
+/* v138 overnight critic fixes */
+.splash,#splash{left:auto!important;right:-6px!important;transform:rotate(-5deg)!important;max-width:min(78vw,340px)}
+@keyframes splash-pulse{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(-5deg) scale(1.04)}}
+.logo,.logo span{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-shadow:4px 4px 0 rgba(0,0,0,.45)!important}
+.logo-wrap{transform:none!important}
+.logo-sub,.hero-line,.menu-corner{text-shadow:2px 2px 0 rgba(0,0,0,.6)!important}
+.inv-slot:hover{transform:none!important}
+@media(hover:none){.inv-slot:hover{outline:none!important;box-shadow:none!important}}
+.hud{transition:opacity .6s}
+.hud.idle{opacity:.55}
+.hud.idle:hover,.hud.idle:focus-within{opacity:1}
+::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:#1a2b1a}::-webkit-scrollbar-thumb{background:#6b6b6b;border:2px solid #3a3a3a}
+@media(max-width:760px){.topbar .icon-github{display:grid!important}.topbar .icon-btn{width:52px!important;min-width:52px;height:48px!important}}
+.gui{contain-intrinsic-size:auto 520px!important}

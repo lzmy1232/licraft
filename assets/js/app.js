@@ -319,7 +319,7 @@ function drawSea(){
   ctx.globalCompositeOperation="lighter";
   for(const b of blobs){
     const y=H*(.08+b.d*.88);
-    const x=((((b.x+t*b.drift)%1)+1)%1*.84)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7); /* 焦散只洒左侧水面 */
+    const seaW=W<H?.5:.84;const x=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7); /* 焦散只洒左侧水面 */
     const tw=.5+.5*Math.sin(t*b.sp*2+b.ph*2);
     const rx=(7+b.d*34)*(.7+tw*.5),ry=rx*(.2+b.d*.12);
     ctx.globalAlpha=(dusk?.12:.18)*(.25+b.d*.75)*(.35+tw*.65);
@@ -399,3 +399,6 @@ var d=document.getElementById("btn-daynight"),m=document.getElementById("btn-mot
 if(d)d.addEventListener("click",function(){var n=0;var iv=setInterval(function(){n++;var lab=document.getElementById("label-daynight");var tx=lab?lab.textContent:"";if(tx==="白天"){say("已切换黄昏模式");clearInterval(iv)}else if(tx==="黄昏"&&n>2){say("已切换白天模式");clearInterval(iv)}else if(tx==="重试"){say("黄昏背景加载失败，可点击重试");clearInterval(iv)}else if(n>65){clearInterval(iv)}},100)});
 if(m)m.addEventListener("click",function(){setTimeout(function(){say("动画设置："+({auto:"自动",on:"开",off:"关"}[document.documentElement.dataset.motion||"auto"]))},60)});
 })();
+
+/* v138 HUD idle fade */
+(function(){const h=document.querySelector('#hud');if(!h)return;let t;const wake=()=>{h.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>h.classList.add('idle'),3000)};['scroll','pointermove','touchstart','keydown'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()})();
