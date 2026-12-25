@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=145") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=147") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -704,3 +704,10 @@ html.intro .topbar,html.intro .menu-btns{pointer-events:auto!important}
 html{scrollbar-width:auto;scrollbar-color:#5a3d22 #1a2e22}
 @media(max-height:640px){.menu-corner{display:none!important}}
 @media print{.logo,.logo span{color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important;background:none!important}}
+
+/* ===== v147 挑刺修复 ===== */
+section[id],a,button{scroll-margin-bottom:132px}
+@media(hover:hover) and (pointer:fine){.mc-btn-main:hover{background:linear-gradient(180deg,#2c7a24,#1f5c19)}}
+html[data-motion="off"] .splash,html[data-motion="off"] #splash{animation:none!important}
+@media(prefers-reduced-motion:reduce){.splash,#splash{animation:none!important}}
+@media(max-width:760px){.hud-bars{display:flex!important;padding:0 6px}.hud-bars svg,.hud-bars img{width:14px!important;height:14px!important}.hud-level{font-size:14px!important}}
