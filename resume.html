@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>李嘉豪 · 简历｜后端开发 / 大模型应用开发 · 2027 届</title>
 <meta name="description" content="李嘉豪的公开简历：湖南涉外经济学院软件工程 2027 届，求职意向后端开发 / 大模型应用开发 · 长沙。正在学习 Python / FastAPI / RAG / Agent / LangGraph。">
 <meta name="robots" content="index, follow">
@@ -13,7 +14,7 @@
     --ink: #16181c;
     --muted: #5b6472;
     --line: #d9dde3;
-    --green: #3f8a26;
+    --green: #35701f;
     --green-soft: #eef7e8;
     --paper: #ffffff;
     --bg: #eceef1;
@@ -45,9 +46,9 @@
   }
   .tb:hover { background: #363b46; text-decoration: none; }
   .tb:active { transform: translateY(2px); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .14), 0 1px 0 rgba(0, 0, 0, .5); }
-  .tb--primary { background: #5fae38; color: #0f2109; font-weight: 700; }
-  .tb--primary:hover { background: #6cc043; }
-  :focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+  .tb--primary { background: #35701f; color: #ffffff; font-weight: 700; }
+  .tb--primary:hover { background: #2c5f1a; }
+  :focus-visible { outline: 3px solid #b8860b; outline-offset: 2px; box-shadow: 0 0 0 6px #16181c; }
 
   .sheet {
     width: 210mm; min-height: 297mm; margin: 24px auto 40px; padding: 16mm 15mm 14mm;
@@ -98,7 +99,12 @@
   .foot { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
   @media (max-width: 840px) {
-    .sheet { width: auto; min-height: 0; margin: 0; padding: 22px 18px 26px; box-shadow: none; }
+    .toolbar { min-height: calc(56px + env(safe-area-inset-top)); padding: calc(6px + env(safe-area-inset-top)) 16px 6px; }
+    .toolbar p { display: none; }
+    .toolbar-act { width: 100%; justify-content: space-between; }
+    .tb { padding: 6px 10px; }
+    .skill-table th { width: 92px; }
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 22px 16px 26px; box-shadow: none; }
     .head { flex-direction: column; align-items: flex-start; gap: 8px; }
     .head .meta { text-align: left; white-space: normal; }
     .row { grid-template-columns: 1fr; gap: 2px; }
@@ -123,7 +129,7 @@
   <p>公开简历 · 电话与邮箱暂不公开</p>
   <div class="toolbar-act">
     <a class="tb" href="index.html">← 返回主页</a>
-    <a class="tb tb--primary" href="assets/resume.pdf" download="李嘉豪-简历.pdf">下载简历 PDF</a>
+    <a class="tb tb--primary" href="assets/李嘉豪-后端开发-2027届.pdf" download="李嘉豪-后端开发-2027届.pdf">下载简历 PDF</a>
     <button class="tb" type="button" onclick="window.print()">打印</button>
   </div>
 </div>
@@ -135,25 +141,25 @@
       <p class="role">求职意向：后端开发 / 大模型应用开发 · 长沙（2027 届）</p>
     </div>
     <p class="meta">
-      <b>湖南涉外经济学院</b> · 软件工程<br>
-      GitHub：<a href="https://github.com/lzmy1232" target="_blank" rel="noopener noreferrer">github.com/lzmy1232</a><br>
+      <b>湖南涉外经济学院</b> · 软件工程（本科）<br>
+      GitHub：<a href="https://github.com/lzmy1232" target="_blank" rel="noopener noreferrer" aria-label="github.com/lzmy1232（在新窗口打开）">github.com/lzmy1232</a><br>
       电话 / 邮箱：暂不公开
     </p>
   </header>
 
   <section class="sec">
     <h2>个人档案</h2>
-    <p class="desc">软件工程专业 2027 届本科生，求职意向为后端开发 / 大模型应用开发（长沙）。正在学习 Python、FastAPI，以及 RAG（检索增强生成）、Agent（智能体）与 LangGraph（流程编排）。</p>
+    <p class="desc">软件工程专业本科 2027 届在读。正在学习 Python、FastAPI，以及 RAG（检索增强生成）、Agent（智能体）与 LangGraph（流程编排）。</p>
   </section>
 
   <section class="sec">
     <h2>教育背景</h2>
     <div class="item">
       <div class="row">
-        <h3>湖南涉外经济学院 · 软件工程</h3>
+        <h3>湖南涉外经济学院 · 软件工程（本科）</h3>
         <span class="sub">2027 届</span>
       </div>
-      <p class="desc">当前在读，求职意向：后端开发 / 大模型应用开发 · 长沙。</p>
+      <p class="desc">本科在读，2027 届。</p>
     </div>
   </section>
 
@@ -161,34 +167,37 @@
     <h2>技能（学习中）</h2>
     <table class="skill-table">
       <tbody>
-        <tr class="grp"><th colspan="2">工程基础 · 学习中</th></tr>
+        <tr class="grp"><th scope="rowgroup" colspan="2">工程基础 · 学习中</th></tr>
         <tr>
-          <th>Python</th>
-          <td>正在学习：脚本编写与后端逻辑练习。</td>
+          <th scope="row">Python</th>
+          <td>脚本与后端逻辑练习。</td>
         </tr>
         <tr>
-          <th>FastAPI</th>
-          <td>正在学习：接口服务的写法。</td>
-        </tr>
-        <tr class="grp"><th colspan="2">大模型应用 · 学习中</th></tr>
-        <tr>
-          <th>RAG</th>
-          <td>正在学习：文档切分、向量检索与问答。</td>
+          <th scope="row">FastAPI</th>
+          <td>接口服务的写法练习。</td>
         </tr>
         <tr>
-          <th>Agent</th>
-          <td>正在学习：工具调用与任务拆解。</td>
+          <th scope="row">HTML / CSS / JavaScript</th>
+          <td>本站即练习产出，源码公开。</td>
+        </tr>
+        <tr class="grp"><th scope="rowgroup" colspan="2">大模型应用 · 学习中</th></tr>
+        <tr>
+          <th scope="row">RAG</th>
+          <td>文档切分、向量检索与问答。</td>
         </tr>
         <tr>
-          <th>LangGraph</th>
-          <td>正在学习：用状态图组织多步流程。</td>
+          <th scope="row">Agent</th>
+          <td>工具调用与任务拆解。</td>
         </tr>
-        <tr class="grp"><th colspan="2">模型基础 · 学习中</th></tr>
-        <tr><th>PyTorch</th><td>正在学习：训练与推理练习。</td></tr>
-        <tr><th>Transformer</th><td>正在学习：注意力机制与模型结构。</td></tr>
+        <tr>
+          <th scope="row">LangGraph</th>
+          <td>用状态图组织多步流程。</td>
+        </tr>
+        <tr class="grp"><th scope="rowgroup" colspan="2">模型基础 · 学习中</th></tr>
+        <tr><th scope="row">PyTorch / Transformer</th><td>训练与推理练习；注意力机制与模型结构。</td></tr>
       </tbody>
     </table>
-    <p class="desc" style="margin-top:8px;font-size:12px;color:var(--muted)">说明：以上为正在学习的内容，不标熟练度；没有证据的不宣称。</p>
+    <p class="desc" style="margin-top:8px;font-size:12px;color:var(--muted)">说明：以上均为正在学习的内容，不标熟练度；没有证据的不宣称。</p>
   </section>
 
   <section class="sec">
@@ -198,12 +207,12 @@
         <h3>LiCraft 个人主页（本站）</h3>
         <span class="sub">2026-12</span>
       </div>
-      <p class="desc">目标：招聘方快速看清姓名、方向与简历入口。约束：纯静态、无第三方脚本、手机桌面可用、动效可关。决策：游戏主菜单式首屏，纹理程序自绘。结果：已部署 GitHub Pages，源码公开。</p>
+      <p class="desc">游戏主菜单式个人主页：招聘方快速看清姓名、方向与简历入口；纯静态、无第三方脚本，已部署 GitHub Pages。</p>
       <ul class="bullets">
-        <li>HTML / CSS / 原生 JavaScript 构建，零第三方脚本与组件依赖，桌面与手机端均可用。</li>
-        <li>技能与红心为静态 HTML、纹理为 CSS 自绘、头像为 Canvas 自绘，未使用任何游戏原始贴图；动效三态可关。</li>
-        <li>支持黄昏切换、快捷栏导航、阅读进度条；附可下载的简历 PDF。</li>
+        <li>HTML / CSS / 原生 JavaScript 构建，纹理 CSS 自绘、头像 Canvas 自绘，未使用游戏原始贴图，桌面与手机端均可用。</li>
+        <li>黄昏切换、HUD 快捷栏、阅读进度、动效三态可关；附在线简历与 PDF 下载，源码公开。</li>
       </ul>
+      <p class="desc" style="margin-top:6px">仓库：<a href="https://github.com/lzmy1232/licraft" target="_blank" rel="noopener noreferrer" aria-label="github.com/lzmy1232/licraft（在新窗口打开）">github.com/lzmy1232/licraft</a></p>
       <div class="tags">
         <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span>
       </div>
@@ -212,7 +221,7 @@
 
 
   <footer class="foot">
-    <span>© 2026 李嘉豪 · 公开简历</span>
+    <span>© 2026 李嘉豪 · 公开简历 · 最后更新 2026-12-26</span>
     <span>主页 https://lzmy1232.github.io/licraft/</span>
   </footer>
 </main>

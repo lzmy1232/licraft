@@ -1,4 +1,4 @@
-/* LiCraft v8：统一 rAF 调度（视差+全景慢平移+海面焦散），离屏/隐藏/减动效停 */
+/* LiCraft v10：统一 rAF 33ms 节流（全景慢移+反向前景视差+海面焦散），离屏/隐藏/减动效停 */
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
@@ -6,8 +6,11 @@ const root=document.documentElement;
 const still=root.classList.contains("still");
 const saveData=root.classList.contains("save-data");
 const reducedMQ=matchMedia("(prefers-reduced-motion: reduce)");
+function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 let mode=root.dataset.motion||"auto";
-const motionOn=()=>!still&&!saveData&&(mode==="on"||(mode==="auto"&&!reducedMQ.matches));
+/* saveData 只压 auto；手动 on 可覆盖；still 锁定 */
+const motionOn=()=>!still&&(mode==="on"||(mode==="auto"&&!reducedMQ.matches&&!saveData));
 
 /* ---- 开屏 0.6s 可跳过 ---- */
 function endIntro(){
@@ -22,49 +25,99 @@ if(root.classList.contains("intro")){
   setTimeout(endIntro,680);
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
-/* ---- splash：固定定位句，随机一条，不轮换无关句 ---- */
-const splashes=["后端开发 / 大模型应用！","Python / FastAPI 学习中！","RAG / Agent 学习中！","2027 届 · 长沙！","也试试进入世界！"];
+/* ---- splash：固定定位句，随机一条 ---- */
+const splashes=["后端开发 / 大模型应用","Python / FastAPI 学习中","RAG / Agent 学习中","2027 届 · 长沙","也试试进入世界"];
 if(!still)$("#splash").textContent=splashes[Math.floor(Math.random()*splashes.length)];
 
-/* ---- 黄昏：懒加载 decode 后同机位淡入 ---- */
+/* ---- 黄昏状态机：busy / 失败可重试 / srcset 无条件装 / ?dusk 不落盘 ---- */
 const btnDusk=$("#btn-daynight"),btnMotion=$("#btn-motion");
-const duskImg=$(".bg-dusk"),duskSource=document.querySelector('source[data-srcset]');
-let duskLoaded=false,duskLoading=null;
-function loadDusk(){
-  if(duskLoaded)return Promise.resolve(true);
-  if(duskLoading)return duskLoading;
-  duskLoading=new Promise(resolve=>{
-    if(duskSource&&innerWidth<=760)duskSource.srcset=duskSource.dataset.srcset;
-    duskImg.src=duskImg.dataset.src;
-    const done=ok=>{duskLoaded=ok;resolve(ok)};
-    if(duskImg.decode)duskImg.decode().then(()=>done(true)).catch(()=>done(duskImg.complete&&duskImg.naturalWidth>0));
-    else{duskImg.onload=()=>done(true);duskImg.onerror=()=>done(false)}
+const labelDusk=$("#label-daynight"),labelMotion=$("#label-motion");
+const duskImgs=[...document.querySelectorAll(".bg-dusk,.fg-dusk")];
+let duskState="day"; /* day | loading | dusk */
+function armDuskSources(){
+  document.querySelectorAll("source[data-srcset]").forEach(s=>{s.srcset=s.dataset.srcset});
+  duskImgs.forEach(img=>{
+    if(img.dataset.srcset)img.srcset=img.dataset.srcset;
+    if(img.dataset.src)img.src=img.dataset.src;
   });
-  return duskLoading;
 }
-async function setDusk(on){
-  if(on){const ok=await loadDusk();if(!ok)return;}
+function disarmDuskSources(){
+  document.querySelectorAll("source[data-srcset]").forEach(s=>{s.removeAttribute("srcset")});
+  duskImgs.forEach(img=>{img.removeAttribute("srcset");img.removeAttribute("src")});
+}
+function loadDusk(){
+  armDuskSources();
+  const main=duskImgs[0];
+  return new Promise(resolve=>{
+    let settled=false;
+    const done=ok=>{if(!settled){settled=true;resolve(ok)}};
+    if(main.decode)main.decode().then(()=>done(true)).catch(()=>done(main.complete&&main.naturalWidth>0));
+    else{main.onload=()=>done(true);main.onerror=()=>done(false)}
+    setTimeout(()=>done(main.complete&&main.naturalWidth>0),12000);
+  });
+}
+async function setDusk(on,persist){
+  if(duskState==="loading")return;
+  if(on){
+    duskState="loading";
+    btnDusk.setAttribute("aria-busy","true");
+    btnDusk.setAttribute("aria-label","黄昏背景加载中");
+    labelDusk.textContent="加载中";
+    const ok=await loadDusk();
+    btnDusk.removeAttribute("aria-busy");
+    if(!ok){
+      /* 失败回滚并允许重试 */
+      duskState="day";
+      disarmDuskSources();
+      root.classList.remove("dusk","dusk-pending");
+      btnDusk.setAttribute("aria-pressed","false");
+      btnDusk.setAttribute("aria-label","黄昏背景加载失败，点击重试");
+      btnDusk.title="黄昏背景加载失败，点击重试";
+      labelDusk.textContent="重试";
+      return;
+    }
+    duskState="dusk";
+  }else{
+    duskState="day";
+  }
   root.classList.toggle("dusk",on);
   root.classList.remove("dusk-pending");
   btnDusk.setAttribute("aria-pressed",String(on));
-  try{localStorage.setItem("licraft-dusk",on?"1":"0")}catch(e){}
+  btnDusk.setAttribute("aria-label",on?"切换白天模式":"切换黄昏模式");
+  btnDusk.title=on?"切换白天模式":"切换黄昏模式";
+  labelDusk.textContent=on?"白天":"黄昏";
+  if(persist)safeSet("licraft-dusk",on?"1":"0");
 }
-btnDusk.addEventListener("pointerenter",()=>{if(!saveData)loadDusk()},{once:true});
-btnDusk.addEventListener("focus",()=>{if(!saveData)loadDusk()},{once:true});
-btnDusk.addEventListener("click",()=>setDusk(!root.classList.contains("dusk")));
-if(root.classList.contains("dusk-pending"))setDusk(true);
+/* Save-Data 不预加载，手动点击照常加载 */
+btnDusk.addEventListener("pointerenter",()=>{if(!saveData&&duskState==="day")loadDusk()},{once:true});
+btnDusk.addEventListener("focus",()=>{if(!saveData&&duskState==="day")loadDusk()},{once:true});
+btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
+if(root.classList.contains("dusk-pending")){
+  /* ?dusk 只是本次预览，不落盘；存储里本来是 1 才保持 */
+  setDusk(true,!root.classList.contains("dusk-from-query")&&safeGet("licraft-dusk")==="1");
+}
 
-/* ---- 动效三态：auto 跟随系统 / on 开 / off 关 ---- */
+/* ---- 动效三态：auto 跟随系统 / on 开（覆盖 Save-Data）/ off 关；still 锁定 ---- */
 const modeLabel={auto:"动效：跟随系统，点击切换为开",on:"动效：开，点击切换为关",off:"动效：关，点击切换为跟随系统"};
+const modeShort={auto:"跟随",on:"开",off:"关"};
 function syncMotion(){
   root.dataset.motion=mode;
   root.classList.toggle("no-motion",!motionOn());
-  btnMotion.setAttribute("aria-label",modeLabel[mode]);
+  if(still){
+    btnMotion.setAttribute("aria-label","动效：截图模式已锁定");
+    btnMotion.title="动效：截图模式已锁定";
+    btnMotion.setAttribute("aria-disabled","true");
+    labelMotion.textContent="已锁定";
+    return;
+  }
+  btnMotion.setAttribute("aria-label",modeLabel[mode]+(saveData&&mode!=="on"?"（省流量模式下默认关，手动开可覆盖）":""));
   btnMotion.title=modeLabel[mode].split("，")[0];
+  labelMotion.textContent=modeShort[mode];
 }
 btnMotion.addEventListener("click",()=>{
+  if(still)return;
   mode=mode==="auto"?"on":mode==="on"?"off":"auto";
-  try{localStorage.setItem("licraft-motion",mode)}catch(e){}
+  safeSet("licraft-motion",mode);
   syncMotion();applyMotionState();
 });
 reducedMQ.addEventListener&&reducedMQ.addEventListener("change",()=>{syncMotion();applyMotionState()});
@@ -82,11 +135,11 @@ syncMotion();
   px(0,13,"#e8dcc0",16,3);
 })();
 
-/* ---- HUD：缓存 offset，滚动只读缓存 ---- */
-const hud=$("#hud"),xp=$("#xp-fill"),xpBar=$("#xp-bar");
+/* ---- HUD：缓存 offset，DOM 写入先比对 ---- */
+const hud=$("#hud"),xp=$("#xp-fill");
 const secs=["top","profile","skills","projects","contact"].map(id=>document.getElementById(id));
 const slots=[...document.querySelectorAll(".slot")];
-let secTops=[],docH=1,viewH=1;
+let secTops=[],docH=1,viewH=1,lastCur=-1,lastShow=null,lastP=-1;
 function cacheOffsets(){
   viewH=innerHeight;
   docH=Math.max(1,document.documentElement.scrollHeight-viewH);
@@ -95,25 +148,37 @@ function cacheOffsets(){
 function onScroll(){
   const y=scrollY,line=y+viewH*.45;
   let cur=0;secTops.forEach((t,i)=>{if(t<line)cur=i});
-  hud.classList.toggle("show",y>viewH*.55);
-  const p=Math.min(1,Math.max(0,y/docH));
-  xp.style.transform="scaleX("+p+")";
-  xpBar.setAttribute("aria-valuenow",String(Math.round(p*100)));
-  slots.forEach((a,i)=>{
-    const on=i===cur;
-    if(a.classList.contains("is-on")!==on)a.classList.toggle("is-on",on);
-    if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
-  });
+  const show=y>viewH*.55;
+  if(show!==lastShow){lastShow=show;hud.classList.toggle("show",show)}
+  const p=Math.round(Math.min(1,Math.max(0,y/docH))*200)/200;
+  if(p!==lastP){lastP=p;xp.style.transform="scaleX("+p+")"}
+  if(cur!==lastCur){
+    lastCur=cur;
+    slots.forEach((a,i)=>{
+      const on=i===cur;
+      if(a.classList.contains("is-on")!==on)a.classList.toggle("is-on",on);
+      if(on)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");
+    });
+  }
 }
 let scrollTick=false;
 addEventListener("scroll",()=>{
   if(scrollTick)return;scrollTick=true;
   requestAnimationFrame(()=>{onScroll();scrollTick=false});
 },{passive:true});
-/* 焦点跟随：点快捷栏后焦点落到区块 */
+/* 快捷栏焦点：等滚动结束再落焦，不回拽 */
+let focusTimer=0;
+function focusAfterScroll(t){
+  clearTimeout(focusTimer);
+  if(!motionOn()){t.focus({preventScroll:true});return}
+  let done=false;
+  const finish=()=>{if(done)return;done=true;removeEventListener("scrollend",finish);t.focus({preventScroll:true})};
+  addEventListener("scrollend",finish,{once:true});
+  focusTimer=setTimeout(finish,900); /* scrollend 不支持时兜底 */
+}
 slots.forEach(a=>a.addEventListener("click",()=>{
   const t=document.querySelector(a.getAttribute("href"));
-  if(t)setTimeout(()=>t.focus({preventScroll:true}),motionOn()?450:50);
+  if(t)focusAfterScroll(t);
 }));
 /* 数字键仅 HUD 焦点内，忽略 repeat/composing/修饰键 */
 hud.addEventListener("keydown",e=>{
@@ -125,11 +190,11 @@ hud.addEventListener("keydown",e=>{
   }
 });
 
-/* ---- 统一 rAF：视差 + 75s 全景慢平移 + 海面焦散(30fps,像素化低清) ---- */
-const bgPar=$("#bg-parallax"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv.getContext("2d");
+/* ---- 统一 rAF 33ms 节流：全景 75s 慢移 56px + 前景反向视差 + 海面焦散 ---- */
+const bgPar=$("#bg-parallax"),fg=$("#fg-layer"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv.getContext("2d");
 const coarse=matchMedia("(pointer: coarse)").matches;
 let tx=0,ty=0,cx=0,cy=0;
-let W=0,H=0,blobs=[],sprite=null,seaTime=0,lastSeaDraw=0;
+let W=0,H=0,blobs=[],sprite=null,seaTime=0;
 function makeSprite(){
   sprite=document.createElement("canvas");sprite.width=sprite.height=64;
   const g=sprite.getContext("2d");
@@ -140,10 +205,10 @@ function makeSprite(){
   g.fillStyle=rg;g.fillRect(0,0,64,64);
 }
 function resizeSea(){
-  /* 低清渲染 + CSS pixelated = 像素化焦散，省性能 */
-  W=Math.max(160,Math.round(cv.clientWidth/3));
-  H=Math.max(90,Math.round(cv.clientHeight/3));
-  cv.width=W;cv.height=H;
+  const w=Math.max(160,Math.round(cv.clientWidth/3));
+  const h=Math.max(90,Math.round(cv.clientHeight/3));
+  if(w===W&&h===H&&blobs.length)return; /* 同尺寸跳过 */
+  W=w;H=h;cv.width=W;cv.height=H;
   if(!blobs.length){
     const n=innerWidth<760?22:38;
     blobs=Array.from({length:n},()=>({x:Math.random(),d:Math.random(),
@@ -164,37 +229,43 @@ function drawSea(){
   }
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
 }
-let raf=0,running=false,lastT=0,heroVisible=true,panoTime=0;
+let raf=0,running=false,lastT=0,lastFrame=0,heroVisible=true,panoTime=0;
 function frame(now){
   if(!running)return;
-  const dt=Math.min(.05,(now-lastT)/1000||.016);lastT=now;
+  raf=requestAnimationFrame(frame);
+  if(now-lastFrame<33)return; /* 33ms 节流合并所有层更新 */
+  const dt=Math.min(.08,(now-lastT)/1000||.033);lastT=now;lastFrame=now;
   seaTime+=dt;panoTime+=dt; /* 累计时间：重启不跳变 */
   if(coarse){tx=Math.sin(now/1000*.3)*.5;ty=Math.cos(now/1000*.22)*.32}
   const k=1-Math.exp(-dt*5.5);
   cx+=(tx-cx)*k;cy+=(ty-cy)*k;
-  const pan=Math.sin(panoTime/75*Math.PI*2)*14; /* 75s 全景慢平移 */
-  bgPar.style.transform="translate3d("+(pan+cx*-9).toFixed(2)+"px,"+(cy*-6).toFixed(2)+"px,0)";
+  const pan=Math.sin(panoTime/75*Math.PI*2)*28; /* 75s 全景慢移，全程 56px */
+  bgPar.style.transform="translate3d("+(pan+cx*-12).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
+  if(fg)fg.style.transform="translate3d("+(-pan*.55+cx*16).toFixed(2)+"px,"+(cy*5).toFixed(2)+"px,0)"; /* 前景反向 */
   if(scrollY<viewH)
-    inner.style.transform="translate3d("+(cx*7).toFixed(2)+"px,"+(cy*4).toFixed(2)+"px,0)";
-  if(now-lastSeaDraw>=33){lastSeaDraw=now;drawSea()}
-  raf=requestAnimationFrame(frame);
+    inner.style.transform="translate3d("+(cx*6).toFixed(2)+"px,"+(cy*4).toFixed(2)+"px,0)";
+  drawSea();
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
   if(!sprite)makeSprite();
   resizeSea();
-  running=true;lastT=performance.now();lastSeaDraw=0;
+  running=true;lastT=performance.now();lastFrame=0;
   raf=requestAnimationFrame(frame);
 }
 function stopLoop(){running=false;cancelAnimationFrame(raf)}
+function drawStaticSea(){
+  if(!sprite)makeSprite();
+  resizeSea();drawSea(); /* 关动效保留静态海面一帧 */
+}
 function resetTransforms(){
   cx=cy=tx=ty=0;
   bgPar.style.transform="";inner.style.transform="";
-  ctx.clearRect(0,0,W,H);
+  if(fg)fg.style.transform="";
 }
 function applyMotionState(){
   if(motionOn())startLoop();
-  else{stopLoop();resetTransforms();if(still){if(!sprite)makeSprite();resizeSea();drawSea()}}
+  else{stopLoop();resetTransforms();drawStaticSea()}
 }
 if(!coarse)addEventListener("pointermove",e=>{
   if(!motionOn())return;
@@ -202,17 +273,18 @@ if(!coarse)addEventListener("pointermove",e=>{
 },{passive:true});
 new IntersectionObserver(es=>es.forEach(en=>{
   heroVisible=en.isIntersecting;
-  if(heroVisible)startLoop();else stopLoop(); /* 手机视差离屏停 */
-}),{threshold:.02}).observe($(".menu"));
+  if(heroVisible)startLoop();else stopLoop();
+}),{threshold:.25}).observe($(".menu"));
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden)stopLoop();else startLoop();
 });
 let rzT;
 addEventListener("resize",()=>{
   clearTimeout(rzT);
-  rzT=setTimeout(()=>{cacheOffsets();onScroll();if(running||still)resizeSea();if(still)drawSea()},180);
+  rzT=setTimeout(()=>{cacheOffsets();onScroll();resizeSea();if(!motionOn())drawSea()},180);
 },{passive:true});
 addEventListener("load",()=>{cacheOffsets();onScroll()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{cacheOffsets();onScroll()});
 cacheOffsets();onScroll();setTimeout(()=>{cacheOffsets();onScroll()},400);
 applyMotionState();
 })();
