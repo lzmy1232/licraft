@@ -325,18 +325,18 @@ function drawSea(){
   ctx.fillStyle=dusk?"#ffd9a0":"#bffcff";
   for(const b of blobs){
     const y=H*(.02+b.d*.94);
-    const seaW=(W<H?.38:.46)-b.d*(W<H?.20:.16); /* 随深度收窄，不洒前景沙滩 */
+    const seaW=(W<H?.34:.36)-b.d*(W<H?.18:.14); /* v163 收窄避前景沙滩 */ /* 随深度收窄，不洒前景沙滩 */
     const rawX=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7)+Math.sin(t*.9+b.ph*2)*(2+b.d*6); /* v161 向岸漂移，前景位移更大 */
     const x=Math.min(rawX,seaW*W-12);
     /* 量化闪烁:3档硬切,方块簇拼焦散,不用柔光椭圆 */
     const tw=.25+.75*(.5+.5*Math.sin(t*b.sp*2+b.ph*2));
-    const u=1+Math.round(b.d*2); /* 方块边长2-5 */
+    const u=1+Math.round(b.d*1); /* v163 方块边长1-2(放大后约3-6px) */
     const n=2+Math.round(b.d*3);
-    ctx.globalAlpha=(dusk?.28:.38)*(.3+b.d*.7)*tw;
+    ctx.globalAlpha=(dusk?.34:.5)*(.35+b.d*.65)*tw; /* v163 核心更亮 */
     for(let k=0;k<n;k++){
       const ox=Math.round((x+((k*37+b.ph*10)%17-8)*(1+b.d))/4)*4;
       const oy=Math.round((y+((k*23)%7-3))/2)*2;
-      const w=u*2;
+      const w=u; /* v163 方形闪点，不再横长矩形条 */
       ctx.fillRect(ox,oy,w,u);
     }
   }
