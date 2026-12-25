@@ -565,3 +565,11 @@ html.no-motion .splash,html.still .splash{transform:rotate(-8deg)!important}
 html.intro .splash{animation-duration:.4s,1.2s}
 @media print{.splash,#splash{display:none!important}.world,.sign,.logo{background:none!important;color:#000!important}}
 @media(forced-colors:active){.splash,#splash{background:Canvas!important;color:CanvasText!important}}
+
+/* v133 overnight critic fixes */
+.splash,#splash{background:rgba(20,14,0,.72)}
+@keyframes peek-fade{0%,100%{opacity:.88;transform:translateY(0)}50%{opacity:1;transform:translateY(4px)}}
+.menu-btns{width:min(440px,calc(100vw - 32px))}
+@media(min-width:561px) and (max-width:900px){.inv-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-height:500px){.hero-line{display:block;font-size:13px;margin-top:2px}.splash{display:none}}
+@media(max-width:430px){.menu-btns{width:min(350px,calc(100vw - 32px))}}
