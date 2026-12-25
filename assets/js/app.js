@@ -294,6 +294,7 @@ function makeSprite(){
   g.fillStyle=rg;g.fillRect(0,0,64,64);
 }
 function resizeSea(){
+  if(!cv)return;
   const w=Math.max(160,Math.round(cv.clientWidth/3));
   const h=Math.max(90,Math.round(cv.clientHeight/3));
   if(w===W&&h===H&&blobs.length)return; /* 同尺寸跳过 */
@@ -309,6 +310,7 @@ function resizeSea(){
   }
 }
 function drawSea(){
+  if(!ctx||!cv)return;
   const t=seaTime,dusk=root.classList.contains("dusk");
   ctx.clearRect(0,0,W,H);
   ctx.globalCompositeOperation="lighter";
@@ -391,6 +393,6 @@ window.__licraftReady=true;clearTimeout(window.__licraftWatchdog); /* watchdog �
 (function(){var live=document.getElementById("live-status");if(!live)return;
 function say(t){live.textContent="";setTimeout(function(){live.textContent=t},30)}
 var d=document.getElementById("btn-daynight"),m=document.getElementById("btn-motion");
-if(d)d.addEventListener("click",function(){setTimeout(function(){say(document.documentElement.classList.contains("dusk")?"已切换黄昏模式":"已切换白天模式")},900)});
+if(d)d.addEventListener("click",function(){var n=0;var iv=setInterval(function(){n++;var lab=document.getElementById("label-daynight");var tx=lab?lab.textContent:"";if(tx==="白天"){say("已切换黄昏模式");clearInterval(iv)}else if(tx==="黄昏"&&n>2){say("已切换白天模式");clearInterval(iv)}else if(tx==="重试"){say("黄昏背景加载失败，可点击重试");clearInterval(iv)}else if(n>65){clearInterval(iv)}},100)});
 if(m)m.addEventListener("click",function(){setTimeout(function(){say("动画设置："+({auto:"自动",on:"开",off:"关"}[document.documentElement.dataset.motion||"auto"]))},60)});
 })();
