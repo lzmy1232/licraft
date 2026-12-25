@@ -146,7 +146,7 @@ function syncMotion(){
 }
 btnMotion.addEventListener("click",()=>{
   if(still)return;
-  mode=mode==="auto"?"on":mode==="on"?"off":"auto";
+  mode=mode==="auto"?(reducedMQ.matches||saveData?"off":"on"):mode==="on"?"off":"auto";
   safeSet("licraft-motion",mode);
   syncMotion();applyMotionState();
 });
