@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=154") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=155") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -836,3 +836,15 @@ html.intro .topbar{visibility:visible!important}
 html.no-motion .hud.show.idle{opacity:1!important}
 .hud:not(.show):not(:focus-within){opacity:0;pointer-events:none}
 @media(max-width:640px){.menu-corner-r{display:block!important;font-size:12px}}
+
+/* ===== v155: Logo立体复活+联系二次转化+打印URL+小字号 ===== */
+.logo{filter:drop-shadow(4px 4px 0 rgba(0,0,0,.55)) drop-shadow(0 6px 0 rgba(0,0,0,.28))!important}
+.logo span{background:linear-gradient(180deg,#9be15d 0 14%,#ffffff 14% 62%,#d7e6cf 62% 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+@media print{.logo{filter:none!important}.logo span{background:none!important;color:#000!important;-webkit-text-fill-color:#000!important}}
+@media(forced-colors:active){.logo{filter:none!important}.logo span{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}}
+.sign-act2{margin-top:10px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.print-only{display:none}
+@media print{.print-only{display:block!important;color:#000!important}.gui{break-inside:auto!important}.inv-slot,.project-card{break-inside:avoid!important}}
+.topbar .icon-github .icon-label{font-size:12.5px!important}
+.menu-corner{font-size:12px!important}
+html.save-data .logo,html.save-data .mc-btn,html.save-data .splash{font-family:"PingFang SC","Microsoft YaHei",sans-serif!important}
