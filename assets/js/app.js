@@ -119,7 +119,7 @@ async function setDusk(on,persist){
 /* Save-Data 不预加载；hover 预载改 idle 门控，共享 promise */
 if(!saveData){
   const btnD=document.querySelector("#btn-daynight");
-  if(btnD){btnD.addEventListener("pointerenter",()=>{if(duskState==="day")loadDusk()},{once:true});btnD.addEventListener("focus",()=>{if(duskState==="day")loadDusk()},{once:true});}
+  if(btnD){btnD.addEventListener("pointerenter",()=>{if(duskState==="day")loadDusk()},{once:true});}
 }
 btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
 if(root.classList.contains("dusk-pending")){
@@ -128,7 +128,7 @@ if(root.classList.contains("dusk-pending")){
 }
 
 /* ---- 动效三态：auto 跟随系统 / on 开（覆盖 Save-Data）/ off 关；still 锁定 ---- */
-const modeLabel={auto:"动效：跟随系统，点击切换为开",on:"动效：开，点击切换为关",off:"动效：关，点击切换为跟随系统"};
+const modeLabel={auto:"动效·自动，点击切换为开",on:"动效·开，点击切换为关",off:"动效·关，点击切换为跟随系统"};
 const modeShort={auto:"动效·自动",on:"动效·开",off:"动效·关"}; /* 标签改动效，状态看图标与 aria */
 function syncMotion(){
   root.dataset.motion=mode;
@@ -180,7 +180,7 @@ function cacheOffsets(){
 function onScroll(){
   const y=scrollY,line=y+viewH*.45;
   let cur=0;secTops.forEach((t,i)=>{if(t<line)cur=i});
-  const show=y>viewH*.55||hud.contains(document.activeElement); /* HUD focus-within 不隐藏 */
+  const show=y>viewH*.2||hud.contains(document.activeElement); /* HUD focus-within 不隐藏 */
   if(show!==lastShow){lastShow=show;hud.classList.toggle("show",show)}
   const p=Math.round(Math.min(1,Math.max(0,y/docH))*200)/200;
   if(p!==lastP){lastP=p;xp.style.transform="scaleX("+p+")";
@@ -239,7 +239,7 @@ hud.addEventListener("keydown",e=>{
 const bgPar=$("#bg-parallax"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv.getContext("2d");
 const fxCv=$("#fx-canvas"),fxCtx=fxCv?fxCv.getContext("2d"):null;
 let fxW=0,fxH=0,particles=[];
-const flies=Array.from({length:26},(_,i)=>({x:(i*.61803)%1,y:.55+((i*43)%10)/10*.4,
+const flies=Array.from({length:14},(_,i)=>({x:(i*.61803)%1,y:.55+((i*43)%10)/10*.4,
   ph:i*2.399,sp:.5+((i*31)%10)/10*.7}));
 function resizeFx(){
   if(fxCv){const w=Math.max(160,Math.round(fxCv.clientWidth/3)),h=Math.max(90,Math.round(fxCv.clientHeight/3));
@@ -328,7 +328,7 @@ let raf=0,running=false,lastT=0,lastFrame=0,heroVisible=true,panoTime=0;
 function frame(now){
   if(!running)return;
   raf=requestAnimationFrame(frame);
-  if(now-lastFrame<33)return; /* 33ms 节流合并所有层更新 */
+  if(now-lastFrame<20)return; /* 33ms 节流合并所有层更新 */
   const dt=Math.min(.08,(now-lastT)/1000||.033);lastT=now;lastFrame=now;
   seaTime+=dt;panoTime+=dt; /* 累计时间：重启不跳变 */
   if(coarse){tx=0;ty=0}
