@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=143") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=145") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -700,4 +700,7 @@ html.intro .topbar,html.intro .menu-btns{pointer-events:auto!important}
 @media(max-width:760px){.splash{right:-8px!important;bottom:-40px!important}}
 @media(max-height:500px){.menu-btns .mc-btn{min-height:44px!important}}
 .logo{text-shadow:0 4px 0 #3a3a3a,4px 4px 0 #222,-2px 0 0 #222,0 -2px 0 #555,6px 8px 0 rgba(0,0,0,.35)!important}
-.hero-scrim,.scrim{opacity:.72!important}
+/* v145 */
+html{scrollbar-width:auto;scrollbar-color:#5a3d22 #1a2e22}
+@media(max-height:640px){.menu-corner{display:none!important}}
+@media print{.logo,.logo span{color:#000!important;-webkit-text-fill-color:#000!important;text-shadow:none!important;background:none!important}}
