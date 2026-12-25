@@ -42,6 +42,12 @@ function armDuskSources(){
     else{if(img.dataset.srcset)img.srcset=img.dataset.srcset;if(img.dataset.src)img.src=img.dataset.src}
   });
 }
+function restoreDaySources(){
+  const pic=document.querySelector(".bg-pic");if(!pic)return;
+  const s=pic.querySelector("source"),im=pic.querySelector(".bg-day");
+  if(s&&s.dataset.daySrcset)s.srcset=s.dataset.daySrcset;
+  if(im&&im.dataset.daySrc){if(im.dataset.daySrcset)im.srcset=im.dataset.daySrcset;im.src=im.dataset.daySrc}
+}
 function disarmDuskSources(){
   document.querySelectorAll("source[data-srcset]").forEach(s=>{s.removeAttribute("srcset")});
   duskImgs.forEach(img=>{img.removeAttribute("srcset");img.removeAttribute("src")});
@@ -68,7 +74,7 @@ function loadDusk(){
 }
 function cancelDuskLoad(){
   duskToken++;duskPromise=null; /* 可取消：旧 promise 结果作废 */
-  disarmDuskSources();
+  disarmDuskSources();restoreDaySources();
 }
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 function syncThemeColor(on){if(themeMeta)themeMeta.setAttribute("content",on?"#2b1a33":"#07222e")} /* theme-color 随黄昏切换 */
@@ -96,7 +102,7 @@ async function setDusk(on,persist){
       if(duskState!=="loading")return; /* 已取消，不回滚覆盖 */
       /* 失败回滚并允许重试 */
       duskState="day";duskPromise=null;
-      disarmDuskSources();
+      disarmDuskSources();restoreDaySources();
       root.classList.remove("dusk","dusk-pending");
       btnDusk.setAttribute("aria-pressed","false");
       btnDusk.setAttribute("aria-label","黄昏背景加载失败，点击重试");
@@ -106,7 +112,7 @@ async function setDusk(on,persist){
     }
     duskState="dusk";
   }else{
-    duskState="day";
+    duskState="day";restoreDaySources();setTimeout(()=>{if(duskState==="day")disarmDuskSources()},1150);
   }
   root.classList.toggle("dusk",on);
   root.classList.remove("dusk-pending");
@@ -320,7 +326,7 @@ function drawSea(){
   for(const b of blobs){
     const y=H*(.02+b.d*.94);
     const seaW=(W<H?.38:.46)-b.d*(W<H?.20:.16); /* 随深度收窄，不洒前景沙滩 */
-    const rawX=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
+    const rawX=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7)+Math.sin(t*.9+b.ph*2)*(2+b.d*6); /* v161 向岸漂移，前景位移更大 */
     const x=Math.min(rawX,seaW*W-12);
     /* 量化闪烁:3档硬切,方块簇拼焦散,不用柔光椭圆 */
     const tw=.25+.75*(.5+.5*Math.sin(t*b.sp*2+b.ph*2));
@@ -353,14 +359,12 @@ function frame(now){
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
-  if(!sprite)makeSprite();
   resizeSea();resizeFx();
   running=true;lastT=performance.now();lastFrame=0;
   raf=requestAnimationFrame(frame);
 }
 function stopLoop(){running=false;cancelAnimationFrame(raf)}
 function drawStaticSea(){
-  if(!sprite)makeSprite();
   resizeSea();resizeFx();drawSea();particles.length=0;if(fxCtx)fxCtx.clearRect(0,0,fxW,fxH); /* 关动效只留静态海面 */
 }
 function resetTransforms(){
@@ -398,7 +402,7 @@ addEventListener("load",()=>{
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{cacheOffsets();onScroll()});
 cacheOffsets();onScroll();setTimeout(()=>{cacheOffsets();onScroll()},400);
 applyMotionState();
-window.__licraftReady=true;clearTimeout(window.__licraftWatchdog); /* watchdog 解除 */
+window.__licraftReady=true;clearTimeout(window.__licraftWatchdog);root.classList.remove("js-watchdog");document.querySelectorAll(".topbar button.icon-btn").forEach(e=>{e.disabled=false;e.removeAttribute("aria-disabled")});syncMotion(); /* watchdog 解除并恢复慢网误禁用 */
 })();
 
 /* v128 aria-live */
