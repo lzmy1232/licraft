@@ -178,8 +178,11 @@ function cacheOffsets(){
   secTops=secs.map(el=>el?el.getBoundingClientRect().top+scrollY:1e12);
 }
 function onScroll(){
+  const dh=document.documentElement.scrollHeight-innerHeight;
+  if(Math.abs(dh-docH)>2)cacheOffsets(); /* content-visibility渲染后高度变化重算 */
   const y=scrollY,line=y+viewH*.45;
   let cur=0;secTops.forEach((t,i)=>{if(t<line)cur=i});
+  if(y>=docH-2)cur=secs.length-1; /* 到底强制联系 */
   const show=y>viewH*.2||hud.contains(document.activeElement); /* HUD focus-within 不隐藏 */
   if(show!==lastShow){lastShow=show;hud.classList.toggle("show",show)}
   const p=Math.round(Math.min(1,Math.max(0,y/docH))*200)/200;
