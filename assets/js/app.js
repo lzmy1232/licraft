@@ -113,7 +113,7 @@ async function setDusk(on,persist){
   syncThemeColor(on);
   if(!motionOn())drawStaticSea(); /* 关动效切黄昏重画静态海 */
   btnDusk.setAttribute("aria-pressed",String(on));
-  btnDusk.setAttribute("aria-label","黄昏模式");
+  btnDusk.setAttribute("aria-label",on?"白天模式（当前黄昏，点击切换）":"黄昏模式（当前白天，点击切换）");
   btnDusk.title=on?"切换白天模式":"切换黄昏模式";
   labelDusk.textContent=on?"白天":"黄昏";
   if(persist)safeSet("licraft-dusk",on?"1":"0");
@@ -121,7 +121,7 @@ async function setDusk(on,persist){
 /* Save-Data 不预加载；hover 预载改 idle 门控，共享 promise */
 if(!saveData&&!(navigator.connection&&/(2g|3g)/.test(navigator.connection.effectiveType||""))){
   const btnD=document.querySelector("#btn-daynight");let hovT=0;
-  if(btnD){btnD.addEventListener("focus",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},1200)});btnD.addEventListener("pointerenter",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},1200)});
+  if(btnD){btnD.addEventListener("pointerenter",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},1200)});
     btnD.addEventListener("pointerleave",()=>clearTimeout(hovT));}
 }
 btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
@@ -132,7 +132,7 @@ if(root.classList.contains("dusk-pending")&&!(saveData&&!root.classList.contains
 
 /* ---- 动效三态：auto 跟随系统 / on 开（覆盖 Save-Data）/ off 关；still 锁定 ---- */
 const modeLabel=()=>({auto:"动效·自动（当前"+(motionOn()?"开":"关")+"），点击切换为"+(reducedMQ.matches||saveData?"开":"关"),on:"动效·开，点击切换为关",off:"动效·关，点击切换为跟随系统"});
-const modeShort={auto:"自动",on:"开",off:"关"}; /* 标签改动效，状态看图标与 aria */
+const modeShort={auto:"动效·自动",on:"动效·开",off:"动效·关"}; /* 标签改动效，状态看图标与 aria */
 function syncMotion(){
   root.dataset.motion=mode;
   root.classList.toggle("no-motion",!motionOn());
@@ -322,7 +322,7 @@ function drawSea(){
   ctx.globalCompositeOperation="lighter";
   ctx.fillStyle=dusk?"#ffd9a0":"#bffcff";
   for(const b of blobs){
-    const y=H*(.08+b.d*.88);
+    const y=H*(.02+b.d*.94);
     const seaW=(W<H?.38:.46)-b.d*(W<H?.20:.16); /* 随深度收窄，不洒前景沙滩 */
     const rawX=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
     const x=Math.min(rawX,seaW*W-12);
