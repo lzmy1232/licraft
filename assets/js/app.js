@@ -322,14 +322,14 @@ function drawSea(){
   ctx.fillStyle=dusk?"#ffd9a0":"#eaffff";
   for(const b of blobs){
     const y=H*(.08+b.d*.88);
-    const seaW=W<H?.45:.52;
+    const seaW=W<H?.38:.44;
     const x=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
     /* 量化闪烁:3档硬切,方块簇拼焦散,不用柔光椭圆 */
     const tw=Math.floor((.5+.5*Math.sin(t*b.sp*2+b.ph*2))*3)/2;
     if(tw<=0)continue;
-    const u=2+Math.round(b.d*3); /* 方块边长2-5 */
-    const n=3+Math.round(b.d*4);
-    ctx.globalAlpha=(dusk?.26:.38)*(.3+b.d*.7)*tw;
+    const u=1+Math.round(b.d*2); /* 方块边长2-5 */
+    const n=2+Math.round(b.d*3);
+    ctx.globalAlpha=(dusk?.20:.30)*(.3+b.d*.7)*tw;
     for(let k=0;k<n;k++){
       const ox=Math.round((x+((k*37+b.ph*10)%17-8)*(1+b.d))/4)*4;
       const oy=Math.round((y+((k*23)%7-3))/2)*2;

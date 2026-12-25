@@ -787,3 +787,18 @@ html[data-motion="off"] .splash,html.no-motion .splash{animation:none!important;
 .hero-text::before{inset:-28px -56px!important;background:radial-gradient(closest-side,rgba(4,24,36,.52),rgba(4,24,36,.24) 62%,transparent 100%)!important}
 /* 打印技能两列 */
 @media print{.inv-grid{grid-template-columns:1fr 1fr!important}}
+
+/* v151 critic fixes */
+.gui{content-visibility:visible!important;contain-intrinsic-size:none!important}
+.hero-text::before{opacity:.35!important}
+.logo-sub,.hero-line{background:rgba(20,28,18,.62);box-shadow:0 0 0 2px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.18);padding:.35em .6em;display:inline-block}
+.splash{background:transparent!important;border:0!important;box-shadow:none!important;color:#ffff54!important;text-shadow:2px 2px 0 #3f3f00!important;animation:splashPulse151 1.6s ease-in-out infinite!important}
+@keyframes splashPulse151{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(-5deg) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.splash{animation:none!important}}
+body.motion-off .splash{animation:none!important}
+.hud:not(.show){visibility:hidden!important}
+.hud.show{visibility:visible!important}
+.hud.show.idle{opacity:.85!important}
+.chunk-load{grid-template-columns:repeat(8,1fr)!important;grid-auto-rows:1fr!important;height:100%!important}
+.sea-canvas{opacity:.75}
+@media(max-width:640px){.menu{padding-bottom:12vh!important}.corner-br{display:none!important}}
