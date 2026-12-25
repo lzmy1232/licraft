@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李嘉豪 · 简历｜大模型应用开发 · 2027 届</title>
+<meta name="description" content="李嘉豪的公开简历：湖南涉外经济学院软件工程 2027 届，方向大模型应用开发。技能 Python / FastAPI / RAG / Agent / LangGraph。">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #16181c;
+    --muted: #5b6472;
+    --line: #d9dde3;
+    --green: #3f8a26;
+    --green-soft: #eef7e8;
+    --paper: #ffffff;
+    --bg: #eceef1;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
+    font-size: 14px; line-height: 1.7;
+  }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+
+  .toolbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 20px; background: #16181c; color: #f3f4f6;
+  }
+  .toolbar p { font-size: 13px; color: #b8bfca; }
+  .toolbar-act { display: flex; gap: 10px; flex-wrap: wrap; }
+  .tb {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 14px;
+    font: inherit; font-size: 13px; color: #f3f4f6; text-decoration: none; cursor: pointer;
+    background: #2b2f38; border: 2px solid #0b0c0f;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .14), 0 3px 0 rgba(0, 0, 0, .5);
+  }
+  .tb:hover { background: #363b46; text-decoration: none; }
+  .tb:active { transform: translateY(2px); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .14), 0 1px 0 rgba(0, 0, 0, .5); }
+  .tb--primary { background: #5fae38; color: #0f2109; font-weight: 700; }
+  .tb--primary:hover { background: #6cc043; }
+  :focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+
+  .sheet {
+    width: 210mm; min-height: 297mm; margin: 24px auto 40px; padding: 16mm 15mm 14mm;
+    background: var(--paper); box-shadow: 0 10px 30px rgba(0, 0, 0, .16);
+  }
+
+  .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-bottom: 14px; border-bottom: 3px solid var(--ink); }
+  .head h1 { font-size: 30px; line-height: 1.15; letter-spacing: .06em; font-weight: 700; }
+  .head .role { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--green); letter-spacing: .02em; }
+  .head .meta { text-align: right; font-size: 13px; color: var(--muted); line-height: 1.9; white-space: nowrap; }
+  .head .meta b { color: var(--ink); font-weight: 600; }
+
+  .sec { margin-top: 20px; }
+  .sec > h2 {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 15px; letter-spacing: .08em; font-weight: 700; margin-bottom: 10px;
+  }
+  .sec > h2::before { content: ""; width: 10px; height: 10px; background: var(--green); box-shadow: 2px 2px 0 #0b0c0f; flex: none; }
+  .sec > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; }
+  .row .sub { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .item + .item { margin-top: 10px; }
+  .item h3 { font-size: 14px; font-weight: 700; }
+  .item .desc { color: #333a45; margin-top: 2px; }
+  .bullets { margin-top: 6px; display: grid; gap: 4px; }
+  .bullets li { position: relative; padding-left: 16px; color: #333a45; }
+  .bullets li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 6px; height: 6px; background: var(--green); }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag { display: inline-block; padding: 1px 8px; font-size: 12px; background: var(--green-soft); color: #235314; border: 1px solid #cfe3c2; border-radius: 3px; }
+  .tag--plain { background: #f2f4f7; color: #3a4250; border-color: #dfe3e9; }
+
+  .skill-table { width: 100%; border-collapse: collapse; }
+  .skill-table th, .skill-table td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); }
+  .skill-table th { width: 116px; font-weight: 700; white-space: nowrap; }
+  .skill-table tr:last-child th, .skill-table tr:last-child td { border-bottom: 0; }
+  .skill-table td { color: #333a45; }
+
+  .empty {
+    padding: 12px 14px; background: #f7f8fa; border: 1px dashed #b9c0ca; color: var(--muted);
+    display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+  }
+  .empty b { color: var(--ink); font-weight: 600; }
+  .empty span { font-size: 12px; white-space: nowrap; }
+
+  .foot { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 840px) {
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 22px 18px 26px; box-shadow: none; }
+    .head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .head .meta { text-align: left; white-space: normal; }
+    .row { grid-template-columns: 1fr; gap: 2px; }
+    .empty { flex-direction: column; gap: 2px; }
+  }
+
+  @page { size: A4; margin: 12mm 0; }
+  @media print {
+    body { background: #fff; font-size: 12.5px; line-height: 1.6; }
+    .toolbar { display: none !important; }
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 0 14mm; box-shadow: none; }
+    .sec { break-inside: avoid; }
+    a { color: inherit; }
+    .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <p>公开简历 · 电话与邮箱暂不公开 · 按 Ctrl/⌘ + P 也可导出 PDF</p>
+  <div class="toolbar-act">
+    <a class="tb" href="index.html">← 返回主页</a>
+    <button class="tb tb--primary" type="button" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+</div>
+
+<main class="sheet" aria-label="李嘉豪的简历">
+  <header class="head">
+    <div>
+      <h1>李嘉豪</h1>
+      <p class="role">求职方向：大模型应用开发（2027 届）</p>
+    </div>
+    <p class="meta">
+      <b>湖南涉外经济学院</b> · 软件工程<br>
+      GitHub：<a href="https://github.com/lzmy1232" target="_blank" rel="noopener noreferrer">github.com/lzmy1232</a><br>
+      电话 / 邮箱：暂不公开
+    </p>
+  </header>
+
+  <section class="sec">
+    <h2>个人概况</h2>
+    <p class="desc">软件工程专业 2027 届本科生，方向为大模型应用开发。以 Python 和 FastAPI 为工程底座，围绕 RAG（检索增强生成）、Agent（智能体）与 LangGraph（流程编排）构建大模型应用能力，习惯用 Vibe Coding 的方式把想法快速做成可运行的作品。</p>
+  </section>
+
+  <section class="sec">
+    <h2>教育背景</h2>
+    <div class="item">
+      <div class="row">
+        <h3>湖南涉外经济学院 · 软件工程</h3>
+        <span class="sub">2027 届</span>
+      </div>
+      <p class="desc">当前在读。专业方向相关课程与技能训练围绕软件开发与工程实践展开。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>专业技能</h2>
+    <table class="skill-table">
+      <tbody>
+        <tr>
+          <th>Python</th>
+          <td>语言基础：脚本编写、数据处理与服务端开发；大模型应用的主要实现语言。</td>
+        </tr>
+        <tr>
+          <th>FastAPI</th>
+          <td>后端接口：把模型能力封装为 HTTP 服务，供前端或其他系统调用。</td>
+        </tr>
+        <tr>
+          <th>RAG</th>
+          <td>检索增强：先检索资料再生成回答，让模型输出有据可查。</td>
+        </tr>
+        <tr>
+          <th>Agent</th>
+          <td>智能体：让模型拆解任务、调用工具、多步执行。</td>
+        </tr>
+        <tr>
+          <th>LangGraph</th>
+          <td>流程编排：用图组织多节点、多轮次的 Agent 流程，管理执行状态。</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="desc" style="margin-top:8px;font-size:12px;color:var(--muted)">说明：以上为已确认的技术栈范围，不代表熟练度排名；熟练度自评等级待本人补充。</p>
+  </section>
+
+  <section class="sec">
+    <h2>项目经历</h2>
+    <div class="empty" role="note">
+      <b>项目经历整理中，暂未填写。</b>
+      <span>仅收录真实项目，不放占位数据</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>个人作品</h2>
+    <div class="item">
+      <div class="row">
+        <h3>个人 Vibe Coding 主页（本站）</h3>
+        <span class="sub">2026-12</span>
+      </div>
+      <p class="desc">以方块像素风为视觉语言、兼顾招聘阅读效率的个人主页：姓名、方向、技能、项目与联系入口一屏可达。</p>
+      <ul class="bullets">
+        <li>纯手写 HTML / CSS / 原生 JavaScript，零第三方脚本与组件依赖，桌面与手机端均可用。</li>
+        <li>像素图标、方块纹理与角色头像全部用 Canvas 自绘，未使用任何游戏原始贴图；动效可一键关闭。</li>
+        <li>支持昼夜切换、快捷栏导航（数字键 1–6）、经验条进度、箱子开启动画；附可打印的公开简历页。</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Vibe Coding</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>自我评价</h2>
+    <ul class="bullets">
+      <li>方向明确：把大模型应用开发作为求职方向，技能树围绕 RAG、Agent、LangGraph 持续搭建。</li>
+      <li>动手能力强：习惯先做出可运行的第一版，再持续迭代，而不是停留在方案层面。</li>
+      <li>重视真实：简历与主页只写经本人确认的内容，不编造经历、荣誉与数据。</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 李嘉豪 · 公开简历 v1</span>
+    <span>更多信息与项目更新见主页 index.html</span>
+  </footer>
+</main>
+
+</body>
+</html>
