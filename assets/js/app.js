@@ -391,6 +391,6 @@ window.__licraftReady=true;clearTimeout(window.__licraftWatchdog); /* watchdog �
 (function(){var live=document.getElementById("live-status");if(!live)return;
 function say(t){live.textContent="";setTimeout(function(){live.textContent=t},30)}
 var d=document.getElementById("btn-daynight"),m=document.getElementById("btn-motion");
-if(d)d.addEventListener("click",function(){setTimeout(function(){say(document.documentElement.classList.contains("dusk")?"已切换黄昏模式":"已切换白天模式")},60)});
-if(m)m.addEventListener("click",function(){setTimeout(function(){say("动画设置："+(document.documentElement.dataset.motion||"auto"))},60)});
+if(d)d.addEventListener("click",function(){setTimeout(function(){say(document.documentElement.classList.contains("dusk")?"已切换黄昏模式":"已切换白天模式")},900)});
+if(m)m.addEventListener("click",function(){setTimeout(function(){say("动画设置："+({auto:"自动",on:"开",off:"关"}[document.documentElement.dataset.motion||"auto"]))},60)});
 })();

@@ -523,3 +523,14 @@ html.intro .menu-inner,html.intro .topbar{pointer-events:auto!important}
 .gui{box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 6px 0 rgba(111,206,90,.55)}
 .sign{max-width:720px;margin-left:auto;margin-right:auto;background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 54px),linear-gradient(180deg,#8a5a2b,#6e451e)}
 @media(max-width:360px){.menu-btns{grid-template-columns:1fr!important}}
+
+/* v130 overnight critic fixes */
+.logo{text-shadow:none;background:linear-gradient(180deg,#fff 0%,#fff 55%,#e6efe0 100%);-webkit-background-clip:text;background-clip:text}
+.hero-text::before{background:radial-gradient(ellipse 68% 74% at 50% 50%,rgba(3,24,36,.66) 0%,rgba(3,24,36,.40) 55%,rgba(3,24,36,0) 82%)}
+.splash,#splash{background:none;border:none;box-shadow:none;padding:0;animation-duration:2.8s}
+.sign{background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 54px),linear-gradient(180deg,#d8b878,#c39a58)}
+.sign,.sign-sub,.sign-title{color:#241505}
+@media(max-width:430px){.menu-btns{grid-template-columns:1fr}.mc-btn{white-space:normal}}
+@media(max-width:360px){.menu-inner{padding-top:104px}}
+@media(max-height:500px){.hero-line{display:block;font-size:13px}.splash{display:none}}
+.inv-slot:hover,.project-card:hover,.slot:hover{transform:none;outline:2px solid #fff;outline-offset:-2px}
