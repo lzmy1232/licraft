@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=156") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=158") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -903,3 +903,44 @@ html.save-data .gui-title,html.save-data .sign h2,html.save-data .xp-level,html.
 /* 滚动条深海细条 */
 html{scrollbar-color:#14506b #051c28}
 @media print{.hero-text{background:none!important;border:0!important;box-shadow:none!important}.inv-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}.logo{filter:none!important}.logo span{color:#000!important;-webkit-text-fill-color:#000!important}}
+
+
+/* ===== v158 终局收敛层：焦散远海/forced-colors/打印/横屏/手机提示/顶栏标签 ===== */
+/* 焦散 clip 顶边上移，海平线附近也动；仍硬裁沙滩 */
+.sea-canvas{clip-path:polygon(0 10%,66% 10%,48% 100%,0 100%)!important}
+@media(max-width:760px){.sea-canvas{clip-path:polygon(0 12%,58% 12%,40% 100%,0 100%)!important}}
+/* splash 半透明深底保对比（白云上也可读） */
+.splash{background:rgba(16,26,16,.48)!important;padding:.16em .42em!important}
+/* hero 与按钮对齐线：石板收至 560 */
+.hero-text{max-width:min(560px,94vw)!important}
+/* 横屏恢复 v156 比例：小 Logo、藏 splash、按钮 520 */
+@media(orientation:landscape) and (max-height:500px){.logo{font-size:44px!important}.splash{display:none!important}.menu-btns{width:min(520px,calc(100vw - 32px))!important}}
+/* 手机恢复向下滚动提示（安全区上方，低调） */
+@media(max-width:760px){.menu-corner-r{display:block!important;right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;font-size:12px!important;background:rgba(8,30,42,.55);padding:6px 10px;border:2px solid rgba(0,0,0,.5)}}
+@media(max-height:640px){.menu-corner-r{display:none!important}}
+/* 手机顶栏保留微标签可辨认 */
+@media(max-width:760px){.topbar .icon-btn:not(.icon-github){width:56px!important;min-width:56px!important}.topbar .icon-btn:not(.icon-github) .icon-label{display:block!important;font-size:10px!important;line-height:1.1}}
+/* 平板技能 3 列去孤儿卡，卡等高 */
+@media(min-width:561px) and (max-width:900px){.inv-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.inv-slot{padding:10px!important}.inv-icon{width:34px!important;height:34px!important}}
+.inv-grid{align-items:stretch!important}
+/* 非交互卡取消 hover 暗示 */
+.inv-slot:hover,.project-card:hover{background:#12262f!important}
+/* 联系区后空场压缩 */
+.world{padding-bottom:56px!important}
+.foot{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+/* 极窄屏学校行可换行 */
+@media(max-width:340px){.logo-sub .nw{white-space:normal!important}.logo{font-size:52px!important}}
+/* forced-colors 终局（压过 v157 白字黄字） */
+@media(forced-colors:active){
+ .logo,.logo span{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;text-shadow:none!important;filter:none!important}
+ .splash{background:Canvas!important;color:CanvasText!important;text-shadow:none!important}
+ .hero-text{background:Canvas!important;border-color:CanvasText!important;box-shadow:none!important}
+ .logo-sub,.hero-line{color:CanvasText!important;text-shadow:none!important}
+ .mc-btn,.icon-btn,.sign-btn{forced-color-adjust:auto!important}
+}
+/* 打印终局（压过深色补丁层，勾选背景图形也不黑字压深底） */
+@media print{
+ .world,.gui,.inv-slot,.skill-line,.project-card,.sign{background:#fff!important;background-image:none!important;color:#000!important;box-shadow:none!important}
+ #profile,#skills,#projects{background-color:#fff!important}
+ .gui-title,.skill-group>h3,.p-name,.inv-slot h4,.project-text h3{color:#000!important}
+}
