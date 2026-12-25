@@ -239,7 +239,7 @@ hud.addEventListener("keydown",e=>{
 });
 
 /* ---- 统一 rAF 33ms 节流：全景 75s 慢移 56px + 海面焦散 ---- */
-const bgPar=$("#bg-parallax"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv.getContext("2d");
+const bgPar=$("#bg-parallax"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv?cv.getContext("2d"):null;
 const fxCv=$("#fx-canvas"),fxCtx=fxCv?fxCv.getContext("2d"):null;
 let fxW=0,fxH=0,particles=[];
 const flies=Array.from({length:14},(_,i)=>({x:(i*.61803)%1,y:.55+((i*43)%10)/10*.4,
@@ -401,4 +401,4 @@ if(m)m.addEventListener("click",function(){setTimeout(function(){say("动画设�
 })();
 
 /* v138 HUD idle fade */
-(function(){const h=document.querySelector('#hud');if(!h)return;let t;const wake=()=>{h.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>h.classList.add('idle'),3000)};['scroll','pointermove','touchstart','keydown'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()})();
+(function(){const h=document.querySelector('#hud');if(!h)return;let t;const wake=()=>{h.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('idle')},3000)};['scroll','pointermove','touchstart','keydown'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()})();
