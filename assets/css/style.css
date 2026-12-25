@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=160") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=162") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -989,3 +989,12 @@ html{scrollbar-color:#14506b #051c28}
 .sea-canvas{-webkit-mask-image:linear-gradient(100deg,#000 62%,transparent 96%);mask-image:linear-gradient(100deg,#000 62%,transparent 96%)}
 @media(min-width:1600px){.logo{font-size:150px!important}.menu-btns{width:500px!important}.hero-text{width:500px!important;max-width:500px!important}.mc-btn-main{min-height:64px!important}}
 @media print{.foot{padding-bottom:16px!important}.hero-text{background:none!important}}
+
+/* v162: 字体版本统一/手机太阳构图/海面羽化/forced-colors/HUD方形/overlay过渡/按钮对比 */
+.menu-overlay{transition:background 1.1s ease}
+.bg-img{filter:saturate(1.02) brightness(1)!important}
+.sea-canvas{-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%),linear-gradient(100deg,#000 62%,transparent 96%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 18%),linear-gradient(100deg,#000 62%,transparent 96%);mask-composite:intersect;opacity:.72!important}
+@media(max-width:760px){.bg-img{object-position:30% 55%!important}.bg-parallax{inset:-40px -56px!important}.hud{width:min(360px,calc(100vw - 24px))!important}.hud .slot{aspect-ratio:1!important}}
+.mc-btn{background:linear-gradient(180deg,#6f6f6f,#565656 45%,#454545)!important}
+@media(forced-colors:active){.bg-wrap,.sea-canvas,.menu-overlay{display:none!important}.menu{background:Canvas!important}.logo{background:Canvas!important;padding:0 12px}}
+.mc-btn-main{background:linear-gradient(180deg,#357a2b,#2e7a26 45%,#1e5c18)!important}
