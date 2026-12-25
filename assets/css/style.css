@@ -866,3 +866,40 @@ html.intro-fade .menu-inner,html.intro-fade .topbar{animation:none!important}
 .inv-slot{background-image:repeating-conic-gradient(rgba(255,255,255,.025) 0 25%,transparent 0 50%);background-size:24px 24px}
 @media(prefers-reduced-motion:reduce){html[data-motion="on"] .splash{animation:splash-pulse 2.8s ease-in-out infinite!important}}
 html.save-data .gui-title,html.save-data .sign h2,html.save-data .xp-level,html.save-data .menu-corner-l{font-family:"PingFang SC","Microsoft YaHei",sans-serif!important}
+
+/* ===== v157 critic fixes ===== */
+/* 手机首屏成组:logo+副标题+按钮不再撕开 */
+@media(max-width:760px) and (min-height:641px){.menu-inner{justify-content:center!important;padding-top:76px!important;padding-bottom:calc(56px + env(safe-area-inset-bottom))!important}.logo-wrap{margin-bottom:6px!important;padding-top:0!important}.hero-text{margin-top:44px!important}.menu-btns{margin-top:20px!important}.menu-corner{display:none!important}}
+/* 下半页去方格纸,泥土噪点暗角+面板微差 */
+.world{background:radial-gradient(90% 420px at 18% 0%,rgba(64,190,220,.18),transparent 60%),linear-gradient(180deg,#0a3548,#051c28 42%,#04141e)!important}
+#profile{background-color:#0c2a38!important}#skills{background-color:#0a2233!important}#projects{background-color:#102a30!important}
+.inv-grid{align-items:start!important}
+.inv-slot{background-image:none!important;background-color:#12262f!important;height:auto!important;min-height:0!important}
+/* 焦散硬裁海面区,不洒沙滩草地 */
+.sea-canvas{clip-path:polygon(0 34%,62% 34%,46% 100%,0 100%)}
+@media(max-width:760px){.sea-canvas{clip-path:polygon(0 36%,54% 36%,38% 100%,0 100%)}}
+/* HUD压高+idle对比 */
+.hud.show.idle{opacity:.82!important}
+.hud .slot{min-height:48px!important}
+.hud-bars{transform:scale(.88);transform-origin:bottom center;margin-bottom:-4px}
+.world section{scroll-margin-bottom:120px}
+/* chunk减故障感 */
+.chunk-load i{background:rgba(10,52,72,.28)!important}
+/* splash无底黄字硬描边 */
+.splash{background:transparent!important;box-shadow:none!important;color:#ffff54!important;text-shadow:2px 0 0 #3f3f00,-2px 0 0 #3f3f00,0 2px 0 #3f3f00,0 -2px 0 #3f3f00,3px 3px 0 rgba(0,0,0,.55)!important;padding:0!important}
+/* Logo纯白硬阴影,去绿细线 */
+.logo span{background:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+.logo{filter:drop-shadow(4px 4px 0 rgba(0,0,0,.6))!important}
+/* hero石板衬底 */
+.hero-text{background:rgba(10,34,44,.72)!important;border:2px solid rgba(0,0,0,.65)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -3px 0 rgba(0,0,0,.4),4px 4px 0 rgba(0,0,0,.35)!important}
+.hero-text::before{display:none!important}
+/* 手机顶栏瘦身:只留图标+GitHub */
+@media(max-width:760px){.topbar .icon-btn:not(.icon-github){width:46px!important;min-width:46px!important}.topbar .icon-btn:not(.icon-github) .icon-label{display:none!important}}
+/* 横屏层级 */
+@media(orientation:landscape) and (max-height:500px){.logo{font-size:54px!important}.menu-btns{width:min(420px,calc(100vw - 32px))!important}.splash{display:block!important;font-size:11px!important}}
+/* pressed黄昏不像焦点环 */
+#btn-daynight[aria-pressed="true"]{outline:none!important;box-shadow:inset 0 3px 0 rgba(0,0,0,.55),inset 0 0 0 2px #7ee787!important}
+#btn-daynight:focus-visible{outline:3px solid #ffd83d!important;outline-offset:2px}
+/* 滚动条深海细条 */
+html{scrollbar-color:#14506b #051c28}
+@media print{.hero-text{background:none!important;border:0!important;box-shadow:none!important}.inv-icon{print-color-adjust:exact;-webkit-print-color-adjust:exact}.logo{filter:none!important}.logo span{color:#000!important;-webkit-text-fill-color:#000!important}}
