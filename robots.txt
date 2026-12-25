@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lzmy1232.github.io/licraft/sitemap.xml

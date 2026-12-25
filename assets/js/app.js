@@ -8,36 +8,20 @@ const STILL=location.search.includes("still");
 let seed=20271225; const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
 const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 
-/* ---- 程序纹理 ---- */
-function texture(palette,size){
-  const c=document.createElement('canvas');c.width=c.height=size||16;
-  const x=c.getContext('2d');
-  for(let i=0;i<c.width;i++)for(let j=0;j<c.height;j++){
-    x.fillStyle=palette[Math.floor(rnd()*palette.length)];
-    x.fillRect(i,j,1,1);
-  }
-  return 'url('+c.toDataURL()+')';
-}
-const root=document.documentElement.style;
-root.setProperty('--dirt',texture(['#8a5a2b','#7a4e24','#96652f','#6e4520','#a06a33','#5d3a1a']));
-root.setProperty('--stone',texture(['#7d7d7d','#6f6f6f','#8a8a8a','#666','#757575']));
-root.setProperty('--planks',texture(['#b08d57','#a8844f','#bb975f','#9c7a45']));
-root.setProperty('--sand',texture(['#e8dcc0','#dfd0ac','#f0e6cc','#d5c298','#e2d4b4']));
-
 /* ---- 标语轮换 ---- */
 const splashes=['把大模型做成能用的应用！','Vibe Coding!','海边光影！','Python 驱动！','RAG / Agent / LangGraph！','也试试进入世界！'];
-let si=0;setInterval(()=>{si=(si+1)%splashes.length;$('#splash').textContent=splashes[si];},4200);
+let si=0;setInterval(()=>{if(document.body.classList.contains('no-motion'))return;si=(si+1)%splashes.length;$('#splash').textContent=splashes[si];},4200);
 
 /* ---- 主菜单：图片背景视差 + 黄昏切换 ---- */
-let dusk=false;
+let dusk=false;try{dusk=localStorage.getItem('licraft-dusk')==='1';if(dusk){document.body.classList.add('dusk');$('#btn-daynight').textContent='切换清晨';}}catch(e){} addEventListener('load',()=>{const i=new Image();i.src=innerWidth<760?'assets/img/beach-dusk-mobile.webp':'assets/img/beach-dusk.webp';});
 $('#btn-daynight').addEventListener('click',e=>{
-  dusk=!dusk;document.body.classList.toggle('dusk',dusk);
+  dusk=!dusk;document.body.classList.toggle('dusk',dusk);try{localStorage.setItem('licraft-dusk',dusk?'1':'0');}catch(e){}
   e.target.textContent=dusk?'切换清晨':'切换黄昏';click();
 });
 
 /* ---- 点击音 ---- */
 let AC=null;
-function click(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+function click(){if(document.body.classList.contains('no-motion'))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
   const o=AC.createOscillator(),gn=AC.createGain();
   o.type='square';o.frequency.value=660;gn.gain.setValueAtTime(.05,AC.currentTime);
   gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.07);
@@ -58,7 +42,7 @@ document.querySelectorAll('.mc-btn,.slot').forEach(b=>b.addEventListener('click'
 /* ---- 技能背包 ---- */
 const ico=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="'+p+'"/></svg>';
 const skills=[
-  ['Python','工程主力：写脚本与后端逻辑','#3a7ca5',ico('M4 4h16v4H8v3h10v3H8v6H4z')],
+  ['Python','工程主力：写脚本与后端逻辑','#3a7ca5',ico('M6 3h9v3h3v6h-8v3h8v6H9v-3H6zM9 6v3h6V6z')],
   ['FastAPI','接口服务：把模型能力做成 API','#2e9a7a',ico('M13 2 4 14h6l-1 8 9-12h-6z')],
   ['RAG','检索增强：文档切分、向量检索与问答','#7a4a9a',ico('M10 3a7 7 0 1 0 4.4 12.5L21 22l1.5-1.5-6.6-6.6A7 7 0 0 0 10 3zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z')],
   ['Agent','智能体编排：工具调用与任务拆解','#c96a2e',ico('M12 2v3M5 8h14v10H5zM9 12h2v2H9zm4 0h2v2h-2zM9 20h6v2H9z')],
@@ -89,7 +73,7 @@ function onScroll(){
   document.querySelectorAll('.slot').forEach(a=>
     a.classList.toggle('is-on',a.getAttribute('href')==='#'+cur));
 }
-addEventListener('scroll',onScroll,{passive:true});addEventListener('load',onScroll);addEventListener('hashchange',()=>setTimeout(onScroll,60));onScroll();setTimeout(onScroll,400);
+let scrollTick=false;addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(()=>{onScroll();scrollTick=false;});}},{passive:true});addEventListener('load',onScroll);addEventListener('hashchange',()=>setTimeout(onScroll,60));onScroll();setTimeout(onScroll,400);
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
   const n=parseInt(e.key,10);
