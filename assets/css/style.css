@@ -38,13 +38,6 @@ html.dusk .bg-dusk{opacity:1}
 .sea-canvas{position:absolute;left:-2%;right:-2%;bottom:-2%;width:104%;height:52%;pointer-events:none;
   image-rendering:pixelated;opacity:.8;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
-/* 大前景：同图底部地形放大层，羽化上沿，反向视差（替代旧故障条） */
-.fg-layer{position:absolute;left:-76px;right:-76px;bottom:-46px;height:36%;pointer-events:none;will-change:transform;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 46%);mask-image:linear-gradient(180deg,transparent,#000 46%)}
-.fg-layer picture{position:absolute;inset:0;display:block}
-.fg-img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;display:block;transform:scale(1.15);transform-origin:72% 100%}
-.fg-dusk{opacity:0;transition:opacity 1.1s ease}
-html.dusk .fg-dusk{opacity:1}
 /* 合并全屏层：光晕+压暗+暗角一层搞定 */
 .menu-overlay{position:absolute;inset:0;pointer-events:none;
   background:
@@ -135,7 +128,7 @@ html[data-motion="off"] .icon-btn .ic-play{display:block}
 @keyframes peek-fade{0%,100%{opacity:.45;transform:translateY(0)}50%{opacity:1;transform:translateY(4px)}}
 /* 离屏暂停 CSS 动画 + 释放 will-change */
 html.hero-off .splash,html.hero-off .menu-corner-r{animation-play-state:paused}
-html.hero-off .bg-parallax,html.hero-off .fg-layer{will-change:auto}
+html.hero-off .bg-parallax{will-change:auto}
 
 /* 开屏：按钮 visibility 随动画，不可点不可见态 */
 html.intro .bg-wrap{animation:intro-zoom .6s cubic-bezier(.2,.8,.3,1) both}
@@ -277,8 +270,6 @@ html.intro-fade .menu-inner,html.intro-fade .topbar{animation:intro-fade .28s ea
   .sign-btn:hover{background:#38260a;color:#fff3cf}
 }
 
-/* 窄屏前景层会露出重复地标，只在宽屏启用 */
-@media(max-width:1023px){.fg-layer{display:none}}
 /* ===== 手机：统一 16px 边距，菜单下移露 peek ===== */
 @media(max-width:760px){
   .menu{min-height:calc(100vh - 56px);min-height:calc(100svh - 56px)}
@@ -322,7 +313,6 @@ html.intro-fade .menu-inner,html.intro-fade .topbar{animation:intro-fade .28s ea
   .menu-btns{margin-top:14px;width:min(520px,calc(100vw - 32px))}
   .mc-btn{min-height:44px}
   .mc-btn-main{min-height:48px}
-  .fg-layer{display:none}
   .hud-bars{display:none}
 }
 
@@ -340,7 +330,7 @@ html.intro-fade .menu-inner,html.intro-fade .topbar{animation:intro-fade .28s ea
 html.no-motion,html.still{scroll-behavior:auto}
 html.no-motion *,html.no-motion *::before,html.no-motion *::after,
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
-html.no-motion .bg-dusk,html.no-motion .fg-dusk,html.still .bg-dusk,html.still .fg-dusk{transition:opacity .15s ease!important}
+html.no-motion .bg-dusk,html.still .bg-dusk{transition:opacity .15s ease!important}
 html.no-motion .hud,html.still .hud{transform:translate(-50%,0);opacity:0;transition:opacity .15s ease,visibility 0s linear .15s!important}
 html.no-motion .hud.show,html.still .hud.show,html.no-motion .hud:focus-within,html.still .hud:focus-within{opacity:1;visibility:visible;transition:opacity .15s ease!important}
 html.still .chunk-load,html.save-data .chunk-load,html.js-watchdog .chunk-load{display:none!important}
@@ -349,7 +339,7 @@ html.still .chunk-load,html.save-data .chunk-load,html.js-watchdog .chunk-load{d
   html:not([data-motion="on"]){scroll-behavior:auto}
   html:not([data-motion="on"]) *,html:not([data-motion="on"]) *::before,html:not([data-motion="on"]) *::after{
     animation:none!important;transition:none!important}
-  html:not([data-motion="on"]) .bg-dusk,html:not([data-motion="on"]) .fg-dusk{transition:opacity .15s ease!important}
+  html:not([data-motion="on"]) .bg-dusk{transition:opacity .15s ease!important}
 }
 /* forced-colors */
 @media(forced-colors:active){
@@ -425,8 +415,6 @@ html.intro .bg-wrap{animation:intro-zoom .9s cubic-bezier(.16,1,.3,1) both}
 .splash{text-shadow:2px 0 0 #2a1e00,-2px 0 0 #2a1e00,0 2px 0 #2a1e00,0 -1px 0 #2a1e00,3px 3px 0 rgba(0,0,0,.6)}
 
 /* ===== v13 通宵：像素云/萤火/点击粒子/HUD经验条 ===== */
-.sky-canvas{position:absolute;left:0;right:0;top:0;width:100%;height:46%;pointer-events:none;image-rendering:pixelated;opacity:.9;
-  -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
 .fx-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated;z-index:4}
 .xp-bar{position:relative;height:7px;background:linear-gradient(180deg,#0a2a1a,#061c26);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 .xp-bar::after{content:"";position:absolute;inset:0;pointer-events:none;
@@ -436,11 +424,10 @@ html.intro .bg-wrap{animation:intro-zoom .9s cubic-bezier(.16,1,.3,1) both}
 .hud-bars{position:relative;align-items:flex-end}
 .xp-level{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-family:var(--pixel);
   font-size:15px;line-height:1;color:#8fe65a;text-shadow:2px 2px 0 #123d0c,-1px 0 0 #123d0c,0 -1px 0 #123d0c}
-@media(max-width:760px){.xp-bar{height:6px}.sky-canvas{height:38%}}
-@media print{.sky-canvas,.fx-canvas{display:none!important}}
+@media(max-width:760px){.xp-bar{height:6px}}
+@media print{.fx-canvas{display:none!important}}
 
 /* v124 通宵挑刺修复 */
-#splash{background:rgba(20,30,20,.55);padding:2px 10px;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
 .mc-btn-ghost{background:linear-gradient(180deg,#7d7d7d,#5a5a5a 45%,#4a4a4a);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.55)}
 #fx-canvas{z-index:1!important}
 .intro .topbar,.intro .menu-inner{pointer-events:none}
@@ -448,14 +435,66 @@ html.intro .bg-wrap{animation:intro-zoom .9s cubic-bezier(.16,1,.3,1) both}
 @media(max-width:900px){.inv-grid{grid-template-columns:repeat(2,1fr)!important}}
 
 /* v125 挑刺修复 */
-.fg-layer{display:none!important}
-.sky-canvas{display:none!important}
 html.intro .menu-inner,html.intro .topbar{pointer-events:auto!important}
-#splash{background:rgba(15,25,15,.72);animation-duration:2.4s}
+#splash{animation-duration:2.4s}
 .mc-btn-main{background:linear-gradient(180deg,#2f7d27,#1e5c18)!important}
-.mc-btn-ghost{background:rgba(40,26,12,.82)!important;border-color:#d9a441!important;color:#ffe9b0!important}
 .menu-corner-r{text-decoration:none;cursor:pointer}
 @media(max-height:500px){.splash{font-size:11.5px!important;bottom:-34px!important}.hero-text{margin-top:44px!important}}
 @media(max-width:760px){.menu-inner{justify-content:flex-start!important;padding-top:16vh}.hero-text{margin-top:52px}}
 @media(max-width:1023px) and (orientation:portrait){.bg-parallax{inset:-36px!important}}
 @media(max-width:760px){.mc-btn{white-space:nowrap;font-size:15px;padding-left:8px;padding-right:8px}}
+
+/* ===== v126 挑刺优先项 ===== */
+/* 11 动效标签不换行、按钮加宽 */
+.topbar .icon-btn{width:72px}
+.icon-label{white-space:nowrap;font-size:.78rem}
+/* 5 首屏占满一屏，底部不再露出土条 */
+.menu{min-height:100vh;min-height:100svh}
+/* 20 焦散只洒水面：上沿羽化 + 斜向遮罩挡住右侧草地/房子 */
+.sea-canvas{
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 24%),linear-gradient(102deg,#000 0 40%,rgba(0,0,0,.5) 56%,transparent 72%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent,#000 24%),linear-gradient(102deg,#000 0 40%,rgba(0,0,0,.5) 56%,transparent 72%);
+  mask-composite:intersect}
+/* 3 splash 去底色，斜贴 Logo 右下，黄字硬描边 */
+.splash,#splash{left:auto;right:-52px;bottom:-16px;padding:0;background:none;border:0;box-shadow:none;
+  color:#ffe14d;transform:rotate(-8deg);
+  text-shadow:2px 0 0 #2a1e00,-2px 0 0 #2a1e00,0 2px 0 #2a1e00,0 -2px 0 #2a1e00,2px 2px 0 #2a1e00,-2px 2px 0 #2a1e00,3px 4px 0 rgba(0,0,0,.55)}
+@keyframes splash-pulse{from{transform:rotate(-8deg) scale(1)}to{transform:rotate(-8deg) scale(1.06)}}
+@keyframes splash-in{from{opacity:0;transform:rotate(-20deg) scale(.4)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+.hero-text{margin-top:44px}
+/* 12 次按钮统一石质 */
+.mc-btn-ghost{background:linear-gradient(180deg,var(--stone-hi),var(--stone));border-color:#000;color:#fff;font-weight:700;
+  box-shadow:inset 2px 2px 0 rgba(255,255,255,.42),inset -2px -3px 0 rgba(0,0,0,.45),0 3px 0 rgba(0,0,0,.45)}
+@media(hover:hover) and (pointer:fine){
+  .mc-btn-ghost:hover{background:linear-gradient(180deg,#546670,#3d4a52);
+    box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -3px 0 rgba(0,0,0,.4),0 0 0 2px #fff}}
+/* 14 左下小牌删底衬，改版本号小字 */
+.menu-corner-l{background:none;border:0;padding:0;font-size:11px;letter-spacing:.04em;opacity:.9;
+  text-shadow:1px 1px 0 rgba(0,0,0,.75)}
+@media(max-width:760px){
+  .menu{min-height:100vh;min-height:100svh}
+  /* 35 手机保留 GitHub，三按钮并排 */
+  .icon-github{display:flex}
+  .topbar .icon-btn{width:68px;min-height:54px}
+  .splash,#splash{right:-26px;bottom:-14px;font-size:13px}
+  .hero-text{margin-top:40px}
+  /* 34 副标题均衡断行：两段各一行 */
+  .logo-sub{line-height:1.6}
+  .logo-sub .nw{display:block}
+  .logo-sep{display:none}
+  .menu-corner-l{display:block}
+  .sea-canvas{
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 24%),linear-gradient(96deg,#000 0 34%,rgba(0,0,0,.45) 50%,transparent 66%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(180deg,transparent,#000 24%),linear-gradient(96deg,#000 0 34%,rgba(0,0,0,.45) 50%,transparent 66%);
+    mask-composite:intersect}
+}
+@media(max-width:360px){
+  .topbar .icon-btn{width:60px;min-height:52px}
+  .splash{white-space:nowrap;right:-14px;font-size:12px}
+}
+@media(max-height:500px){
+  .splash,#splash{right:-30px;bottom:-12px}
+  .hero-text{margin-top:36px!important}
+}
