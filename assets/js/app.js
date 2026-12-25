@@ -52,7 +52,7 @@ function loadOneDusk(img,token){
   return new Promise(resolve=>{
     let settled=false;
     const done=ok=>{if(!settled){settled=true;resolve(ok&&token===duskToken)}};
-    const timer=setTimeout(()=>done(img.complete&&img.naturalWidth>0),6000); /* 超时 6s */
+    const timer=setTimeout(()=>done(img.complete&&img.naturalWidth>0),15000);
     const finish=ok=>{clearTimeout(timer);done(ok)};
     if(img.decode)img.decode().then(()=>finish(true)).catch(()=>finish(img.complete&&img.naturalWidth>0));
     else{img.onload=()=>finish(true);img.onerror=()=>finish(false)}
@@ -113,7 +113,7 @@ async function setDusk(on,persist){
   syncThemeColor(on);
   if(!motionOn())drawStaticSea(); /* 关动效切黄昏重画静态海 */
   btnDusk.setAttribute("aria-pressed",String(on));
-  btnDusk.setAttribute("aria-label","黄昏模式");
+  btnDusk.setAttribute("aria-label",on?"白天，切换白天模式":"黄昏，切换黄昏模式");
   btnDusk.title=on?"切换白天模式":"切换黄昏模式";
   labelDusk.textContent=on?"白天":"黄昏";
   if(persist)safeSet("licraft-dusk",on?"1":"0");
@@ -130,7 +130,7 @@ if(root.classList.contains("dusk-pending")&&!(saveData&&!root.classList.contains
 }
 
 /* ---- 动效三态：auto 跟随系统 / on 开（覆盖 Save-Data）/ off 关；still 锁定 ---- */
-const modeLabel={auto:"动效·自动，点击切换为开",on:"动效·开，点击切换为关",off:"动效·关，点击切换为跟随系统"};
+const modeLabel=()=>({auto:"动效·自动（当前"+(motionOn()?"开":"关")+"），点击切换为"+(reducedMQ.matches||saveData?"开":"关"),on:"动效·开，点击切换为关",off:"动效·关，点击切换为跟随系统"});
 const modeShort={auto:"自动",on:"开",off:"关"}; /* 标签改动效，状态看图标与 aria */
 function syncMotion(){
   root.dataset.motion=mode;
@@ -142,8 +142,8 @@ function syncMotion(){
     labelMotion.textContent="自动";
     return;
   }
-  btnMotion.setAttribute("aria-label",modeLabel[mode]+(saveData&&mode!=="on"?"（省流量模式下默认关，手动开可覆盖）":""));
-  btnMotion.title=modeLabel[mode].split("，")[0];
+  btnMotion.setAttribute("aria-label",modeLabel()[mode]+(saveData&&mode!=="on"?"（省流量模式下默认关，手动开可覆盖）":""));
+  btnMotion.title=modeLabel()[mode].split("，")[0];
   labelMotion.textContent=modeShort[mode];
 }
 btnMotion.addEventListener("click",()=>{
