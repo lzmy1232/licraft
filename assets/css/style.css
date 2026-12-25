@@ -557,3 +557,11 @@ html.intro-done .topbar,html.intro-fade .topbar{visibility:visible}
 @media(max-height:500px){.mc-btn{min-height:44px}.hero-line{display:none}}
 @media(max-width:360px){.menu-inner{padding-top:72px}.topbar .icon-btn{width:54px}}
 .hero-text::before{inset:-60px -140px;background:radial-gradient(ellipse closest-side at 50% 50%,rgba(3,24,36,.60) 0%,rgba(3,24,36,.32) 55%,rgba(3,24,36,0) 100%)}
+/* v132 overnight fixes */
+@media(max-width:560px){.inv-grid{grid-template-columns:1fr!important}}
+.splash,#splash{transform:rotate(-8deg)}
+html.no-motion .splash,html.still .splash{transform:rotate(-8deg)!important}
+@media(prefers-reduced-motion:reduce){.splash,#splash{transform:rotate(-8deg)!important}}
+html.intro .splash{animation-duration:.4s,1.2s}
+@media print{.splash,#splash{display:none!important}.world,.sign,.logo{background:none!important;color:#000!important}}
+@media(forced-colors:active){.splash,#splash{background:Canvas!important;color:CanvasText!important}}
