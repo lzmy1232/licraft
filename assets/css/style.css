@@ -944,3 +944,10 @@ html{scrollbar-color:#14506b #051c28}
  #profile,#skills,#projects{background-color:#fff!important}
  .gui-title,.skill-group>h3,.p-name,.inv-slot h4,.project-text h3{color:#000!important}
 }
+
+/* v159: 海更动/石板收窄/顶栏安全区+12px标签/手机焦散避沙滩/HUD键盘 */
+.hero-text{max-width:min(500px,92vw)!important;background:rgba(10,34,44,.62)!important}
+@media(max-width:760px){.topbar{top:calc(10px + env(safe-area-inset-top))!important;right:calc(10px + env(safe-area-inset-right))!important}.topbar .icon-btn:not(.icon-github){width:60px!important;min-width:60px!important}.topbar .icon-btn:not(.icon-github) .icon-label{font-size:12px!important}.sea-canvas{clip-path:polygon(0 12%,52% 12%,30% 78%,0 78%)!important}.splash{bottom:-34px!important}.hero-text{margin-top:52px!important}}
+.hud:not(.show):not(:focus-within){visibility:hidden!important}
+.hud:focus-within{visibility:visible!important}
+@media print{.hero-text{background:none!important}}
