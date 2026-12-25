@@ -31,7 +31,7 @@ $("#splash").textContent="方块世界，认真做后端";
 /* ---- 黄昏状态机：busy / 失败可重试 / srcset 无条件装 / ?dusk 不落盘 ---- */
 const btnDusk=$("#btn-daynight"),btnMotion=$("#btn-motion");
 const labelDusk=$("#label-daynight"),labelMotion=$("#label-motion");
-const duskImgs=[...document.querySelectorAll(".bg-dusk,.fg-dusk")];
+const duskImgs=[...document.querySelectorAll(".bg-dusk")];
 let duskState="day"; /* day | loading | dusk */
 function armDuskSources(){
   document.querySelectorAll("source[data-srcset]").forEach(s=>{s.srcset=s.dataset.srcset});
@@ -46,8 +46,6 @@ function disarmDuskSources(){
 }
 let duskPromise=null,duskToken=0,duskGen=0;
 function loadOneDusk(img,token){
-  /* 前景层窄屏隐藏时不加载其图，避免 lazy+display:none 永不完成拖死 Promise.all */
-  if(img.classList.contains("fg-dusk")&&innerWidth<=1023)return Promise.resolve(true);
   img.loading="eager";
   return new Promise(resolve=>{
     let settled=false;
@@ -237,35 +235,15 @@ hud.addEventListener("keydown",e=>{
   }
 });
 
-/* ---- 统一 rAF 33ms 节流：全景 75s 慢移 56px + 前景反向视差 + 海面焦散 ---- */
-const bgPar=$("#bg-parallax"),fg=$("#fg-layer"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv.getContext("2d");
-const skyCv=$("#sky-canvas"),skyCtx=skyCv?skyCv.getContext("2d"):null;
+/* ---- 统一 rAF 33ms 节流：全景 75s 慢移 56px + 海面焦散 ---- */
+const bgPar=$("#bg-parallax"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv.getContext("2d");
 const fxCv=$("#fx-canvas"),fxCtx=fxCv?fxCv.getContext("2d"):null;
-let skyW=0,skyH=0,fxW=0,fxH=0,particles=[];
-const clouds=Array.from({length:5},(_,i)=>({x:(i*.173+.04)%1,y:.06+((i*37)%10)/10*.5,
-  s:.7+((i*41)%10)/10*.9,sp:.004+((i*29)%10)/10*.006,seed:i*7+3}));
+let fxW=0,fxH=0,particles=[];
 const flies=Array.from({length:26},(_,i)=>({x:(i*.61803)%1,y:.55+((i*43)%10)/10*.4,
   ph:i*2.399,sp:.5+((i*31)%10)/10*.7}));
 function resizeFx(){
-  if(skyCv){const w=Math.max(160,Math.round(skyCv.clientWidth/4)),h=Math.max(60,Math.round(skyCv.clientHeight/4));
-    if(w!==skyW||h!==skyH){skyW=w;skyH=h;skyCv.width=w;skyCv.height=h}}
   if(fxCv){const w=Math.max(160,Math.round(fxCv.clientWidth/3)),h=Math.max(90,Math.round(fxCv.clientHeight/3));
     if(w!==fxW||h!==fxH){fxW=w;fxH=h;fxCv.width=w;fxCv.height=h}}
-}
-function drawSky(){
-  if(!skyCtx)return;
-  const dusk=root.classList.contains("dusk"),t=seaTime;
-  skyCtx.clearRect(0,0,skyW,skyH);
-  /* 像素云：方块台阶云，缓慢漂移，黄昏染粉橙 */
-  for(const cl of clouds){
-    const cw=skyW*.11*cl.s,ch=skyH*.16*cl.s,u=cw/8;
-    const x=(((cl.x+t*cl.sp)%1.25)-.12)*skyW,y=cl.y*skyH;
-    skyCtx.fillStyle=dusk?"rgba(255,170,150,.22)":"rgba(255,255,255,.28)";
-    const rows=[[2+(cl.seed%2),0,3+(cl.seed%3)],[1,1,5+(cl.seed%3)],[0,2,7+(cl.seed%2)],[1+(cl.seed%3),3,4]];
-    for(const r of rows)skyCtx.fillRect(x+r[0]*u,y+r[1]*u*.62,r[2]*u,u*.62+1);
-    skyCtx.fillStyle=dusk?"rgba(120,60,90,.18)":"rgba(150,190,215,.22)";
-    skyCtx.fillRect(x+u,y+3.4*u*.62,5*u,u*.3);
-  }
 }
 function drawFx(dt){
   if(!fxCtx)return;
@@ -336,7 +314,7 @@ function drawSea(){
   ctx.globalCompositeOperation="lighter";
   for(const b of blobs){
     const y=H*(.08+b.d*.88);
-    const x=(((b.x+t*b.drift)%1)+1)%1*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
+    const x=((((b.x+t*b.drift)%1)+1)%1*.84)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7); /* 焦散只洒左侧水面 */
     const tw=.5+.5*Math.sin(t*b.sp*2+b.ph*2);
     const rx=(7+b.d*34)*(.7+tw*.5),ry=rx*(.2+b.d*.12);
     ctx.globalAlpha=(dusk?.12:.18)*(.25+b.d*.75)*(.35+tw*.65);
@@ -356,9 +334,8 @@ function frame(now){
   cx+=(tx-cx)*k;cy+=(ty-cy)*k;
   const pan=Math.sin(panoTime/75*Math.PI*2)*28; /* 75s 全景慢移，全程 56px */
   bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
-  if(fg)fg.style.transform="translate3d("+(-pan*.55+cx*24).toFixed(2)+"px,"+(cy*5).toFixed(2)+"px,0)"; /* 前景反向 */
   /* 内容静止，只动背景，按钮不漂移 */
-  drawSea();drawSky();drawFx(dt);
+  drawSea();drawFx(dt);
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
@@ -370,12 +347,11 @@ function startLoop(){
 function stopLoop(){running=false;cancelAnimationFrame(raf)}
 function drawStaticSea(){
   if(!sprite)makeSprite();
-  resizeSea();resizeFx();drawSea();drawSky();drawFx(0); /* 关动效保留静态海面+像素云一帧 */
+  resizeSea();resizeFx();drawSea();drawFx(0); /* 关动效保留静态海面一帧 */
 }
 function resetTransforms(){
   cx=cy=tx=ty=0;
   bgPar.style.transform="";inner.style.transform="";
-  if(fg)fg.style.transform="";
 }
 function applyMotionState(){
   if(motionOn())startLoop();
@@ -396,7 +372,7 @@ document.addEventListener("visibilitychange",()=>{
 let rzT;
 addEventListener("resize",()=>{
   clearTimeout(rzT);
-  rzT=setTimeout(()=>{cacheOffsets();onScroll();resizeSea();resizeFx();if(!motionOn()){drawSea();drawSky()}},180);
+  rzT=setTimeout(()=>{cacheOffsets();onScroll();resizeSea();resizeFx();if(!motionOn())drawSea()},180);
 },{passive:true});
 addEventListener("load",()=>{
   cacheOffsets();onScroll();
