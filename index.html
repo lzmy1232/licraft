@@ -40,7 +40,7 @@
   }catch(e){}
   /* JS watchdog 兜底：app.js 4 秒未就绪则摘开屏、内容照常可见 */
   window.__licraftWatchdog=setTimeout(function(){
-    if(!window.__licraftReady){h.classList.remove("intro","intro-fade");h.classList.add("intro-done","js-watchdog");}
+    if(!window.__licraftReady){h.classList.remove("intro","intro-fade");h.classList.add("intro-done","js-watchdog");document.querySelectorAll("[inert]").forEach(function(e){e.removeAttribute("inert")});}
   },4000);
   /* still 不依赖存储：先判定，存储异常也不影响 */
   var still=q.has("still");
@@ -64,7 +64,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=152">
+<link rel="stylesheet" href="assets/css/style.css?v=153">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","jobTitle":"软件工程本科在读（2027届）","knowsAbout":["Python","FastAPI","RAG","Agent","LangGraph"],"name":"李嘉豪","affiliation":{"@type":"CollegeOrUniversity","name":"湖南涉外经济学院"},"sameAs":["https://github.com/lzmy1232"],"url":"https://lzmy1232.github.io/licraft/"}</script>
 </head>
 <body>
@@ -123,7 +123,7 @@
 
     <nav class="menu-btns" aria-label="主菜单">
       <a class="mc-btn mc-btn-main" href="resume.html">在线简历</a>
-      <a class="mc-btn" href="assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf?v=152" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载 PDF · 350 KB</a>
+      <a class="mc-btn" href="assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf?v=153" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载 PDF · 350 KB</a>
       <a class="mc-btn" href="#profile">查看档案与项目 <span aria-hidden="true">→</span></a>
     </nav>
   </div>
@@ -230,7 +230,7 @@
   </nav>
 </div>
 
-<script src="assets/js/app.js?v=152" defer></script>
+<script src="assets/js/app.js?v=153" defer></script>
 <noscript><style>.hud{visibility:visible;position:static;transform:none;margin:20px auto}.topbar{display:none}.chunk-load{display:none}</style></noscript>
 </body>
 </html>

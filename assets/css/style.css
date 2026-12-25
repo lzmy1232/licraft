@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=152") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=153") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -822,3 +822,11 @@ html[data-motion="off"] .splash,html.no-motion .splash{animation:none!important;
 @media(max-width:380px){.mc-btn{font-size:12.5px}}
 @media(orientation:portrait){.chunk-load{grid-template-columns:repeat(4,1fr)!important}}
 @media print{.logo-sub,.hero-line,.splash{background:none!important;box-shadow:none!important;color:#000!important;text-shadow:none!important}.skill-group>h3,.p-name span{color:#000!important}}
+
+/* v153 critic fixes */
+.logo span{text-shadow:3px 3px 0 rgba(0,0,0,.55)!important}
+@keyframes splash-in{from{opacity:0;transform:rotate(-14deg) scale(.4)}to{opacity:1;transform:rotate(-5deg) scale(1)}}
+.sea-canvas{left:-8%!important;right:-8%!important;width:116%!important}
+.hud:not(.show):not(:focus-within){visibility:hidden!important}
+html.intro .topbar{visibility:visible!important}
+@media(max-width:640px){.topbar .mc-btn{min-width:52px}}
