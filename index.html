@@ -63,10 +63,10 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=126">
+<link rel="stylesheet" href="assets/css/style.css?v=128">
 </head>
 <body>
-<a class="skip" href="#profile">跳到个人档案</a>
+<a class="skip" href="#menu-inner">跳到主菜单</a>
 
 <header class="menu" id="top" tabindex="-1">
   <div class="bg-wrap" aria-hidden="true">
@@ -84,7 +84,7 @@
              sizes="calc(100vw + 152px)" alt="" loading="lazy" decoding="async">
       </picture>
     </div>
-    <canvas class="sea-canvas" id="sea-canvas"></canvas>
+    <script>if(document.documentElement.classList.contains("save-data")){document.querySelectorAll(".bg-pic source,.bg-img").forEach(function(e){e.removeAttribute("srcset");e.removeAttribute("data-srcset")});var d=document.querySelector(".bg-day");if(d)d.src=matchMedia("(max-width:1023px) and (orientation:portrait)").matches?"assets/img/mobile-day-540.webp":"assets/img/pano-day-1280.webp";}</script><canvas class="sea-canvas" id="sea-canvas"></canvas>
     <div class="menu-overlay"></div>
     <canvas class="fx-canvas" id="fx-canvas"></canvas>
     <div class="chunk-load" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -121,7 +121,7 @@
 
     <nav class="menu-btns" aria-label="主菜单">
       <a class="mc-btn mc-btn-main" href="resume.html">在线简历</a>
-      <a class="mc-btn" href="assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载简历 PDF</a>
+      <a class="mc-btn" href="assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载简历 PDF（公开版）</a>
       <a class="mc-btn" href="#profile">查看档案与项目 <span aria-hidden="true">→</span></a>
     </nav>
   </div>
@@ -220,15 +220,15 @@
     </div>
   </div>
   <nav class="hotbar" aria-label="快捷栏导航">
-    <a class="slot is-on" href="#top" data-slot="1" aria-keyshortcuts="1" aria-current="location"><span class="slot-icon ic-grass" aria-hidden="true"></span><em>菜单</em></a>
-    <a class="slot" href="#profile" data-slot="2" aria-keyshortcuts="2"><span class="slot-icon ic-face" aria-hidden="true"></span><em>档案</em></a>
-    <a class="slot" href="#skills" data-slot="3" aria-keyshortcuts="3"><span class="slot-icon ic-book" aria-hidden="true"></span><em>技能</em></a>
-    <a class="slot" href="#projects" data-slot="4" aria-keyshortcuts="4"><span class="slot-icon ic-chest" aria-hidden="true"></span><em>项目</em></a>
-    <a class="slot" href="#contact" data-slot="5" aria-keyshortcuts="5"><span class="slot-icon ic-sign" aria-hidden="true"></span><em>联系</em></a>
+    <a class="slot is-on" href="#top" data-slot="1" aria-current="location"><span class="slot-icon ic-grass" aria-hidden="true"></span><em>菜单</em></a>
+    <a class="slot" href="#profile" data-slot="2"><span class="slot-icon ic-face" aria-hidden="true"></span><em>档案</em></a>
+    <a class="slot" href="#skills" data-slot="3"><span class="slot-icon ic-book" aria-hidden="true"></span><em>技能</em></a>
+    <a class="slot" href="#projects" data-slot="4"><span class="slot-icon ic-chest" aria-hidden="true"></span><em>项目</em></a>
+    <a class="slot" href="#contact" data-slot="5"><span class="slot-icon ic-sign" aria-hidden="true"></span><em>联系</em></a>
   </nav>
 </div>
 
-<script src="assets/js/app.js?v=126" defer></script>
+<script src="assets/js/app.js?v=128" defer></script>
 <noscript><style>.hud{visibility:visible;position:static;transform:none;margin:20px auto}.topbar{display:none}.chunk-load{display:none}</style></noscript>
 </body>
 </html>

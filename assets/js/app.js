@@ -386,3 +386,11 @@ cacheOffsets();onScroll();setTimeout(()=>{cacheOffsets();onScroll()},400);
 applyMotionState();
 window.__licraftReady=true;clearTimeout(window.__licraftWatchdog); /* watchdog 解除 */
 })();
+
+/* v128 aria-live */
+(function(){var live=document.getElementById("live-status");if(!live)return;
+function say(t){live.textContent="";setTimeout(function(){live.textContent=t},30)}
+var d=document.getElementById("btn-daynight"),m=document.getElementById("btn-motion");
+if(d)d.addEventListener("click",function(){setTimeout(function(){say(document.documentElement.classList.contains("dusk")?"已切换黄昏模式":"已切换白天模式")},60)});
+if(m)m.addEventListener("click",function(){setTimeout(function(){say("动画设置："+(document.documentElement.dataset.motion||"auto"))},60)});
+})();

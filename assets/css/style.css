@@ -504,3 +504,11 @@ html.intro .menu-inner,html.intro .topbar{pointer-events:auto!important}
 .splash,#splash{right:-64px;bottom:-26px}
 #splash{animation-duration:3.2s}
 @media(max-width:760px){.menu-inner{justify-content:center!important;padding-top:8vh}.logo-wrap{margin-bottom:0!important;padding-top:0}.hero-text{margin-top:48px}.splash,#splash{right:-18px;bottom:-24px}}
+
+/* v128 overnight critic fixes */
+.splash,#splash{background:rgba(20,14,0,.55);padding:2px 8px;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+.menu-corner-l{background:rgba(4,20,28,.5);padding:3px 7px}
+.menu-corner-r{min-height:44px;display:inline-flex;align-items:center;padding:10px 14px}
+@media(max-width:360px){.mc-btn{white-space:normal;font-size:14px;line-height:1.25}}
+@media(max-height:500px){.logo{font-size:clamp(40px,12vh,64px)!important}.hero-line{display:none}.menu-btns{gap:8px}.mc-btn{min-height:40px;padding:8px 12px}}
+@media(min-width:700px) and (max-width:1023px) and (orientation:portrait){.bg-img{object-position:50% 50%}}
