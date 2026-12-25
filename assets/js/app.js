@@ -45,7 +45,7 @@ function disarmDuskSources(){
   document.querySelectorAll("source[data-srcset]").forEach(s=>{s.removeAttribute("srcset")});
   duskImgs.forEach(img=>{img.removeAttribute("srcset");img.removeAttribute("src")});
 }
-let duskPromise=null,duskToken=0;
+let duskPromise=null,duskToken=0,duskGen=0;
 function loadOneDusk(img,token){
   /* 前景层窄屏隐藏时不加载其图，避免 lazy+display:none 永不完成拖死 Promise.all */
   if(img.classList.contains("fg-dusk")&&innerWidth<=1023)return Promise.resolve(true);
@@ -74,6 +74,7 @@ function cancelDuskLoad(){
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 function syncThemeColor(on){if(themeMeta)themeMeta.setAttribute("content",on?"#2b1a33":"#07222e")} /* theme-color 随黄昏切换 */
 async function setDusk(on,persist){
+  const gen=++duskGen; /* 代次：旧 await 不得回滚新一轮加载（黄昏竞态） */
   if(duskState==="loading"){
     /* 加载中再点 = 取消 */
     cancelDuskLoad();duskState="day";
@@ -81,6 +82,7 @@ async function setDusk(on,persist){
     btnDusk.setAttribute("aria-pressed","false");
     btnDusk.setAttribute("aria-label","切换黄昏模式");btnDusk.title="切换黄昏模式";
     labelDusk.textContent="黄昏";
+    if(persist)safeSet("licraft-dusk","0"); /* 取消也落盘，刷新不自动重试 */
     return;
   }
   if(on){
@@ -89,6 +91,7 @@ async function setDusk(on,persist){
     btnDusk.setAttribute("aria-label","黄昏背景加载中");
     labelDusk.textContent="加载中";
     const ok=await loadDusk();
+    if(gen!==duskGen)return; /* 已被取消/新一轮接管，旧结果作废 */
     btnDusk.removeAttribute("aria-busy");
     if(!ok){
       if(duskState!=="loading")return; /* 已取消，不回滚覆盖 */
@@ -169,7 +172,7 @@ syncMotion();
 })();
 
 /* ---- HUD：缓存 offset，DOM 写入先比对 ---- */
-const hud=$("#hud"),xp=$("#xp-fill");
+const hud=$("#hud"),xp=$("#xp-fill"),xpLv=$("#xp-level");let lastLv=-1;
 const secs=["top","profile","skills","projects","contact"].map(id=>document.getElementById(id));
 const slots=[...document.querySelectorAll(".slot")];
 let secTops=[],docH=1,viewH=1,lastCur=-1,lastShow=null,lastP=-1;
@@ -184,7 +187,8 @@ function onScroll(){
   const show=y>viewH*.55||hud.contains(document.activeElement); /* HUD focus-within 不隐藏 */
   if(show!==lastShow){lastShow=show;hud.classList.toggle("show",show)}
   const p=Math.round(Math.min(1,Math.max(0,y/docH))*200)/200;
-  if(p!==lastP){lastP=p;xp.style.transform="scaleX("+p+")"}
+  if(p!==lastP){lastP=p;xp.style.transform="scaleX("+p+")";
+    const lv=Math.round(p*27);if(lv!==lastLv){lastLv=lv;if(xpLv)xpLv.textContent=lv}}
   if(cur!==lastCur){
     lastCur=cur;
     slots.forEach((a,i)=>{
@@ -237,6 +241,70 @@ hud.addEventListener("keydown",e=>{
 
 /* ---- 统一 rAF 33ms 节流：全景 75s 慢移 56px + 前景反向视差 + 海面焦散 ---- */
 const bgPar=$("#bg-parallax"),fg=$("#fg-layer"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv.getContext("2d");
+const skyCv=$("#sky-canvas"),skyCtx=skyCv?skyCv.getContext("2d"):null;
+const fxCv=$("#fx-canvas"),fxCtx=fxCv?fxCv.getContext("2d"):null;
+let skyW=0,skyH=0,fxW=0,fxH=0,particles=[];
+const clouds=Array.from({length:5},(_,i)=>({x:(i*.173+.04)%1,y:.06+((i*37)%10)/10*.5,
+  s:.7+((i*41)%10)/10*.9,sp:.004+((i*29)%10)/10*.006,seed:i*7+3}));
+const flies=Array.from({length:26},(_,i)=>({x:(i*.61803)%1,y:.55+((i*43)%10)/10*.4,
+  ph:i*2.399,sp:.5+((i*31)%10)/10*.7}));
+function resizeFx(){
+  if(skyCv){const w=Math.max(160,Math.round(skyCv.clientWidth/4)),h=Math.max(60,Math.round(skyCv.clientHeight/4));
+    if(w!==skyW||h!==skyH){skyW=w;skyH=h;skyCv.width=w;skyCv.height=h}}
+  if(fxCv){const w=Math.max(160,Math.round(fxCv.clientWidth/3)),h=Math.max(90,Math.round(fxCv.clientHeight/3));
+    if(w!==fxW||h!==fxH){fxW=w;fxH=h;fxCv.width=w;fxCv.height=h}}
+}
+function drawSky(){
+  if(!skyCtx)return;
+  const dusk=root.classList.contains("dusk"),t=seaTime;
+  skyCtx.clearRect(0,0,skyW,skyH);
+  /* 像素云：方块台阶云，缓慢漂移，黄昏染粉橙 */
+  for(const cl of clouds){
+    const cw=skyW*.16*cl.s,ch=skyH*.16*cl.s,u=cw/8;
+    const x=(((cl.x+t*cl.sp)%1.25)-.12)*skyW,y=cl.y*skyH;
+    skyCtx.fillStyle=dusk?"rgba(255,170,150,.38)":"rgba(255,255,255,.5)";
+    const rows=[[2+(cl.seed%2),0,3+(cl.seed%3)],[1,1,5+(cl.seed%3)],[0,2,7+(cl.seed%2)],[1+(cl.seed%3),3,4]];
+    for(const r of rows)skyCtx.fillRect(x+r[0]*u,y+r[1]*u*.62,r[2]*u,u*.62+1);
+    skyCtx.fillStyle=dusk?"rgba(120,60,90,.35)":"rgba(150,190,215,.45)";
+    skyCtx.fillRect(x+u,y+3.4*u*.62,5*u,u*.3);
+  }
+}
+function drawFx(dt){
+  if(!fxCtx)return;
+  fxCtx.clearRect(0,0,fxW,fxH);
+  /* 萤火：黄昏才亮，全屏游走呼吸闪烁 */
+  if(root.classList.contains("dusk")){
+    fxCtx.globalCompositeOperation="lighter";
+    for(const f of flies){
+      const fx=(f.x+Math.sin(seaTime*f.sp+f.ph)*.025)*fxW;
+      const fy=(f.y+Math.cos(seaTime*f.sp*.8+f.ph)*.04)*fxH;
+      const tw=.5+.5*Math.sin(seaTime*2.2*f.sp+f.ph*3);
+      fxCtx.globalAlpha=.12+tw*.8;fxCtx.fillStyle="#ffe98a";
+      fxCtx.fillRect(fx,fy,2,2);
+      fxCtx.globalAlpha*=.18;fxCtx.fillRect(fx-2,fy-2,6,6);
+    }
+    fxCtx.globalAlpha=1;fxCtx.globalCompositeOperation="source-over";
+  }
+  particles=particles.filter(p=>p.life>0);
+  for(const p of particles){
+    p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=55*dt;
+    fxCtx.globalAlpha=Math.max(0,Math.min(1,p.life*2));
+    fxCtx.fillStyle=p.col;fxCtx.fillRect(p.x,p.y,p.s,p.s);
+  }
+  fxCtx.globalAlpha=1;
+}
+addEventListener("pointerdown",e=>{
+  if(!motionOn()||!fxCtx||scrollY>viewH)return;
+  if(e.target.closest&&e.target.closest("a,button"))return; /* 按钮点击不撒粒子，免干扰 */
+  const r=fxCv.getBoundingClientRect();
+  const x=(e.clientX-r.left)/3,y=(e.clientY-r.top)/3;
+  const cols=["#ffe14d","#8fe65a","#8fd8ff","#ffffff"];
+  for(let i=0;i<14&&particles.length<90;i++){
+    const a=Math.random()*6.28,v=14+Math.random()*38;
+    particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-18,
+      s:2+Math.random()*2.5,life:.55+Math.random()*.4,col:cols[i%4]});
+  }
+},{passive:true});
 const coarse=matchMedia("(pointer: coarse)").matches;
 let tx=0,ty=0,cx=0,cy=0;
 let W=0,H=0,blobs=[],sprite=null,seaTime=0;
@@ -255,9 +323,13 @@ function resizeSea(){
   if(w===W&&h===H&&blobs.length)return; /* 同尺寸跳过 */
   W=w;H=h;cv.width=W;cv.height=H;
   if(!blobs.length){
-    const n=innerWidth<760?22:38;
-    blobs=Array.from({length:n},()=>({x:Math.random(),d:Math.random(),
-      ph:Math.random()*6.28,sp:.35+Math.random()*.8,drift:(Math.random()-.5)*.012}));
+    /* 焦散分层均布：深度分位 + 黄金比横向散布，杜绝随机成团/顶部扎堆 */
+    const n=innerWidth<760?26:44;
+    blobs=Array.from({length:n},(_,i)=>{
+      const d=Math.pow((i+.5)/n,1.25); /* 前景略密、远处稀疏 */
+      return {x:(i*.61803+((i*37)%10)/90)%1,d,
+        ph:(i*2.399)%6.28,sp:.35+((i*53)%10)/10*.8,drift:(((i*29)%10)/10-.5)*.012};
+    });
   }
 }
 function drawSea(){
@@ -289,19 +361,19 @@ function frame(now){
   if(fg)fg.style.transform="translate3d("+(-pan*.55+cx*24).toFixed(2)+"px,"+(cy*5).toFixed(2)+"px,0)"; /* 前景反向 */
   if(scrollY<viewH)
     inner.style.transform="translate3d("+(cx*6).toFixed(2)+"px,"+(cy*4).toFixed(2)+"px,0)";
-  drawSea();
+  drawSea();drawSky();drawFx(dt);
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
   if(!sprite)makeSprite();
-  resizeSea();
+  resizeSea();resizeFx();
   running=true;lastT=performance.now();lastFrame=0;
   raf=requestAnimationFrame(frame);
 }
 function stopLoop(){running=false;cancelAnimationFrame(raf)}
 function drawStaticSea(){
   if(!sprite)makeSprite();
-  resizeSea();drawSea(); /* 关动效保留静态海面一帧 */
+  resizeSea();resizeFx();drawSea();drawSky();drawFx(0); /* 关动效保留静态海面+像素云一帧 */
 }
 function resetTransforms(){
   cx=cy=tx=ty=0;
@@ -327,7 +399,7 @@ document.addEventListener("visibilitychange",()=>{
 let rzT;
 addEventListener("resize",()=>{
   clearTimeout(rzT);
-  rzT=setTimeout(()=>{cacheOffsets();onScroll();resizeSea();if(!motionOn())drawSea()},180);
+  rzT=setTimeout(()=>{cacheOffsets();onScroll();resizeSea();resizeFx();if(!motionOn()){drawSea();drawSky()}},180);
 },{passive:true});
 addEventListener("load",()=>{
   cacheOffsets();onScroll();
