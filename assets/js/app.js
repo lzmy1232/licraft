@@ -285,8 +285,8 @@ function frame(now){
   const k=1-Math.exp(-dt*5.5);
   cx+=(tx-cx)*k;cy+=(ty-cy)*k;
   const pan=Math.sin(panoTime/75*Math.PI*2)*28; /* 75s 全景慢移，全程 56px */
-  bgPar.style.transform="translate3d("+(pan+cx*-12).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
-  if(fg)fg.style.transform="translate3d("+(-pan*.55+cx*16).toFixed(2)+"px,"+(cy*5).toFixed(2)+"px,0)"; /* 前景反向 */
+  bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
+  if(fg)fg.style.transform="translate3d("+(-pan*.55+cx*24).toFixed(2)+"px,"+(cy*5).toFixed(2)+"px,0)"; /* 前景反向 */
   if(scrollY<viewH)
     inner.style.transform="translate3d("+(cx*6).toFixed(2)+"px,"+(cy*4).toFixed(2)+"px,0)";
   drawSea();
