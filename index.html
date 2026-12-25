@@ -2,115 +2,134 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>李嘉豪 · LiCraft — 大模型应用开发</title>
-<meta name="description" content="李嘉豪的个人世界：湖南涉外经济学院软件工程2027届，方向大模型应用开发，Python / FastAPI / RAG / Agent / LangGraph。">
+<meta name="description" content="李嘉豪的个人主页：湖南涉外经济学院软件工程2027届，方向大模型应用开发，Python / FastAPI / RAG / Agent / LangGraph。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://lzmy1232.github.io/licraft/">
 <meta property="og:url" content="https://lzmy1232.github.io/licraft/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="李嘉豪 · LiCraft — 大模型应用开发">
-<meta property="og:description" content="湖南涉外经济学院软件工程2027届，方向大模型应用开发。">
+<meta property="og:description" content="湖南涉外经济学院软件工程2027届，方向大模型应用开发。技能：Python / FastAPI / RAG / Agent / LangGraph / PyTorch / Transformer。">
 <meta property="og:image" content="https://lzmy1232.github.io/licraft/assets/img/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07222e">
 <link rel="preload" as="image" href="assets/img/beach-pano-1600.webp" media="(min-width:761px)">
 <link rel="preload" as="image" href="assets/img/beach-mobile.webp" media="(max-width:760px)">
-<meta name="theme-color" content="#07222e"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fusion-pixel.woff2">
-<script>try{if(localStorage.getItem("licraft-dusk")==="1")document.documentElement.classList.add("dusk-pre");if(localStorage.getItem("licraft-motion")==="off")document.documentElement.classList.add("no-motion-pre")}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=72">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fusion-pixel.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/press-start-2p.woff2">
+<script>
+/* 防闪：首帧前定黄昏/动效/开屏状态 */
+(function(){var h=document.documentElement,q=location.search;
+try{
+  if(localStorage.getItem("licraft-dusk")==="1"||q.indexOf("dusk")>-1)h.classList.add("dusk");
+  var off=localStorage.getItem("licraft-motion")==="off"||matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(off)h.classList.add("no-motion");
+  var seen=false;try{seen=sessionStorage.getItem("licraft-intro")==="1"}catch(e){}
+  if(off||q.indexOf("still")>-1){h.classList.add("intro-done");if(q.indexOf("still")>-1)h.classList.add("still")} 
+  else if(seen)h.classList.add("intro-fade");
+  else h.classList.add("intro");
+}catch(e){h.classList.add("intro-done")}})();
+</script>
+<link rel="stylesheet" href="assets/css/style.css?v=73">
 </head>
 <body>
-<a class="skip" href="#profile">跳到档案</a>
+<a class="skip" href="#profile">跳到个人档案</a>
 
-<!-- ===== 主菜单（沉浸式光影全景） ===== -->
+<!-- ===== 主菜单 ===== -->
 <header class="menu" id="top">
-  <div class="menu-bg" aria-hidden="true"></div>
-  <canvas class="sea-canvas" id="sea-canvas" aria-hidden="true"></canvas>
-  <div class="sea-shine" aria-hidden="true"></div>
-  <div class="menu-shade" aria-hidden="true"></div>
+  <div class="bg-wrap" aria-hidden="true">
+    <div class="bg-layer bg-day"></div>
+    <div class="bg-layer bg-dusk"></div>
+    <canvas class="sea-canvas" id="sea-canvas"></canvas>
+    <div class="sun-glow"></div>
+    <div class="menu-shade"></div>
+    <div class="vignette"></div>
+  </div>
 
-  <nav class="topnav" aria-label="顶部导航">
-    <a class="brand" href="#top"><span class="brand-cube" aria-hidden="true"></span>LiCraft</a>
-    <button class="motion-toggle" id="btn-daynight" type="button" aria-pressed="false">切换黄昏</button>
-    <button class="motion-toggle" id="btn-motion" type="button" aria-pressed="true" title="开关动效">动效开</button>
-    <a class="topnav-gh" href="https://github.com/lzmy1232" target="_blank" rel="noopener">GitHub ↗</a>
+  <nav class="topbar" aria-label="顶部工具">
+    <button class="icon-btn" id="btn-daynight" type="button" aria-label="切换黄昏模式" aria-pressed="false" title="切换黄昏模式">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-motion" type="button" aria-label="切换动效" aria-pressed="true" title="切换动效">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+    </button>
+    <a class="icon-btn" href="https://github.com/lzmy1232" target="_blank" rel="noopener" aria-label="GitHub 主页" title="GitHub">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+    </a>
   </nav>
 
   <div class="menu-inner">
-    <p class="eyebrow"><span class="eyebrow-dot"></span>LICRAFT · VIBE CODING WORLD</p>
-    <div class="logo-wrap"><h1 class="logo">李嘉豪</h1><p class="splash" id="splash">把大模型做成能用的应用！</p></div>
-    <p class="logo-sub">大模型应用开发 <span>·</span> 湖南涉外经济学院软件工程 2027 届</p>
-    <p class="hero-line">把大模型做成能用的应用——用 Python / FastAPI 落地工程，用 RAG / Agent / LangGraph 编排智能。</p>
+    <div class="logo-wrap">
+      <h1 class="logo" aria-label="李嘉豪"><span aria-hidden="true">李</span><span aria-hidden="true">嘉</span><span aria-hidden="true">豪</span></h1>
+      <p class="splash" id="splash">把大模型做成能用的应用！</p>
+    </div>
+    <p class="logo-sub">大模型应用开发 · 湖南涉外经济学院软件工程 2027 届</p>
+    <p class="hero-line">用 Python / FastAPI 落地工程，用 RAG / Agent / LangGraph 编排智能。</p>
 
     <nav class="menu-btns" aria-label="主菜单">
-      <a class="mc-btn mc-btn-main" href="resume.html">查看简历</a>
-      <a class="mc-btn mc-btn-glass" href="#world">进入世界 <span aria-hidden="true">→</span></a>
-      <a class="mc-btn mc-btn-glass" href="assets/resume.pdf" download="李嘉豪-简历.pdf">下载简历 PDF</a>
+      <a class="mc-btn mc-btn-main" href="assets/resume.pdf" download="李嘉豪-简历.pdf">下载简历 PDF</a>
+      <a class="mc-btn" href="resume.html">查看简历</a>
+      <a class="mc-btn" href="#profile">进入世界 <span aria-hidden="true">→</span></a>
     </nav>
-
-    <div class="hero-foot">
-      <ul class="chips" aria-label="技术栈">
-        <li>Python</li><li>FastAPI</li><li>RAG</li><li>Agent</li><li>LangGraph</li>
-      </ul>
-      
-    </div>
   </div>
 
-  <p class="menu-ver">LiCraft 2026.12</p>
-  <p class="menu-copy">向下滚动，进入世界 ↓</p>
+  <p class="menu-corner menu-corner-l">LiCraft</p>
+  <p class="menu-corner menu-corner-r">向下滚动 ↓</p>
 </header>
 
 <!-- ===== 世界内 ===== -->
 <main class="world" id="world">
 
   <section class="gui" id="profile">
-    <h2 class="gui-title">角色档案</h2>
+    <h2 class="gui-title">个人档案</h2>
     <div class="profile-grid">
       <div class="avatar-slot"><canvas id="avatar" width="96" height="96" role="img" aria-label="像素草方块小岛头像"></canvas></div>
-      <div class="profile-text">
-        <p class="p-name">李嘉豪 <span>LI JIAHAO</span></p>
-        <ul class="p-rows">
-          <li><b>学校</b>湖南涉外经济学院</li>
-          <li><b>专业</b>软件工程 · 2027 届</li>
-          <li><b>方向</b>大模型应用开发</li>
-          <li><b>打法</b>用 Python / FastAPI 做工程落地，用 RAG / Agent / LangGraph 做应用编排</li>
-          <li><b>求职意向</b>大模型应用开发 · 长沙 · 2027 届校招/实习</li>
-          <li><b>GitHub</b><a href="https://github.com/lzmy1232" target="_blank" rel="noopener">lzmy1232</a></li>
-        </ul>
-        <p class="p-note">本站从设计、动效到上线部署均由我主理完成，源码见 GitHub。</p>
-      </div>
+      <p class="p-name">李嘉豪 <span>LI JIAHAO</span></p>
+      <ul class="p-rows">
+        <li><b>学校</b><span>湖南涉外经济学院</span></li>
+        <li><b>专业</b><span>软件工程 · 2027 届</span></li>
+        <li><b>方向</b><span>大模型应用开发</span></li>
+        <li><b>打法</b><span>Python / FastAPI 做工程落地，RAG / Agent / LangGraph 做应用编排</span></li>
+        <li><b>求职意向</b><span>大模型应用开发 · 长沙 · 2027 届校招/实习</span></li>
+      </ul>
     </div>
+    <p class="p-note">本站从设计、动效到上线部署均由我主理完成，源码见 GitHub（联系区）。</p>
   </section>
 
   <section class="gui" id="skills">
-    <h2 class="gui-title">技能背包</h2>
-    <div class="inv-grid" id="skill-grid"><div class="inv-slot"><h3>Python</h3><p>工程主力：写脚本与后端逻辑</p></div><div class="inv-slot"><h3>FastAPI</h3><p>接口服务：把模型能力做成 API</p></div><div class="inv-slot"><h3>RAG</h3><p>检索增强：文档切分、向量检索与问答</p></div><div class="inv-slot"><h3>Agent</h3><p>智能体编排：工具调用与任务拆解</p></div><div class="inv-slot"><h3>LangGraph</h3><p>流程编排：状态图组织多步流程</p></div><div class="inv-slot"><h3>PyTorch</h3><p>模型基础：训练与推理练习</p></div><div class="inv-slot"><h3>Transformer</h3><p>原理理解：注意力机制与结构</p></div><div class="inv-slot"><h3>Vibe Coding</h3><p>快速落地：本站即产出证据</p></div></div>
+    <h2 class="gui-title">技能</h2>
+    <div id="skill-groups"></div>
     <p class="gui-note">不标自评百分比，只写正在做的事和产出证据。</p>
   </section>
 
   <section class="gui" id="projects">
-    <h2 class="gui-title">项目箱子</h2>
-    <div class="chest-row">
-      <article class="chest chest-real"><div class="chest-art" aria-hidden="true"></div><h3>LiCraft 个人世界</h3><p>你正在看的这个站：光影海滩主菜单、游戏 HUD、动效与响应式，GitHub Pages 上线。</p><p class="chest-links"><a href="#top">回到主菜单</a> · <a href="https://github.com/lzmy1232/licraft" target="_blank" rel="noopener">看源码</a></p></article>
-      <article class="chest chest-soon"><div class="chest-art" aria-hidden="true"></div><h3>更多项目整理中</h3><p>真实项目确认后再填入，不放虚构项目和指标。</p></article>
-    </div>
+    <h2 class="gui-title">项目</h2>
+    <article class="project-card">
+      <div class="chest-art" aria-hidden="true"></div>
+      <div class="project-text">
+        <h3>LiCraft 个人主页</h3>
+        <p>你正在看的这个站：游戏主菜单式首屏、海面焦散动效、黄昏切换、HUD 快捷栏与响应式布局，部署于 GitHub Pages。HTML / CSS / 原生 JavaScript，零第三方脚本依赖。</p>
+        <p class="chest-links"><a href="#top">回到主菜单</a> · <a href="https://github.com/lzmy1232/licraft" target="_blank" rel="noopener">看源码</a></p>
+      </div>
+    </article>
+    <p class="gui-note">更多项目经本人确认后再补充，不放虚构项目和指标。</p>
   </section>
 
-  <section class="gui gui-dark" id="achievements">
-    <h2 class="gui-title gui-title-light">进度</h2>
+  <section class="gui" id="milestones">
+    <h2 class="gui-title">里程碑</h2>
     <div class="adv-row">
-      <article class="adv"><span class="adv-icon">◆</span><div><h3>方向确定</h3><p>大模型应用开发</p></div></article>
-      <article class="adv"><span class="adv-icon">◆</span><div><h3>个人站上线</h3><p>LiCraft 已部署 GitHub Pages</p></div></article>
-      <article class="adv"><span class="adv-icon">◆</span><div><h3>持续学习中</h3><p>RAG / Agent / LangGraph 应用编排</p></div></article>
+      <article class="adv"><span class="adv-icon" aria-hidden="true">◆</span><div><h3>方向确定</h3><p>大模型应用开发，技能树围绕 RAG / Agent / LangGraph 搭建</p></div></article>
+      <article class="adv"><span class="adv-icon" aria-hidden="true">◆</span><div><h3>个人站上线</h3><p>LiCraft 个人主页部署 GitHub Pages（2026-12）</p></div></article>
+      <article class="adv"><span class="adv-icon" aria-hidden="true">◆</span><div><h3>简历可下载</h3><p>在线简历与 PDF 同步维护，内容只写经确认的信息</p></div></article>
     </div>
   </section>
 
   <section class="sign-wrap" id="contact">
     <div class="sign">
       <h2>联系我</h2>
-      <p>GitHub：<a href="https://github.com/lzmy1232" target="_blank" rel="noopener">github.com/lzmy1232</a></p>
-      <p><a href="assets/resume.pdf" download="李嘉豪-简历.pdf">下载简历 PDF</a> · <a href="resume.html">在线简历</a></p>
+      <p class="sign-act"><a class="sign-btn" href="https://github.com/lzmy1232" target="_blank" rel="noopener">GitHub · github.com/lzmy1232</a></p>
       <p class="sign-sub">电话 / 邮箱暂不公开，可通过 GitHub 联系</p>
     </div>
   </section>
@@ -121,7 +140,7 @@
   </footer>
 </main>
 
-<!-- ===== 游戏 HUD（进入世界后出现） ===== -->
+<!-- ===== 游戏 HUD ===== -->
 <div class="hud" id="hud">
   <div class="hud-bars">
     <div class="hearts" id="hearts" aria-hidden="true"></div>
@@ -133,12 +152,12 @@
     <a class="slot" href="#profile" data-slot="2"><span class="slot-icon ic-face"></span><em>档案</em></a>
     <a class="slot" href="#skills" data-slot="3"><span class="slot-icon ic-book"></span><em>技能</em></a>
     <a class="slot" href="#projects" data-slot="4"><span class="slot-icon ic-chest"></span><em>项目</em></a>
-    <a class="slot" href="#achievements" data-slot="5"><span class="slot-icon ic-orb"></span><em>进度</em></a>
+    <a class="slot" href="#milestones" data-slot="5"><span class="slot-icon ic-orb"></span><em>里程碑</em></a>
     <a class="slot" href="#contact" data-slot="6"><span class="slot-icon ic-sign"></span><em>联系</em></a>
   </nav>
 </div>
 
-<script src="assets/js/app.js?v=72"></script>
-<noscript><style>.hud{visibility:visible;position:static;transform:none;margin:20px auto}#btn-motion,#btn-daynight{display:none}</style></noscript>
+<script src="assets/js/app.js?v=73"></script>
+<noscript><style>.hud{visibility:visible;position:static;transform:none;margin:20px auto}.topbar{display:none}</style></noscript>
 </body>
 </html>
