@@ -121,7 +121,7 @@ async function setDusk(on,persist){
 /* Save-Data 不预加载；hover 预载改 idle 门控，共享 promise */
 if(!saveData&&!(navigator.connection&&/2g/.test(navigator.connection.effectiveType||""))){
   const btnD=document.querySelector("#btn-daynight");let hovT=0;
-  if(btnD){btnD.addEventListener("pointerenter",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},300)});
+  if(btnD){btnD.addEventListener("pointerenter",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},1200)});
     btnD.addEventListener("pointerleave",()=>clearTimeout(hovT));}
 }
 btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
@@ -323,14 +323,15 @@ function drawSea(){
   ctx.fillStyle=dusk?"#ffd9a0":"#bffcff";
   for(const b of blobs){
     const y=H*(.08+b.d*.88);
-    const seaW=(W<H?.42:.58)-b.d*(W<H?.14:.28); /* 随深度收窄，不洒前景沙滩 */
-    const x=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
+    const seaW=(W<H?.38:.46)-b.d*(W<H?.20:.16); /* 随深度收窄，不洒前景沙滩 */
+    const rawX=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
+    const x=Math.min(rawX,seaW*W-12);
     /* 量化闪烁:3档硬切,方块簇拼焦散,不用柔光椭圆 */
     const tw=Math.floor((.5+.5*Math.sin(t*b.sp*2+b.ph*2))*3)/2;
     if(tw<=0)continue;
     const u=1+Math.round(b.d*2); /* 方块边长2-5 */
     const n=2+Math.round(b.d*3);
-    ctx.globalAlpha=(dusk?.14:.18)*(.3+b.d*.7)*tw;
+    ctx.globalAlpha=(dusk?.20:.26)*(.3+b.d*.7)*tw;
     for(let k=0;k<n;k++){
       const ox=Math.round((x+((k*37+b.ph*10)%17-8)*(1+b.d))/4)*4;
       const oy=Math.round((y+((k*23)%7-3))/2)*2;
@@ -353,7 +354,7 @@ function frame(now){
   const pan=Math.sin(panoTime/36*Math.PI*2)*36; /* 75s 全景慢移，全程 56px */
   bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
   /* 内容静止，只动背景，按钮不漂移 */
-  if(cv)cv.style.transform="translateX("+(pan*.6).toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
+  if(cv)cv.style.transform="translateX("+pan.toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
@@ -369,7 +370,7 @@ function drawStaticSea(){
 }
 function resetTransforms(){
   cx=cy=tx=ty=0;
-  bgPar.style.transform="";inner.style.transform="";
+  bgPar.style.transform="";inner.style.transform="";if(cv)cv.style.transform="";
 }
 function applyMotionState(){
   if(motionOn())startLoop();
@@ -414,4 +415,4 @@ if(m)m.addEventListener("click",function(){if(document.documentElement.classList
 })();
 
 /* v138 HUD idle fade */
-(function(){const h=document.querySelector('#hud');if(!h)return;let t;const wake=()=>{h.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!r.classList.contains('no-motion')&&!r.classList.contains('still'))h.classList.add('idle')},3000)};['scroll','touchstart','keydown'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()})();
+(function(){const h=document.querySelector('#hud');if(!h)return;let t;const wake=()=>{h.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{var r=document.documentElement;if(!r.classList.contains('no-motion')&&!r.classList.contains('still'))h.classList.add('idle')},3000)};['scroll','touchstart','keydown'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()})();
