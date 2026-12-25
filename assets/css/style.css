@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=155") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=156") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -848,3 +848,21 @@ html.no-motion .hud.show.idle{opacity:1!important}
 .topbar .icon-github .icon-label{font-size:12.5px!important}
 .menu-corner{font-size:12px!important}
 html.save-data .logo,html.save-data .mc-btn,html.save-data .splash{font-family:"PingFang SC","Microsoft YaHei",sans-serif!important}
+
+/* ===== v156 critic fixes ===== */
+@media(orientation:landscape) and (max-height:500px){.menu{padding:0!important}.menu-inner{justify-content:center!important;padding:60px 16px 14px!important}.logo{font-size:40px!important}.splash{display:none!important}.hero-text{margin-top:10px!important;padding:6px 16px!important}.logo-sub{font-size:13.5px!important;line-height:1.35!important}.logo-sub .nw{display:inline!important}.logo-sep{display:inline!important}.hero-line{display:block!important;font-size:12px!important;margin-top:2px!important}.hero-line br{display:none!important}.menu-btns{margin-top:10px!important;width:min(520px,calc(100vw - 32px))!important}.menu-btns .mc-btn{min-height:44px!important}.menu-btns .mc-btn-main{min-height:48px!important}.topbar{top:8px!important}}
+html.intro .topbar{animation:none!important}
+html.intro .menu-btns .mc-btn{animation-delay:0s!important}
+@keyframes intro-btn{from{opacity:.25;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.intro-fade .menu-inner,html.intro-fade .topbar{animation:none!important}
+@media(max-width:760px) and (min-height:641px){.menu{padding-top:0!important;padding-bottom:0!important}.menu-inner{justify-content:flex-end!important;padding-top:84px!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}.logo-wrap{margin-bottom:auto!important}}
+.topbar .icon-btn{width:60px;min-height:48px}
+@media(max-width:760px){.topbar{top:12px!important;right:12px!important;gap:6px!important}.topbar .icon-btn{width:52px!important;min-width:52px!important;min-height:48px!important}.topbar .icon-github{min-width:84px!important;width:auto!important}.hero-text::before{inset:-16px -24px!important;opacity:.7!important;background:radial-gradient(closest-side,rgba(4,24,36,.5),rgba(4,24,36,.22) 62%,transparent 100%)!important}.hud-bars{display:none!important}}
+.hud.show.idle{opacity:.55!important}
+.hud.show.idle:hover,.hud.show.idle:focus-within{opacity:1!important}
+.sign-wrap{content-visibility:visible!important;contain-intrinsic-size:none!important}
+.world{background:repeating-linear-gradient(0deg,rgba(255,255,255,.055) 0 2px,transparent 2px 48px),repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 2px,transparent 2px 48px),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 24px),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 24px),linear-gradient(180deg,rgba(16,86,110,.94),#051c28 40%)}
+.gui{background-color:#0a2735;background-size:96px}
+.inv-slot{background-image:repeating-conic-gradient(rgba(255,255,255,.025) 0 25%,transparent 0 50%);background-size:24px 24px}
+@media(prefers-reduced-motion:reduce){html[data-motion="on"] .splash{animation:splash-pulse 2.8s ease-in-out infinite!important}}
+html.save-data .gui-title,html.save-data .sign h2,html.save-data .xp-level,html.save-data .menu-corner-l{font-family:"PingFang SC","Microsoft YaHei",sans-serif!important}
