@@ -977,3 +977,15 @@ html{scrollbar-color:#14506b #051c28}
 @media print{.world,.foot{padding-bottom:16px!important}}
 
 @media(orientation:landscape) and (max-height:500px){.logo-sub .nw{display:inline!important}.logo-sub .logo-sep{display:inline!important}.hero-text{width:auto!important}}
+
+/* v161: 黄昏恢复配套/石板对齐对比/HUD焦点瞬显/页脚避HUD/矮屏角标/平板技能/海面羽化/大屏尺度 */
+.hero-text{width:min(440px,92vw)!important;max-width:min(440px,92vw)!important;background:rgba(10,34,44,.72)!important;padding:14px 20px!important}
+@media(max-width:760px){.hero-text{width:min(350px,92vw)!important;max-width:min(350px,92vw)!important}.gh-word{display:none!important}}
+.hud:focus-within{transition:none!important;transform:translate(-50%,0)!important}
+.foot{padding-bottom:calc(124px + env(safe-area-inset-bottom))!important}
+@media(max-height:640px){.menu-corner-r{display:none!important}}
+@media(min-width:561px) and (max-width:760px){.inv-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.inv-slot:last-child{grid-column:1/-1}}
+@media(min-width:761px) and (max-width:900px){.inv-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.sea-canvas{-webkit-mask-image:linear-gradient(100deg,#000 62%,transparent 96%);mask-image:linear-gradient(100deg,#000 62%,transparent 96%)}
+@media(min-width:1600px){.logo{font-size:150px!important}.menu-btns{width:500px!important}.hero-text{width:500px!important;max-width:500px!important}.mc-btn-main{min-height:64px!important}}
+@media print{.foot{padding-bottom:16px!important}.hero-text{background:none!important}}
