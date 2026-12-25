@@ -21,7 +21,7 @@ function endIntro(){
   }
 }
 if(root.classList.contains("intro")){
-  document.querySelectorAll(".topbar,.menu-btns").forEach(el=>el.setAttribute("inert",""));
+  /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
   ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>
     addEventListener(ev,endIntro,{once:true,passive:true}));
   setTimeout(endIntro,900);
@@ -36,10 +36,10 @@ const labelDusk=$("#label-daynight"),labelMotion=$("#label-motion");
 const duskImgs=[...document.querySelectorAll(".bg-dusk")];
 let duskState="day"; /* day | loading | dusk */
 function armDuskSources(){
-  document.querySelectorAll("source[data-srcset]").forEach(s=>{s.srcset=s.dataset.srcset});
+  document.querySelectorAll("source[data-srcset]").forEach(s=>{s.srcset=saveData?s.dataset.srcset.split(",")[0].trim():s.dataset.srcset});
   duskImgs.forEach(img=>{
-    if(img.dataset.srcset)img.srcset=img.dataset.srcset;
-    if(img.dataset.src)img.src=img.dataset.src;
+    if(saveData){img.removeAttribute("srcset");img.src="assets/img/pano-dusk-1280.webp"}
+    else{if(img.dataset.srcset)img.srcset=img.dataset.srcset;if(img.dataset.src)img.src=img.dataset.src}
   });
 }
 function disarmDuskSources(){
@@ -79,7 +79,7 @@ async function setDusk(on,persist){
     cancelDuskLoad();duskState="day";
     btnDusk.removeAttribute("aria-busy");
     btnDusk.setAttribute("aria-pressed","false");
-    btnDusk.setAttribute("aria-label","切换黄昏模式");btnDusk.title="切换黄昏模式";
+    btnDusk.setAttribute("aria-label","黄昏模式");btnDusk.title="切换黄昏模式";
     labelDusk.textContent="黄昏";
     if(persist)safeSet("licraft-dusk","0"); /* 取消也落盘，刷新不自动重试 */
     return;
@@ -87,8 +87,8 @@ async function setDusk(on,persist){
   if(on){
     duskState="loading";
     btnDusk.setAttribute("aria-busy","true");
-    btnDusk.setAttribute("aria-label","黄昏背景加载中");
-    labelDusk.textContent="加载中";
+    btnDusk.setAttribute("aria-label","取消加载黄昏背景");btnDusk.title="取消加载";
+    labelDusk.textContent="取消";
     const ok=await loadDusk();
     if(gen!==duskGen)return; /* 已被取消/新一轮接管，旧结果作废 */
     btnDusk.removeAttribute("aria-busy");
@@ -113,15 +113,16 @@ async function setDusk(on,persist){
   syncThemeColor(on);
   if(!motionOn())drawStaticSea(); /* 关动效切黄昏重画静态海 */
   btnDusk.setAttribute("aria-pressed",String(on));
-  btnDusk.setAttribute("aria-label",on?"白天，切换白天模式":"黄昏，切换黄昏模式");
+  btnDusk.setAttribute("aria-label","黄昏模式");
   btnDusk.title=on?"切换白天模式":"切换黄昏模式";
   labelDusk.textContent=on?"白天":"黄昏";
   if(persist)safeSet("licraft-dusk",on?"1":"0");
 }
 /* Save-Data 不预加载；hover 预载改 idle 门控，共享 promise */
-if(!saveData){
-  const btnD=document.querySelector("#btn-daynight");
-  if(btnD){btnD.addEventListener("pointerenter",()=>{if(duskState==="day")loadDusk()},{once:true});}
+if(!saveData&&!(navigator.connection&&/2g/.test(navigator.connection.effectiveType||""))){
+  const btnD=document.querySelector("#btn-daynight");let hovT=0;
+  if(btnD){btnD.addEventListener("pointerenter",()=>{hovT=setTimeout(()=>{if(duskState==="day")loadDusk()},300)});
+    btnD.addEventListener("pointerleave",()=>clearTimeout(hovT));}
 }
 btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
 if(root.classList.contains("dusk-pending")&&!(saveData&&!root.classList.contains("dusk-from-query"))){
@@ -139,7 +140,7 @@ function syncMotion(){
     btnMotion.setAttribute("aria-label","动效：截图模式已锁定");
     btnMotion.title="动效：截图模式已锁定";
     btnMotion.setAttribute("aria-disabled","true");
-    labelMotion.textContent="自动";
+    labelMotion.textContent="锁定";
     return;
   }
   btnMotion.setAttribute("aria-label",modeLabel()[mode]+(saveData&&mode!=="on"?"（省流量模式下默认关，手动开可覆盖）":""));
@@ -228,7 +229,7 @@ document.addEventListener("click",e=>{
   const id=a.getAttribute("href");
   if(id.length<2)return;
   const t=document.getElementById(id.slice(1));
-  if(t){t.style.contentVisibility="visible";focusAfterScroll(t,e.detail)} /* 锚点目标先解除 content-visibility */
+  if(t){t.style.contentVisibility="visible";if(e.detail===0)focusAfterScroll(t,e.detail)} /* 锚点目标先解除 content-visibility */
 });
 /* 数字键仅 HUD 焦点内，忽略 repeat/composing/修饰键 */
 hud.addEventListener("keydown",e=>{
@@ -260,7 +261,7 @@ function drawFx(dt){
       const fx=(f.x+Math.sin(seaTime*f.sp+f.ph)*.025)*fxW;
       const fy=(f.y+Math.cos(seaTime*f.sp*.8+f.ph)*.04)*fxH;
       const tw=.5+.5*Math.sin(seaTime*2.2*f.sp+f.ph*3);
-      fxCtx.globalAlpha=.12+tw*.8;fxCtx.fillStyle="#ffe98a";
+      fxCtx.globalAlpha=.1+tw*.4;fxCtx.fillStyle="#ffe98a";
       fxCtx.fillRect(fx,fy,2,2);
       fxCtx.globalAlpha*=.18;fxCtx.fillRect(fx-2,fy-2,6,6);
     }
@@ -319,22 +320,22 @@ function drawSea(){
   const t=seaTime,dusk=root.classList.contains("dusk");
   ctx.clearRect(0,0,W,H);
   ctx.globalCompositeOperation="lighter";
-  ctx.fillStyle=dusk?"#ffd9a0":"#eaffff";
+  ctx.fillStyle=dusk?"#ffd9a0":"#bffcff";
   for(const b of blobs){
     const y=H*(.08+b.d*.88);
-    const seaW=W<H?.38:.44;
+    const seaW=(W<H?.42:.58)-b.d*(W<H?.14:.28); /* 随深度收窄，不洒前景沙滩 */
     const x=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7);
     /* 量化闪烁:3档硬切,方块簇拼焦散,不用柔光椭圆 */
     const tw=Math.floor((.5+.5*Math.sin(t*b.sp*2+b.ph*2))*3)/2;
     if(tw<=0)continue;
     const u=1+Math.round(b.d*2); /* 方块边长2-5 */
     const n=2+Math.round(b.d*3);
-    ctx.globalAlpha=(dusk?.20:.30)*(.3+b.d*.7)*tw;
+    ctx.globalAlpha=(dusk?.14:.18)*(.3+b.d*.7)*tw;
     for(let k=0;k<n;k++){
       const ox=Math.round((x+((k*37+b.ph*10)%17-8)*(1+b.d))/4)*4;
       const oy=Math.round((y+((k*23)%7-3))/2)*2;
-      const w=u*(k%3===0?3:2);
-      ctx.fillRect(ox,oy,w,Math.max(1,u-1));
+      const w=u*2;
+      ctx.fillRect(ox,oy,w,u);
     }
   }
   ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";
@@ -408,8 +409,8 @@ window.__licraftReady=true;clearTimeout(window.__licraftWatchdog); /* watchdog �
 (function(){var live=document.getElementById("live-status");if(!live)return;
 function say(t){live.textContent="";setTimeout(function(){live.textContent=t},30)}
 var d=document.getElementById("btn-daynight"),m=document.getElementById("btn-motion");
-if(d)d.addEventListener("click",function(){if(window.__licraftLiveIv)clearInterval(window.__licraftLiveIv);var n=0;var iv=window.__licraftLiveIv=setInterval(function(){n++;var lab=document.getElementById("label-daynight");var tx=lab?lab.textContent:"";if(tx==="白天"){window.__licraftWasDusk=true;say("已切换黄昏模式");clearInterval(iv)}else if(tx==="加载中"&&n===1){say("黄昏背景加载中")}else if(tx==="黄昏"&&n>2&&window.__licraftWasDusk){say("已切换白天模式");window.__licraftWasDusk=false;clearInterval(iv)}else if(tx==="重试"){say("黄昏背景加载失败，可点击重试");clearInterval(iv)}else if(n>65){clearInterval(iv)}},100)});
-if(m)m.addEventListener("click",function(){if(document.documentElement.classList.contains("still"))return;setTimeout(function(){say("动效设置："+({auto:"自动",on:"开",off:"关"}[document.documentElement.dataset.motion||"auto"]))},60)});
+if(d)d.addEventListener("click",function(){if(window.__licraftLiveIv)clearInterval(window.__licraftLiveIv);var n=0;var iv=window.__licraftLiveIv=setInterval(function(){n++;var lab=document.getElementById("label-daynight");var tx=lab?lab.textContent:"";if(tx==="白天"){window.__licraftWasDusk=true;say("已切换黄昏模式");clearInterval(iv)}else if(tx==="取消"&&n===1){say("黄昏背景加载中")}else if(tx==="黄昏"&&n>2&&window.__licraftWasDusk){say("已切换白天模式");window.__licraftWasDusk=false;clearInterval(iv)}else if(tx==="重试"){say("黄昏背景加载失败，可点击重试");clearInterval(iv)}else if(n>200){clearInterval(iv)}},100)});
+if(m)m.addEventListener("click",function(){if(document.documentElement.classList.contains("still"))return;setTimeout(function(){say("动效设置："+({auto:"自动（当前"+(document.documentElement.classList.contains("no-motion")?"关":"开")+"）",on:"开",off:"关"}[document.documentElement.dataset.motion||"auto"]))},60)});
 })();
 
 /* v138 HUD idle fade */
