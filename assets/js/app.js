@@ -22,7 +22,7 @@ function endIntro(){
 if(root.classList.contains("intro")){
   ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>
     addEventListener(ev,endIntro,{once:true,passive:true}));
-  setTimeout(endIntro,680);
+  setTimeout(endIntro,980);
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
 /* ---- splash：固定定位句，随机一条 ---- */
@@ -260,12 +260,12 @@ function drawSky(){
   skyCtx.clearRect(0,0,skyW,skyH);
   /* 像素云：方块台阶云，缓慢漂移，黄昏染粉橙 */
   for(const cl of clouds){
-    const cw=skyW*.16*cl.s,ch=skyH*.16*cl.s,u=cw/8;
+    const cw=skyW*.11*cl.s,ch=skyH*.16*cl.s,u=cw/8;
     const x=(((cl.x+t*cl.sp)%1.25)-.12)*skyW,y=cl.y*skyH;
-    skyCtx.fillStyle=dusk?"rgba(255,170,150,.38)":"rgba(255,255,255,.5)";
+    skyCtx.fillStyle=dusk?"rgba(255,170,150,.22)":"rgba(255,255,255,.28)";
     const rows=[[2+(cl.seed%2),0,3+(cl.seed%3)],[1,1,5+(cl.seed%3)],[0,2,7+(cl.seed%2)],[1+(cl.seed%3),3,4]];
     for(const r of rows)skyCtx.fillRect(x+r[0]*u,y+r[1]*u*.62,r[2]*u,u*.62+1);
-    skyCtx.fillStyle=dusk?"rgba(120,60,90,.35)":"rgba(150,190,215,.45)";
+    skyCtx.fillStyle=dusk?"rgba(120,60,90,.18)":"rgba(150,190,215,.22)";
     skyCtx.fillRect(x+u,y+3.4*u*.62,5*u,u*.3);
   }
 }
@@ -353,14 +353,13 @@ function frame(now){
   if(now-lastFrame<33)return; /* 33ms 节流合并所有层更新 */
   const dt=Math.min(.08,(now-lastT)/1000||.033);lastT=now;lastFrame=now;
   seaTime+=dt;panoTime+=dt; /* 累计时间：重启不跳变 */
-  if(coarse){tx=Math.sin(now/1000*.3)*.5;ty=Math.cos(now/1000*.22)*.32}
+  if(coarse){tx=0;ty=0}
   const k=1-Math.exp(-dt*5.5);
   cx+=(tx-cx)*k;cy+=(ty-cy)*k;
   const pan=Math.sin(panoTime/75*Math.PI*2)*28; /* 75s 全景慢移，全程 56px */
   bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
   if(fg)fg.style.transform="translate3d("+(-pan*.55+cx*24).toFixed(2)+"px,"+(cy*5).toFixed(2)+"px,0)"; /* 前景反向 */
-  if(scrollY<viewH)
-    inner.style.transform="translate3d("+(cx*6).toFixed(2)+"px,"+(cy*4).toFixed(2)+"px,0)";
+  /* 内容静止，只动背景，按钮不漂移 */
   drawSea();drawSky();drawFx(dt);
 }
 function startLoop(){
