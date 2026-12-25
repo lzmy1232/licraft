@@ -80,7 +80,7 @@ async function setDusk(on,persist){
     btnDusk.removeAttribute("aria-busy");
     btnDusk.setAttribute("aria-pressed","false");
     btnDusk.setAttribute("aria-label","黄昏模式");btnDusk.title="切换黄昏模式";
-    labelDusk.textContent="黄昏";
+    labelDusk.textContent="黄昏";var lv=document.getElementById("live-status");if(lv)lv.textContent="已取消加载黄昏背景";
     if(persist)safeSet("licraft-dusk","0"); /* 取消也落盘，刷新不自动重试 */
     return;
   }
@@ -275,9 +275,8 @@ function drawFx(dt){
   }
   fxCtx.globalAlpha=1;
 }
-addEventListener("pointerdown",e=>{
+addEventListener("pointerdown",e=>{if(!e.target.closest("a,button,.logo"))return;
   if(!motionOn()||!fxCtx||scrollY>viewH)return;
-  if(e.target.closest&&e.target.closest("a,button"))return; /* 按钮点击不撒粒子，免干扰 */
   const r=fxCv.getBoundingClientRect();
   const x=(e.clientX-r.left)/3,y=(e.clientY-r.top)/3;
   const cols=["#ffe14d","#8fe65a","#8fd8ff","#ffffff"];
@@ -331,7 +330,7 @@ function drawSea(){
     if(tw<=0)continue;
     const u=1+Math.round(b.d*2); /* 方块边长2-5 */
     const n=2+Math.round(b.d*3);
-    ctx.globalAlpha=(dusk?.20:.26)*(.3+b.d*.7)*tw;
+    ctx.globalAlpha=(dusk?.28:.38)*(.3+b.d*.7)*tw;
     for(let k=0;k<n;k++){
       const ox=Math.round((x+((k*37+b.ph*10)%17-8)*(1+b.d))/4)*4;
       const oy=Math.round((y+((k*23)%7-3))/2)*2;
@@ -351,10 +350,10 @@ function frame(now){
   if(coarse){tx=0;ty=0}
   const k=1-Math.exp(-dt*5.5);
   cx+=(tx-cx)*k;cy+=(ty-cy)*k;
-  const pan=Math.sin(panoTime/36*Math.PI*2)*36; /* 75s 全景慢移，全程 56px */
+  const pan=Math.sin(panoTime/26*Math.PI*2)*42; /* 75s 全景慢移，全程 56px */
   bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
   /* 内容静止，只动背景，按钮不漂移 */
-  if(cv)cv.style.transform="translateX("+pan.toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
+  if(cv)cv.style.transform="translateX("+(pan+cx*-18).toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
