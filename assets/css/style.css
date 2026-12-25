@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=142") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=143") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -687,3 +687,10 @@ html.intro .topbar,html.intro .menu-btns{pointer-events:auto!important}
 .mc-btn-main{background:linear-gradient(180deg,#2e7a26,#256b1f)!important}
 .splash{background:rgba(20,30,20,.55)!important;padding:2px 8px!important}
 .menu-corner{min-height:44px!important;display:inline-flex!important;align-items:center!important}
+
+/* v143 visual critic */
+.gui{max-width:860px!important}
+.p-rows li{align-items:center!important}
+@media(min-width:761px) and (max-width:1023px){.menu-btns{width:440px!important}}
+.splash{right:-70px!important;bottom:-28px!important}
+@media(max-height:500px){.logo{font-size:52px!important}.menu{gap:6px!important;padding:8px!important}.menu-btns .mc-btn{min-height:40px!important;padding:6px!important}.hero-line{font-size:12px!important;margin:2px!important}}
