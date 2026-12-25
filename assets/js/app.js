@@ -13,20 +13,20 @@ const splashes=['把大模型做成能用的应用！','Vibe Coding!','海边光
 let si=0;setInterval(()=>{if(document.body.classList.contains('no-motion'))return;si=(si+1)%splashes.length;$('#splash').textContent=splashes[si];},4200);
 
 /* ---- 主菜单：图片背景视差 + 黄昏切换 ---- */
-let dusk=false;try{dusk=localStorage.getItem('licraft-dusk')==='1';if(dusk){document.body.classList.add('dusk');$('#btn-daynight').textContent='切换清晨';}}catch(e){} addEventListener('load',()=>{const i=new Image();i.src=innerWidth<760?'assets/img/beach-dusk-mobile.webp':'assets/img/beach-dusk.webp';});
+let dusk=false;try{dusk=localStorage.getItem('licraft-dusk')==='1';if(dusk){document.body.classList.add('dusk');const b=$('#btn-daynight');b.textContent='切换清晨';b.setAttribute('aria-pressed','true');}}catch(e){} const preloadDusk=()=>{const i=new Image();i.src=innerWidth<760?'assets/img/beach-dusk-mobile.webp':'assets/img/beach-dusk.webp';};$('#btn-daynight').addEventListener('pointerenter',preloadDusk,{once:true});$('#btn-daynight').addEventListener('focus',preloadDusk,{once:true});
 $('#btn-daynight').addEventListener('click',e=>{
   dusk=!dusk;document.body.classList.toggle('dusk',dusk);try{localStorage.setItem('licraft-dusk',dusk?'1':'0');}catch(e){}
-  e.target.textContent=dusk?'切换清晨':'切换黄昏';click();
+  e.target.textContent=dusk?'切换清晨':'切换黄昏';e.target.setAttribute('aria-pressed',String(dusk));click();
 });
 
 /* ---- 点击音 ---- */
 let AC=null;
-function click(){if(document.body.classList.contains('no-motion'))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+function click(){if(document.body.classList.contains('no-motion'))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
   const o=AC.createOscillator(),gn=AC.createGain();
   o.type='square';o.frequency.value=660;gn.gain.setValueAtTime(.05,AC.currentTime);
   gn.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.07);
   o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+.08);}catch(e){}}
-document.querySelectorAll('.mc-btn,.slot').forEach(b=>b.addEventListener('click',click));
+document.querySelectorAll('.mc-btn,.slot,.motion-toggle,.topnav-gh,.brand').forEach(b=>b.addEventListener('click',click));
 
 /* ---- 像素头像：草方块小岛（自绘） ---- */
 (function(){
@@ -70,8 +70,8 @@ function onScroll(){
   let cur='top';
   secs.forEach(id=>{const el=document.getElementById(id);
     if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id;});
-  document.querySelectorAll('.slot').forEach(a=>
-    a.classList.toggle('is-on',a.getAttribute('href')==='#'+cur));
+  document.querySelectorAll('.slot').forEach(a=>{
+    const on=a.getAttribute('href')==='#'+cur;a.classList.toggle('is-on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
 }
 let scrollTick=false;addEventListener('scroll',()=>{if(!scrollTick){scrollTick=true;requestAnimationFrame(()=>{onScroll();scrollTick=false;});}},{passive:true});addEventListener('load',onScroll);addEventListener('hashchange',()=>setTimeout(onScroll,60));onScroll();setTimeout(onScroll,400);
 addEventListener('keydown',e=>{
@@ -93,7 +93,7 @@ let motionOn=!reduced;
 try{if(localStorage.getItem("licraft-motion")==="off")motionOn=false;}catch(e){}
 const btn=$("#btn-motion");
 function applyMotion(){
-  document.body.classList.toggle("no-motion",!motionOn);
+  document.body.classList.toggle("no-motion",!motionOn);if(!motionOn){document.documentElement.style.setProperty('--mx',0);document.documentElement.style.setProperty('--my',0);const mi=document.querySelector('.menu-inner');if(mi)mi.style.transform='';}
   document.documentElement.classList.toggle("anim",motionOn);
   if(btn){btn.textContent=motionOn?"动效开":"动效关";btn.setAttribute("aria-pressed",String(motionOn));}
 }

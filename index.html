@@ -16,9 +16,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/img/beach-pano-1600.webp" media="(min-width:761px)">
 <link rel="preload" as="image" href="assets/img/beach-mobile.webp" media="(max-width:760px)">
-<link rel="stylesheet" href="assets/css/style.css">
+<meta name="theme-color" content="#07222e"><link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fusion-pixel.woff2">
+<script>try{if(localStorage.getItem("licraft-dusk")==="1")document.documentElement.classList.add("dusk-pre");if(localStorage.getItem("licraft-motion")==="off")document.documentElement.classList.add("no-motion-pre")}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/style.css?v=72">
 </head>
 <body>
+<a class="skip" href="#profile">跳到档案</a>
 
 <!-- ===== 主菜单（沉浸式光影全景） ===== -->
 <header class="menu" id="top">
@@ -29,6 +32,7 @@
 
   <nav class="topnav" aria-label="顶部导航">
     <a class="brand" href="#top"><span class="brand-cube" aria-hidden="true"></span>LiCraft</a>
+    <button class="motion-toggle" id="btn-daynight" type="button" aria-pressed="false">切换黄昏</button>
     <button class="motion-toggle" id="btn-motion" type="button" aria-pressed="true" title="开关动效">动效开</button>
     <a class="topnav-gh" href="https://github.com/lzmy1232" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
@@ -40,10 +44,9 @@
     <p class="hero-line">把大模型做成能用的应用——用 Python / FastAPI 落地工程，用 RAG / Agent / LangGraph 编排智能。</p>
 
     <nav class="menu-btns" aria-label="主菜单">
-      <a class="mc-btn mc-btn-main" href="#world">进入世界 <span aria-hidden="true">→</span></a>
-      <a class="mc-btn mc-btn-glass" href="resume.html">查看简历</a>
+      <a class="mc-btn mc-btn-main" href="resume.html">查看简历</a>
+      <a class="mc-btn mc-btn-glass" href="#world">进入世界 <span aria-hidden="true">→</span></a>
       <a class="mc-btn mc-btn-glass" href="assets/resume.pdf" download="李嘉豪-简历.pdf">下载简历 PDF</a>
-      <button class="mc-btn mc-btn-glass" id="btn-daynight" type="button">切换黄昏</button>
     </nav>
 
     <div class="hero-foot">
@@ -121,8 +124,8 @@
 <!-- ===== 游戏 HUD（进入世界后出现） ===== -->
 <div class="hud" id="hud">
   <div class="hud-bars">
-    <div class="hearts" id="hearts"></div>
-    <div class="hunger" id="hunger"></div>
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+    <div class="hunger" id="hunger" aria-hidden="true"></div>
   </div>
   <div class="xp-wrap"><span class="xp-level" title="2027届" aria-label="2027届">27</span><div class="xp-bar"><i id="xp-fill"></i></div></div>
   <nav class="hotbar" aria-label="快捷栏导航">
@@ -135,6 +138,7 @@
   </nav>
 </div>
 
-<script src="assets/js/app.js"></script>
+<script src="assets/js/app.js?v=72"></script>
+<noscript><style>.hud{visibility:visible;position:static;transform:none;margin:20px auto}#btn-motion,#btn-daynight{display:none}</style></noscript>
 </body>
 </html>

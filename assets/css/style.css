@@ -175,8 +175,7 @@ body.dusk .menu-bg{background-image:url("../img/beach-dusk.webp")}
 .ic-sign{background:linear-gradient(180deg,#c8a061,#9c7a45)}
 
 @media(max-width:760px){
-  .topnav-links{display:none}
-  .topnav-gh{margin-left:auto}
+    .topnav-gh{margin-left:auto}
   .eyebrow{font-size:8.5px;letter-spacing:.08em;white-space:nowrap}
   .menu-inner{padding-top:34px;padding-bottom:110px;justify-content:flex-end}
   .menu-shade{background:linear-gradient(0deg,rgba(4,30,42,.62),rgba(4,30,42,.08) 58%),
@@ -211,17 +210,11 @@ body.dusk .menu-bg{background-image:url("../img/beach-dusk.webp")}
 @keyframes seaflow{
   from{transform:translate3d(-1.6%,0,0);opacity:.72;background-position:0 0,0 0,0% 0}
   to{transform:translate3d(1.6%,-1.2%,0);opacity:1;background-position:0 0,0 0,100% 0}}
-.cloud-drift{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
-.cloud-drift i{position:absolute;display:block;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,255,255,.34),rgba(255,255,255,0) 72%);
   filter:blur(6px);will-change:transform;animation:clouddrift linear infinite}
-.cloud-drift i:nth-child(1){width:46vw;height:15vw;left:-18vw;top:4%;animation-duration:95s}
-.cloud-drift i:nth-child(2){width:34vw;height:11vw;left:-14vw;top:15%;opacity:.7;animation-duration:130s;animation-delay:-52s}
-.cloud-drift i:nth-child(3){width:26vw;height:9vw;left:-12vw;top:8%;opacity:.55;animation-duration:75s;animation-delay:-30s}
 @keyframes clouddrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(140vw,1.5vh,0)}}
 body.dusk .sea-shine{opacity:.55}
-body.dusk .cloud-drift i{opacity:.35}
-
+body.dusk 
 /* 动效开关 */
 .motion-toggle{padding:8px 13px;border-radius:99px;font-size:13px;font-weight:600;cursor:pointer;
   color:var(--ink-dim);background:rgba(255,255,255,.08);border:1px solid var(--line-soft);
@@ -266,8 +259,6 @@ html.anim .menu-inner>*:nth-child(6){animation-delay:.78s}
 .mc-btn-glass:hover{transform:translateY(-3px) scale(1.02);
   box-shadow:0 16px 34px rgba(4,24,34,.4),0 0 0 3px rgba(170,230,255,.28),inset 0 1px 0 rgba(255,255,255,.3)}
 .mc-btn:active{transform:translateY(1px) scale(.98);transition-duration:.07s}
-.topnav-links a,.topnav-gh{transition:background .2s,color .2s,transform .2s}
-.topnav-links a:hover{transform:translateY(-1px)}
 .topnav-gh:hover{transform:translateY(-1.5px);box-shadow:0 8px 20px rgba(255,255,255,.28)}
 
 /* 面板入场（滚动触发 .in）+ 卡片交错 */
@@ -288,10 +279,7 @@ html.anim .gui.in .inv-slot:nth-child(8){transition-delay:.63s}
   box-shadow:0 16px 34px rgba(3,20,30,.38)}
 .inv-icon{transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}
 .inv-slot:hover .inv-icon{transform:translateY(-3px) rotate(-5deg) scale(1.1)}
-.inv-bar i{transform-origin:left center}
-html.anim .inv-bar i{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.3,1) .25s}
-html.anim .gui.in .inv-bar i{transform:scaleX(1)}
-.chest:hover{transform:translateY(-5px)!important;box-shadow:0 16px 34px rgba(3,20,30,.38)}
+html.anim html.anim .gui.in .chest:hover{transform:translateY(-5px)!important;box-shadow:0 16px 34px rgba(3,20,30,.38)}
 .chest-art{transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
 .chest:hover .chest-art{transform:translateY(-5px) rotate(-3deg) scale(1.07)}
 .adv{transition:transform .25s,background .2s}
@@ -324,32 +312,26 @@ html.anim .gui.in .inv-bar i{transform:scaleX(1)}
 @keyframes worldglow{from{opacity:.34;transform:translate3d(-1.5%,0,0)}to{opacity:.62;transform:translate3d(1.5%,1%,0)}}
 
 @media(max-width:760px){
-  .cloud-drift i:nth-child(3){display:none}
-  .sea-shine{animation-duration:13s}
+    .sea-shine{animation-duration:13s}
   .motion-toggle{padding:7px 10px;font-size:12px}
 }
 /* 关动效：系统偏好或手动开关，全停且内容直接可见 */
 body.no-motion *,body.no-motion *::before,body.no-motion *::after{
   animation:none!important;transition:none!important}
-body.no-motion .sea-canvas,body.no-motion .cloud-drift{display:none}
-html.anim body.no-motion .gui,html.anim body.no-motion .sign-wrap,
+body.no-motion .sea-canvas,body.no-motion html.anim body.no-motion .gui,html.anim body.no-motion .sign-wrap,
 html.anim body.no-motion .inv-slot,html.anim body.no-motion .chest,html.anim body.no-motion .adv,
 html.anim body.no-motion .menu-inner>*{opacity:1!important;transform:none!important}
-html.anim body.no-motion .inv-bar i{transform:scaleX(1)!important}
-@media(prefers-reduced-motion:reduce){
-  .sea-canvas,.cloud-drift{display:none}
-  html.anim .gui,html.anim .sign-wrap,html.anim .inv-slot,html.anim .chest,html.anim .adv,
+html.anim body.no-motion @media(prefers-reduced-motion:reduce){
+  .sea-canvas,  html.anim .gui,html.anim .sign-wrap,html.anim .inv-slot,html.anim .chest,html.anim .adv,
   html.anim .menu-inner>*{opacity:1!important;transform:none!important}
-  html.anim .inv-bar i{transform:scaleX(1)!important}
-}
+  html.anim }
 /* 入场兜底：动画万一没跑完，1.6s 后强制可见，绝不白屏 */
 html.anim.entered .menu-inner>*{opacity:1;transform:none;animation:none}
 html.anim.entered .menu-inner>.logo{animation:logoshine 7s ease-in-out infinite}
 /* 截图/静态模式：冻结在最终状态，海面画布仍画一帧 */
 html.still .menu-inner>*,html.still .gui,html.still .sign-wrap,
 html.still .inv-slot,html.still .chest,html.still .adv{opacity:1!important;transform:none!important;animation:none!important}
-html.still .inv-bar i{transform:scaleX(1)!important}
-html.still .topnav{animation:none!important}
+html.still html.still .topnav{animation:none!important}
 
 /* ---------- v7 挑刺整改：方块硬边 / 去毛玻璃 / 动效减负 ---------- */
 *{border-radius:2px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
@@ -396,7 +378,6 @@ html.still .topnav{animation:none!important}
 .xp-bar{border:2px solid #000;height:8px}
 .xp-bar i{border-radius:0!important}
 /* 动效减负：只留海面、标语、入场 */
-.cloud-drift{display:none}
 html.anim .menu-inner>*{animation-delay:0s!important}
 .gui,.sign-wrap{transition:opacity .45s ease,transform .45s ease}
 .inv-slot,.chest,.adv,.chips li,.hearts svg,.hunger svg{animation:none!important}
@@ -426,3 +407,16 @@ html.anim .menu-inner>*{animation-delay:0s!important}
 @media(max-width:760px){body.dusk .menu-bg{background-image:url("../img/beach-dusk-mobile.webp")}}
 @media(max-width:380px){.topnav{gap:8px}.brand{font-size:15px}.motion-toggle{padding:6px 8px;font-size:12px}.topnav-gh{padding:6px 10px;font-size:12px}.eyebrow{max-width:calc(100vw - 32px);overflow:hidden}}
 @media(max-height:500px){.menu-inner{padding:16px 0 40px}.logo{font-size:52px}.hero-line{display:none}.menu-btns{margin-top:16px}.mc-btn{padding:10px 18px}}
+
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;color:#000;padding:8px 14px}
+.skip:focus{left:8px}
+html.dusk-pre body .menu-bg{background-image:url("../img/beach-dusk.webp")}
+body.no-motion{scroll-behavior:auto}
+body.no-motion .splash,body.no-motion .sea-shine{animation:none!important}
+.mc-btn-main{background:linear-gradient(180deg,#2e7a26,#1f5a18)}
+.sign a{background:#2f2008;color:#ffe9b0;padding:2px 8px}
+.xp-wrap{background:rgba(4,20,28,.65);padding:3px 8px}
+.splash{background:rgba(4,26,38,.45);padding:2px 8px}
+.motion-toggle,.topnav-gh{min-height:44px;display:inline-flex;align-items:center}
+@media(max-height:800px){.menu-inner{padding-top:24px;padding-bottom:64px}}
+.brand{margin-right:auto}.motion-toggle{margin-left:0;white-space:nowrap}
