@@ -26,8 +26,7 @@ if(root.classList.contains("intro")){
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
 /* ---- splash：固定定位句，随机一条 ---- */
-const splashes=["方块世界，认真做后端","先进入世界看看","源码公开，欢迎围观","黄昏模式在右上角","快捷栏可以按数字键"]; /* splash 非重复文案：不与 hero 重复 */
-if(!still)$("#splash").textContent=splashes[Math.floor(Math.random()*splashes.length)];
+$("#splash").textContent="方块世界，认真做后端";
 
 /* ---- 黄昏状态机：busy / 失败可重试 / srcset 无条件装 / ?dusk 不落盘 ---- */
 const btnDusk=$("#btn-daynight"),btnMotion=$("#btn-motion");
@@ -121,9 +120,8 @@ async function setDusk(on,persist){
 }
 /* Save-Data 不预加载；hover 预载改 idle 门控，共享 promise */
 if(!saveData){
-  const idlePreload=()=>{if(duskState==="day")loadDusk()};
-  if("requestIdleCallback" in window)requestIdleCallback(idlePreload,{timeout:2500});
-  else setTimeout(idlePreload,1500);
+  const btnD=document.querySelector("#btn-daynight");
+  if(btnD){btnD.addEventListener("pointerenter",()=>{if(duskState==="day")loadDusk()},{once:true});btnD.addEventListener("focus",()=>{if(duskState==="day")loadDusk()},{once:true});}
 }
 btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
 if(root.classList.contains("dusk-pending")){
@@ -133,7 +131,7 @@ if(root.classList.contains("dusk-pending")){
 
 /* ---- 动效三态：auto 跟随系统 / on 开（覆盖 Save-Data）/ off 关；still 锁定 ---- */
 const modeLabel={auto:"动效：跟随系统，点击切换为开",on:"动效：开，点击切换为关",off:"动效：关，点击切换为跟随系统"};
-const modeShort={auto:"动效",on:"动效",off:"动效"}; /* 标签改动效，状态看图标与 aria */
+const modeShort={auto:"动效·自动",on:"动效·开",off:"动效·关"}; /* 标签改动效，状态看图标与 aria */
 function syncMotion(){
   root.dataset.motion=mode;
   root.classList.toggle("no-motion",!motionOn());
