@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#16181c">
 <title>李嘉豪 · 简历｜后端开发 / 大模型应用开发 · 2027 届</title>
 <meta name="description" content="李嘉豪的公开简历：湖南涉外经济学院软件工程 2027 届，求职意向后端开发 / 大模型应用开发 · 长沙。正在学习 Python / FastAPI / RAG / Agent / LangGraph。">
 <meta name="robots" content="index, follow">
@@ -20,7 +21,13 @@
     --bg: #eceef1;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+  * { -webkit-tap-highlight-color: transparent; }
+  a, button, .tb { touch-action: manipulation; }
+  .skip{position:absolute;left:-999px;top:8px;z-index:99;background:#fff;color:#000;padding:10px 16px;font-weight:700}
+  .skip:focus{left:8px}
+  #resume-main:focus{outline:none}
+  #resume-main:focus-visible{outline:3px solid #b8860b;outline-offset:-3px}
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", system-ui, sans-serif;
@@ -84,7 +91,7 @@
 
   .skill-table { width: 100%; border-collapse: collapse; }
   .skill-table th, .skill-table td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--line); }
-  .skill-table th { width: 116px; font-weight: 700; white-space: nowrap; }
+  .skill-table th { width: 116px; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
   .skill-table tr:last-child th, .skill-table tr:last-child td { border-bottom: 0; }
   .skill-table .grp th { color: var(--green); font-size: 12px; letter-spacing: .14em; padding: 12px 8px 2px; border-bottom: 0; }
   .skill-table td { color: #333a45; }
@@ -111,30 +118,57 @@
     .empty { flex-direction: column; gap: 2px; }
   }
 
+  @media (max-width: 840px) {
+    .toolbar { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    .sheet { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    .tb-print { display: none; }
+    .sheet a { display: inline-flex; align-items: center; min-height: 44px; }
+  }
+  @media (max-width: 640px) {
+    .skill-table, .skill-table tbody, .skill-table tr, .skill-table th, .skill-table td { display: block; width: auto; }
+    .skill-table th { padding-bottom: 0; border-bottom: 0; }
+    .skill-table td { padding-top: 2px; }
+    .skill-table .grp th { padding-top: 12px; }
+  }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .toolbar { padding-top: calc(4px + env(safe-area-inset-top)); padding-bottom: 4px;
+      padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 18px max(20px, env(safe-area-inset-right)) 22px max(20px, env(safe-area-inset-left)); box-shadow: none; }
+    .head { flex-direction: row; align-items: flex-end; }
+    .head .meta { text-align: right; }
+  }
   @page { size: A4; margin: 12mm 0; }
   @media print {
-    body { background: #fff; font-size: 11.5px; line-height: 1.5; }
+    body { background: #fff; font-size: 11px; line-height: 1.45; }
     .toolbar { display: none; }
     .sheet { width: auto; min-height: 0; margin: 0; padding: 0 14mm; box-shadow: none; }
-    .sec { margin-top: 14px; break-inside: avoid; }
+    .sec { margin-top: 11px; break-inside: avoid; }
+    .skill-table th, .skill-table td { padding: 5px 8px; }
+    .head { padding-bottom: 10px; } .foot { margin-top: 14px; }
     a { color: inherit; }
     .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet a { display: inline; min-height: 0; }
+    .skill-table { display: table; } .skill-table tbody { display: table-row-group; }
+    .skill-table tr { display: table-row; } .skill-table th, .skill-table td { display: table-cell; }
+    .skill-table th { width: 116px; }
+    .skip { display: none; }
   }
   @media (forced-colors: active){ .tb,.tag{border:1px solid ButtonText} :focus-visible{outline:3px solid Highlight} }
 </style>
 </head>
 <body>
+<a class="skip" href="#resume-main">跳到简历正文</a>
 
 <div class="toolbar">
   <p>公开简历 · 电话与邮箱暂不公开</p>
   <div class="toolbar-act">
     <a class="tb" href="index.html">← 返回主页</a>
-    <a class="tb tb--primary" href="assets/李嘉豪-后端开发-2027届.pdf" download="李嘉豪-后端开发-2027届.pdf">下载简历 PDF</a>
-    <button class="tb" type="button" onclick="window.print()">打印</button>
+    <a class="tb tb--primary" href="assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载简历 PDF</a>
+    <button class="tb tb-print" type="button" onclick="window.print()">打印</button>
   </div>
 </div>
 
-<main class="sheet" aria-label="李嘉豪的简历">
+<main class="sheet" id="resume-main" tabindex="-1" aria-label="李嘉豪的简历">
   <header class="head">
     <div>
       <h1>李嘉豪</h1>
@@ -143,7 +177,8 @@
     <p class="meta">
       <b>湖南涉外经济学院</b> · 软件工程（本科）<br>
       GitHub：<a href="https://github.com/lzmy1232" target="_blank" rel="noopener noreferrer" aria-label="github.com/lzmy1232（在新窗口打开）">github.com/lzmy1232</a><br>
-      电话 / 邮箱：暂不公开
+      电话 / 邮箱：暂不公开<br>
+      求职状态：2027 届在读，准备校招（截至 2026-12-26）
     </p>
   </header>
 
@@ -197,7 +232,7 @@
         <tr><th scope="row">PyTorch / Transformer</th><td>训练与推理练习；注意力机制与模型结构。</td></tr>
       </tbody>
     </table>
-    <p class="desc" style="margin-top:8px;font-size:12px;color:var(--muted)">说明：以上均为正在学习的内容，不标熟练度；没有证据的不宣称。</p>
+    <p class="desc" style="margin-top:8px;font-size:12px;color:var(--muted)">证据：HTML / CSS / JavaScript 与 Canvas 可在主页源码核对；其余为课程学习中，暂无公开仓库。</p>
   </section>
 
   <section class="sec">
@@ -211,6 +246,7 @@
       <ul class="bullets">
         <li>HTML / CSS / 原生 JavaScript 构建，纹理 CSS 自绘、头像 Canvas 自绘，未使用游戏原始贴图，桌面与手机端均可用。</li>
         <li>黄昏切换、HUD 快捷栏、阅读进度、动效三态可关；附在线简历与 PDF 下载，源码公开。</li>
+        <li>本人负责定位、内容取舍与验收，AI 辅助代码实现与审查；能讲清动效三态判定与 Canvas 像素头像绘制。</li>
       </ul>
       <p class="desc" style="margin-top:6px">仓库：<a href="https://github.com/lzmy1232/licraft" target="_blank" rel="noopener noreferrer" aria-label="github.com/lzmy1232/licraft（在新窗口打开）">github.com/lzmy1232/licraft</a></p>
       <div class="tags">

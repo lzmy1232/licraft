@@ -16,11 +16,6 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07222e">
-<link rel="preload" as="image" media="(min-width:761px)" fetchpriority="high"
-  imagesrcset="assets/img/pano-day-1280.webp 1280w, assets/img/pano-day-1920.webp 1920w, assets/img/pano-day-2560.webp 2560w" imagesizes="100vw">
-<link rel="preload" as="image" media="(max-width:760px)" fetchpriority="high"
-  imagesrcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" imagesizes="100vw">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/fusion-pixel.woff2">
 <script>
 (function(){
   var h=document.documentElement,q=new URLSearchParams(location.search);
@@ -28,6 +23,24 @@
   var saveData=false;
   try{saveData=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
   if(saveData)h.classList.add("save-data");
+  /* preload 动态模式：按竖屏条件选图；Save-Data 降档只预载最小档；字体不 preload */
+  try{
+    var portrait=matchMedia("(max-width:1023px) and (orientation:portrait)").matches;
+    var pl=document.createElement("link");pl.rel="preload";pl.as="image";
+    if(portrait){
+      pl.href="assets/img/mobile-day-540.webp";
+      if(!saveData){pl.imageSrcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w";pl.imageSizes="170vw";}
+    }else{
+      pl.href="assets/img/pano-day-1280.webp";
+      if(!saveData){pl.imageSrcset="assets/img/pano-day-1280.webp 1280w, assets/img/pano-day-1920.webp 1920w, assets/img/pano-day-2560.webp 2560w";pl.imageSizes="calc(100vw + 152px)";}
+    }
+    pl.fetchPriority=saveData?"low":"high";
+    document.head.appendChild(pl);
+  }catch(e){}
+  /* JS watchdog 兜底：app.js 4 秒未就绪则摘开屏、内容照常可见 */
+  window.__licraftWatchdog=setTimeout(function(){
+    if(!window.__licraftReady){h.classList.remove("intro","intro-fade");h.classList.add("intro-done","js-watchdog");}
+  },4000);
   /* still 不依赖存储：先判定，存储异常也不影响 */
   var still=q.has("still");
   if(still)h.classList.add("still","no-motion","intro-done");
@@ -50,7 +63,7 @@
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/css/style.css?v=100">
+<link rel="stylesheet" href="assets/css/style.css?v=110">
 </head>
 <body>
 <a class="skip" href="#profile">跳到个人档案</a>
@@ -59,30 +72,29 @@
   <div class="bg-wrap" aria-hidden="true">
     <div class="bg-parallax" id="bg-parallax">
       <picture class="bg-pic">
-        <source media="(max-width:760px)" srcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" sizes="100vw">
+        <source media="(max-width:1023px) and (orientation:portrait)" srcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" sizes="170vw">
         <img class="bg-img bg-day" src="assets/img/pano-day-1920.webp"
              srcset="assets/img/pano-day-1280.webp 1280w, assets/img/pano-day-1920.webp 1920w, assets/img/pano-day-2560.webp 2560w"
-             sizes="100vw" alt="" fetchpriority="high" decoding="async">
+             sizes="calc(100vw + 152px)" alt="" fetchpriority="high" decoding="async">
       </picture>
       <picture class="bg-pic">
-        <source media="(max-width:760px)" data-srcset="assets/img/mobile-dusk-540.webp 540w, assets/img/mobile-dusk-810.webp 810w" sizes="100vw">
+        <source media="(max-width:1023px) and (orientation:portrait)" data-srcset="assets/img/mobile-dusk-540.webp 540w, assets/img/mobile-dusk-810.webp 810w" sizes="170vw">
         <img class="bg-img bg-dusk" data-src="assets/img/pano-dusk-1920.webp"
              data-srcset="assets/img/pano-dusk-1280.webp 1280w, assets/img/pano-dusk-1920.webp 1920w, assets/img/pano-dusk-2560.webp 2560w"
-             sizes="100vw" alt="" loading="lazy" decoding="async">
+             sizes="calc(100vw + 152px)" alt="" loading="lazy" decoding="async">
       </picture>
     </div>
-    <div class="clouds" id="clouds"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i></div>
     <canvas class="sea-canvas" id="sea-canvas"></canvas>
     <div class="fg-layer" id="fg-layer">
       <picture>
-        <source media="(max-width:760px)" srcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" sizes="100vw">
+        <source media="(max-width:1023px) and (orientation:portrait)" srcset="assets/img/mobile-day-540.webp 540w, assets/img/mobile-day-810.webp 810w" sizes="170vw">
         <img class="fg-img fg-day" src="assets/img/pano-day-1920.webp"
-             srcset="assets/img/pano-day-1280.webp 1280w, assets/img/pano-day-1920.webp 1920w, assets/img/pano-day-2560.webp 2560w" sizes="100vw" alt="" decoding="async">
+             srcset="assets/img/pano-day-1280.webp 1280w, assets/img/pano-day-1920.webp 1920w, assets/img/pano-day-2560.webp 2560w" sizes="calc(100vw + 152px)" alt="" decoding="async">
       </picture>
       <picture>
-        <source media="(max-width:760px)" data-srcset="assets/img/mobile-dusk-540.webp 540w, assets/img/mobile-dusk-810.webp 810w" sizes="100vw">
+        <source media="(max-width:1023px) and (orientation:portrait)" data-srcset="assets/img/mobile-dusk-540.webp 540w, assets/img/mobile-dusk-810.webp 810w" sizes="170vw">
         <img class="fg-img fg-dusk" data-src="assets/img/pano-dusk-1920.webp"
-             data-srcset="assets/img/pano-dusk-1280.webp 1280w, assets/img/pano-dusk-1920.webp 1920w, assets/img/pano-dusk-2560.webp 2560w" sizes="100vw" alt="" loading="lazy" decoding="async">
+             data-srcset="assets/img/pano-dusk-1280.webp 1280w, assets/img/pano-dusk-1920.webp 1920w, assets/img/pano-dusk-2560.webp 2560w" sizes="calc(100vw + 152px)" alt="" loading="lazy" decoding="async">
       </picture>
     </div>
     <div class="menu-overlay"></div>
@@ -99,9 +111,9 @@
       <svg class="ic-auto" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v16H4zM13 4h7v7h-7zm0 9h7v7h-7z" opacity=".95"/></svg>
       <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
       <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4l13 8-13 8z"/></svg>
-      <span class="icon-label" id="label-motion">跟随</span>
+      <span class="icon-label" id="label-motion">动效</span>
     </button>
-    <a class="icon-btn" href="https://github.com/lzmy1232" target="_blank" rel="noopener" aria-label="GitHub 主页（在新窗口打开）" title="GitHub（在新窗口打开）">
+    <a class="icon-btn icon-github" href="https://github.com/lzmy1232" target="_blank" rel="noopener" aria-label="GitHub 主页（在新窗口打开）" title="GitHub（在新窗口打开）">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.2-3.4-1.2-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
       <span class="icon-label">GitHub</span>
     </a>
@@ -110,7 +122,7 @@
   <div class="menu-inner" id="menu-inner">
     <div class="logo-wrap">
       <h1 class="logo"><span class="sr-only">李嘉豪</span><span aria-hidden="true">李</span><span aria-hidden="true">嘉</span><span aria-hidden="true">豪</span></h1>
-      <p class="splash" id="splash" aria-hidden="true">后端开发 / 大模型应用</p>
+      <p class="splash" id="splash" aria-hidden="true">方块世界，认真做后端</p>
     </div>
     <div class="hero-text">
       <p class="logo-sub"><span class="nw">后端 / 大模型应用开发</span> · <span class="nw">湖南涉外经济学院本科 2027 届</span></p>
@@ -118,9 +130,9 @@
     </div>
 
     <nav class="menu-btns" aria-label="主菜单">
-      <a class="mc-btn mc-btn-main" href="assets/李嘉豪-后端开发-2027届.pdf" download="李嘉豪-后端开发-2027届.pdf">下载简历 PDF</a>
+      <a class="mc-btn mc-btn-main" href="assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载简历 PDF</a>
       <a class="mc-btn" href="resume.html">查看简历</a>
-      <a class="mc-btn mc-btn-secondary" href="#profile">进入世界 <span aria-hidden="true">→</span></a>
+      <a class="mc-btn mc-btn-ghost" href="#profile">进入世界 <span aria-hidden="true">→</span></a>
     </nav>
   </div>
 
@@ -133,12 +145,13 @@
   <section class="gui" id="profile" tabindex="-1" aria-labelledby="profile-title">
     <h2 class="gui-title" id="profile-title">个人档案</h2>
     <div class="profile-grid">
-      <div class="avatar-slot"><canvas id="avatar" width="96" height="96" role="img" aria-label="像素草方块小岛头像"></canvas></div>
+      <div class="avatar-slot"><canvas id="avatar" width="96" height="96" role="img" aria-label="像素草方块小岛头像">像素草方块小岛头像</canvas></div>
       <p class="p-name">李嘉豪 <span>LI JIAHAO</span></p>
       <ul class="p-rows">
         <li><b>学校</b><span>湖南涉外经济学院</span></li>
         <li><b>专业</b><span>软件工程 · 本科 2027 届（在读）</span></li>
         <li><b>求职意向</b><span>后端开发 / 大模型应用开发 · 长沙</span></li>
+        <li><b>求职状态</b><span>2027 届在读，准备校招（截至 2026-12-26）</span></li>
         <li><b>正在学习</b><span>Python / FastAPI、RAG / Agent / LangGraph</span></li>
         <li><b>GitHub</b><span><a class="text-link" href="https://github.com/lzmy1232" target="_blank" rel="noopener" aria-label="github.com/lzmy1232（在新窗口打开）">github.com/lzmy1232</a></span></li>
       </ul>
@@ -168,7 +181,7 @@
       <h3>模型基础</h3>
       <p class="skill-line"><span class="inv-icon c-model" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-2-1-3-1-5 3 2 5 5 5 8a7 7 0 1 1-14 0c0-5 5-7 7-12z"/></svg></span><b>PyTorch / Transformer</b><span>训练与推理练习；注意力机制与模型结构。</span></p>
     </div>
-    <p class="gui-note">以上均为正在学习的内容，不标熟练度；没有证据的不宣称。</p>
+    <p class="gui-note">证据：HTML / CSS / JavaScript 与 Canvas 可在本页源码核对；其余为课程学习中，暂无公开仓库。</p>
   </section>
 
   <section class="gui" id="projects" tabindex="-1" aria-labelledby="projects-title">
@@ -182,11 +195,13 @@
           <div><dt>约束</dt><dd>纯静态站、无第三方脚本、手机与桌面都要能用、动效可关。</dd></div>
           <div><dt>决策</dt><dd>游戏主菜单式首屏 + 海面焦散 + 黄昏切换 + HUD 快捷栏；纹理程序自绘，不用游戏原始贴图。</dd></div>
           <div><dt>结果</dt><dd>已部署 GitHub Pages，附在线简历与 PDF 下载，源码公开。</dd></div>
+          <div><dt>本人负责</dt><dd>定位、内容取舍与验收标准，确认可公开的信息边界。</dd></div>
+          <div><dt>AI 辅助</dt><dd>代码实现与多轮审查由 AI 辅助完成，本站即 AI 协作产出。</dd></div>
+          <div><dt>能讲清</dt><dd>动效三态（跟随系统 / 开 / 关，含省流量与减动效判定）、Canvas 像素头像逐像素绘制、黄昏双图预载与失败回滚、HUD 阅读进度。</dd></div>
         </dl>
         <p class="chest-links"><a href="#top">回到主菜单</a> · <a href="https://github.com/lzmy1232/licraft" target="_blank" rel="noopener" aria-label="LiCraft 源码仓库（在新窗口打开）">看源码</a></p>
       </div>
     </article>
-    <p class="gui-note">更多项目经本人确认后再补充，不放虚构项目和指标。</p>
   </section>
 
   <section class="sign-wrap" id="contact" tabindex="-1" aria-labelledby="contact-title">
@@ -204,6 +219,7 @@
 </footer>
 
 <div class="hud" id="hud">
+  <div class="xp-wrap" aria-hidden="true"><div class="xp-bar"><i id="xp-fill"></i></div></div>
   <div class="hud-bars" aria-hidden="true">
     <div class="hearts">
       <svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg><svg viewBox="0 0 9 8"><path fill="#e0231c" d="M1 1h2V0h2v1h1V0h2v1h1v3H8v1H7v1H6v1H3V6H2V5H1V4H0V1z"/><path fill="#ff8a80" d="M1 1h2v2H1z"/></svg>
@@ -212,17 +228,16 @@
       <svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg><svg viewBox="0 0 9 8"><path fill="#b06a35" d="M4 0h4v1h1v3H8v1H5v1H4v1H3v1H1V7H0V5h1V4h1V3h1V1z"/><path fill="#e8e0d0" d="M0 6h2v2H0z"/></svg>
     </div>
   </div>
-  <div class="xp-wrap" aria-hidden="true"><span class="xp-level">27</span><div class="xp-bar"><i id="xp-fill"></i></div></div>
   <nav class="hotbar" aria-label="快捷栏导航">
-    <a class="slot is-on" href="#top" data-slot="1" aria-current="location"><span class="slot-icon ic-grass" aria-hidden="true"></span><em>菜单</em></a>
-    <a class="slot" href="#profile" data-slot="2"><span class="slot-icon ic-face" aria-hidden="true"></span><em>档案</em></a>
-    <a class="slot" href="#skills" data-slot="3"><span class="slot-icon ic-book" aria-hidden="true"></span><em>技能</em></a>
-    <a class="slot" href="#projects" data-slot="4"><span class="slot-icon ic-chest" aria-hidden="true"></span><em>项目</em></a>
-    <a class="slot" href="#contact" data-slot="5"><span class="slot-icon ic-sign" aria-hidden="true"></span><em>联系</em></a>
+    <a class="slot is-on" href="#top" data-slot="1" aria-keyshortcuts="1" aria-current="location"><span class="slot-icon ic-grass" aria-hidden="true"></span><em>菜单</em></a>
+    <a class="slot" href="#profile" data-slot="2" aria-keyshortcuts="2"><span class="slot-icon ic-face" aria-hidden="true"></span><em>档案</em></a>
+    <a class="slot" href="#skills" data-slot="3" aria-keyshortcuts="3"><span class="slot-icon ic-book" aria-hidden="true"></span><em>技能</em></a>
+    <a class="slot" href="#projects" data-slot="4" aria-keyshortcuts="4"><span class="slot-icon ic-chest" aria-hidden="true"></span><em>项目</em></a>
+    <a class="slot" href="#contact" data-slot="5" aria-keyshortcuts="5"><span class="slot-icon ic-sign" aria-hidden="true"></span><em>联系</em></a>
   </nav>
 </div>
 
-<script src="assets/js/app.js?v=100" defer></script>
+<script src="assets/js/app.js?v=110" defer></script>
 <noscript><style>.hud{visibility:visible;position:static;transform:none;margin:20px auto}.topbar{display:none}.chunk-load{display:none}</style></noscript>
 </body>
 </html>
