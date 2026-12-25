@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=147") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=149") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -734,3 +734,20 @@ html[data-motion="on"] .splash,html:not([data-motion="off"]) .splash{animation:s
 .skill-card:hover,.project-card:hover{box-shadow:none!important}
 /* 打印收口 */
 @media print{@page{margin:12mm}.world,.sign,.gui{background:#fff!important;color:#000!important;box-shadow:none!important}.splash,.hud,.topbar{display:none!important}a[href^="http"]::after{content:" (" attr(href) ")"}}
+
+/* ===== v149 ===== */
+/* splash对比回.72,去死选择器影响 */
+.splash{background:rgba(16,26,16,.74)!important}
+.logo-sub{text-shadow:2px 2px 0 #000,-1px -1px 0 rgba(0,0,0,.65)}
+.inv-slot:hover{box-shadow:none!important}
+/* 海面像素化:canvas像素渲染,焦散更方块 */
+.sea-canvas{image-rendering:pixelated}
+/* 打印终局收口(文件末尾,压过补丁层) */
+@media print{
+ .menu{min-height:0!important;height:auto!important;padding:8mm 0!important}
+ .bg-wrap,.sea-canvas,.fx-canvas,.menu-overlay,.topbar,.hud,.splash,.menu-btns,.menu-corner,.chunk-load{display:none!important}
+ .world,.sign,.gui{background:#fff!important;color:#000!important;box-shadow:none!important;border-color:#999!important}
+ .text-link,.chest-links a,.sign-btn,.p-note,.gui a{color:#0645ad!important}
+ a[href^="http"]::after{content:" (" attr(href) ")"!important;font-size:11px;word-break:break-all}
+ .sign-btn::after,.text-link::after{content:""!important}
+}
