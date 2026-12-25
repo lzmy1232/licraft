@@ -655,3 +655,10 @@ html{scroll-padding-bottom:120px}
 ::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:#1a2b1a}::-webkit-scrollbar-thumb{background:#6b6b6b;border:2px solid #3a3a3a}
 @media(max-width:760px){.topbar .icon-github{display:grid!important}.topbar .icon-btn{width:52px!important;min-width:52px;height:48px!important}}
 .gui{contain-intrinsic-size:auto 520px!important}
+/* v139 */
+@media(max-width:760px){.topbar .icon-btn{width:64px!important;min-width:64px}.topbar .icon-github{display:flex!important}}
+.hud{transition:transform .45s ease,opacity .6s ease,visibility 0s linear .45s!important}
+.hud.show{transition:transform .45s ease,opacity .6s ease,visibility 0s!important}
+.hud.idle{opacity:.88}
+.splash{transform:rotate(-5deg)}
+@media(prefers-reduced-motion:reduce){.splash{transform:rotate(-5deg)}}
