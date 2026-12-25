@@ -6,19 +6,17 @@
 <title>李嘉豪 · LiCraft — 大模型应用开发</title>
 <meta name="description" content="李嘉豪的个人世界：湖南涉外经济学院软件工程2027届，方向大模型应用开发，Python / FastAPI / RAG / Agent / LangGraph。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/img/beach-pano-1600.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="李嘉豪 · LiCraft — 大模型应用开发">
+<meta property="og:description" content="湖南涉外经济学院软件工程2027届，方向大模型应用开发。">
+<meta property="og:image" content="https://lzmy1232.github.io/licraft/assets/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/img/beach-pano-1600.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="assets/img/beach-mobile.webp" media="(max-width:760px)">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-
-<!-- 生成世界加载屏 -->
-<div id="loading" aria-hidden="true">
-  <div class="load-box">
-    <p class="load-title">正在生成世界…</p>
-    <p class="load-sub" id="load-tip">正在加载地形</p>
-    <div class="load-bar"><i id="load-fill"></i></div>
-  </div>
-</div>
 
 <!-- ===== 主菜单（沉浸式光影全景） ===== -->
 <header class="menu" id="top">
@@ -30,22 +28,20 @@
 
   <nav class="topnav" aria-label="顶部导航">
     <a class="brand" href="#top"><span class="brand-cube" aria-hidden="true"></span>LiCraft</a>
-    <div class="topnav-links">
-      <a href="#profile">档案</a><a href="#skills">技能</a><a href="#projects">项目</a><a href="#contact">联系</a>
-    </div>
     <button class="motion-toggle" id="btn-motion" type="button" aria-pressed="true" title="开关动效">动效开</button>
     <a class="topnav-gh" href="https://github.com/lzmy1232" target="_blank" rel="noopener">GitHub ↗</a>
   </nav>
 
   <div class="menu-inner">
     <p class="eyebrow"><span class="eyebrow-dot"></span>LICRAFT · VIBE CODING WORLD</p>
-    <h1 class="logo">李嘉豪</h1>
+    <div class="logo-wrap"><h1 class="logo">李嘉豪</h1><p class="splash" id="splash">把大模型做成能用的应用！</p></div>
     <p class="logo-sub">大模型应用开发 <span>·</span> 湖南涉外经济学院软件工程 2027 届</p>
     <p class="hero-line">把大模型做成能用的应用——用 Python / FastAPI 落地工程，用 RAG / Agent / LangGraph 编排智能。</p>
 
     <nav class="menu-btns" aria-label="主菜单">
       <a class="mc-btn mc-btn-main" href="#world">进入世界 <span aria-hidden="true">→</span></a>
       <a class="mc-btn mc-btn-glass" href="resume.html">查看简历</a>
+      <a class="mc-btn mc-btn-glass" href="assets/resume.pdf" download>下载简历 PDF</a>
       <button class="mc-btn mc-btn-glass" id="btn-daynight" type="button">切换黄昏</button>
     </nav>
 
@@ -53,11 +49,11 @@
       <ul class="chips" aria-label="技术栈">
         <li>Python</li><li>FastAPI</li><li>RAG</li><li>Agent</li><li>LangGraph</li>
       </ul>
-      <p class="splash" id="splash">把大模型做成能用的应用！</p>
+      
     </div>
   </div>
 
-  <p class="menu-ver">LiCraft 2027.1</p>
+  <p class="menu-ver">LiCraft 2026.12</p>
   <p class="menu-copy">向下滚动，进入世界 ↓</p>
 </header>
 
@@ -75,9 +71,10 @@
           <li><b>专业</b>软件工程 · 2027 届</li>
           <li><b>方向</b>大模型应用开发</li>
           <li><b>打法</b>用 Python / FastAPI 做工程落地，用 RAG / Agent / LangGraph 做应用编排</li>
+          <li><b>求职意向</b>大模型应用开发 · 长沙 · 2027 届校招/实习</li>
           <li><b>GitHub</b><a href="https://github.com/lzmy1232" target="_blank" rel="noopener">lzmy1232</a></li>
         </ul>
-        <p class="p-note">这个网站本身，就是我的一次 Vibe Coding 练习。</p>
+        <p class="p-note">本站从设计、动效到上线部署均由我主理完成，源码见 GitHub。</p>
       </div>
     </div>
   </section>
@@ -85,25 +82,23 @@
   <section class="gui" id="skills">
     <h2 class="gui-title">技能背包</h2>
     <div class="inv-grid" id="skill-grid"></div>
-    <p class="gui-note">熟练度为自评方向，持续升级中。</p>
+    <p class="gui-note">不标自评百分比，只写正在做的事和产出证据。</p>
   </section>
 
   <section class="gui" id="projects">
     <h2 class="gui-title">项目箱子</h2>
     <div class="chest-row">
-      <article class="chest"><div class="chest-art" aria-hidden="true"></div><h3>箱子 1</h3><p>整理中，敬请期待</p></article>
-      <article class="chest"><div class="chest-art" aria-hidden="true"></div><h3>箱子 2</h3><p>整理中，敬请期待</p></article>
-      <article class="chest"><div class="chest-art" aria-hidden="true"></div><h3>箱子 3</h3><p>整理中，敬请期待</p></article>
+      <article class="chest chest-real"><div class="chest-art" aria-hidden="true"></div><h3>LiCraft 个人世界</h3><p>你正在看的这个站：光影海滩主菜单、游戏 HUD、动效与响应式，GitHub Pages 上线。</p><p class="chest-links"><a href="#top">打开本站</a> · <a href="https://github.com/lzmy1232/licraft" target="_blank" rel="noopener">看源码</a></p></article>
+      <article class="chest chest-soon"><div class="chest-art" aria-hidden="true"></div><h3>更多项目整理中</h3><p>真实项目确认后再填入，不放虚构项目和指标。</p></article>
     </div>
-    <p class="gui-note">不放虚构项目，真实项目确认后填入。</p>
   </section>
 
   <section class="gui gui-dark" id="achievements">
     <h2 class="gui-title gui-title-light">进度</h2>
     <div class="adv-row">
       <article class="adv"><span class="adv-icon">◆</span><div><h3>方向确定</h3><p>大模型应用开发</p></div></article>
-      <article class="adv"><span class="adv-icon">◆</span><div><h3>GitHub 开通</h3><p>lzmy1232</p></div></article>
-      <article class="adv"><span class="adv-icon">◆</span><div><h3>个人世界建成</h3><p>就是你正在看的这个</p></div></article>
+      <article class="adv"><span class="adv-icon">◆</span><div><h3>个人站上线</h3><p>LiCraft 已部署 GitHub Pages</p></div></article>
+      <article class="adv"><span class="adv-icon">◆</span><div><h3>持续学习中</h3><p>RAG / Agent / LangGraph 应用编排</p></div></article>
     </div>
   </section>
 
@@ -111,12 +106,13 @@
     <div class="sign">
       <h2>联系我</h2>
       <p>GitHub：<a href="https://github.com/lzmy1232" target="_blank" rel="noopener">github.com/lzmy1232</a></p>
-      <p class="sign-sub">电话 / 邮箱暂不公开</p>
+      <p><a href="assets/resume.pdf" download>下载简历 PDF</a> · <a href="resume.html">在线简历</a></p>
+      <p class="sign-sub">电话 / 邮箱暂不公开，可通过 GitHub 联系</p>
     </div>
   </section>
 
   <footer class="foot">
-    <p>© 2027 李嘉豪 · LiCraft</p>
+    <p>© 2026 李嘉豪 · LiCraft</p>
     <p class="foot-small">本站为个人作品，与 Mojang / Microsoft 无关；海滩背景为 AI 生成、界面纹理为程序自绘，未使用游戏原始贴图。字体 Fusion Pixel / Press Start 2P（SIL OFL 1.1）。</p>
   </footer>
 </main>

@@ -4,7 +4,7 @@
 "use strict";
 const $=s=>document.querySelector(s);
 const STILL=location.search.includes("still");
-if(STILL){document.addEventListener("DOMContentLoaded",()=>{const l=document.getElementById("loading");if(l)l.remove();});}
+
 let seed=20271225; const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
 const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 
@@ -24,25 +24,12 @@ root.setProperty('--stone',texture(['#7d7d7d','#6f6f6f','#8a8a8a','#666','#75757
 root.setProperty('--planks',texture(['#b08d57','#a8844f','#bb975f','#9c7a45']));
 root.setProperty('--sand',texture(['#e8dcc0','#dfd0ac','#f0e6cc','#d5c298','#e2d4b4']));
 
-/* ---- 加载屏 ---- */
-const tips=['正在生成海洋','正在铺沙滩','正在点亮阳光','正在生成世界'];
-let li=0;const fill=$('#load-fill'),tip=$('#load-tip');
-const loadTimer=setInterval(()=>{li++;fill.style.width=Math.min(100,li*28)+'%';
-  tip.textContent=tips[Math.min(tips.length-1,li)];
-  if(li>=4){clearInterval(loadTimer);setTimeout(()=>$('#loading').classList.add('done'),180);}},260);
-$('#loading').addEventListener('click',()=>$('#loading').classList.add('done'));
-
 /* ---- 标语轮换 ---- */
 const splashes=['把大模型做成能用的应用！','Vibe Coding!','海边光影！','Python 驱动！','RAG / Agent / LangGraph！','也试试进入世界！'];
 let si=0;setInterval(()=>{si=(si+1)%splashes.length;$('#splash').textContent=splashes[si];},4200);
 
 /* ---- 主菜单：图片背景视差 + 黄昏切换 ---- */
 let dusk=false;
-addEventListener('pointermove',e=>{
-  const r=document.documentElement.style;
-  r.setProperty('--mx',((e.clientX/innerWidth-.5)*2).toFixed(3));
-  r.setProperty('--my',((e.clientY/innerHeight-.5)*2).toFixed(3));
-},{passive:true});
 $('#btn-daynight').addEventListener('click',e=>{
   dusk=!dusk;document.body.classList.toggle('dusk',dusk);
   e.target.textContent=dusk?'切换清晨':'切换黄昏';click();
@@ -57,28 +44,31 @@ function click(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)(
   o.connect(gn).connect(AC.destination);o.start();o.stop(AC.currentTime+.08);}catch(e){}}
 document.querySelectorAll('.mc-btn,.slot').forEach(b=>b.addEventListener('click',click));
 
-/* ---- 像素头像 ---- */
+/* ---- 像素头像：草方块小岛（自绘） ---- */
 (function(){
-  const c=$('#avatar'),x=c.getContext('2d'),s=12;
-  const skin='#e0ac69',hair='#3a2a18',eye='#2a2a6a',shirt='#3a7ca5',pants='#3a3a8a';
+  const c=$('#avatar'),x=c.getContext('2d'),s=6;
   const px=(i,j,col,w,h)=>{x.fillStyle=col;x.fillRect(i*s,j*s,(w||1)*s,(h||1)*s);};
-  px(1,0,hair,6,1);px(1,1,hair,1,2);px(6,1,hair,1,2);
-  px(2,1,skin,4,3);px(1,3,skin,1,1);px(6,3,skin,1,1);
-  px(2,2,'#fff',1,1);px(5,2,'#fff',1,1);px(3,2,eye,1,1);px(4,2,eye,1,1);
-  px(3,3,'#c98a5a',2,1);px(3,4,'#8a5a3a',2,1);
-  px(1,5,shirt,6,2);px(0,5,skin,1,2);px(7,5,skin,1,2);px(3,5,'#2e6485',2,2);
-  px(2,7,pants,2,1);px(4,7,pants,2,1);
+  px(0,0,'#8fd8f2',16,9);px(11,1,'#fff',3,1);px(12,2,'#fff',2,1);px(1,2,'#fff',2,1);
+  px(0,9,'#2fb3c9',16,3);px(0,12,'#7fd4d8',16,1);
+  px(4,6,'#57a83c',8,2);px(4,8,'#8a5a2b',8,4);px(5,9,'#6e4520',1,1);px(9,10,'#6e4520',1,1);px(7,11,'#96652f',2,1);
+  px(7,3,'#6e4520',1,3);px(5,1,'#3f8a26',5,3);px(6,0,'#57a83c',3,1);
+  px(0,13,'#e8dcc0',16,3);
 })();
 
 /* ---- 技能背包 ---- */
+const ico=p=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="'+p+'"/></svg>';
 const skills=[
-  ['Python','工程主力',82,'#3a7ca5','Py'],['FastAPI','接口服务',72,'#2e9a7a','Fa'],
-  ['RAG','检索增强',76,'#7a4a9a','Rg'],['Agent','智能体编排',70,'#c96a2e','Ag'],
-  ['LangGraph','流程编排',66,'#4a7a3a','Lg'],['PyTorch','模型基础',56,'#c94a2e','Pt'],
-  ['Transformer','原理理解',62,'#3a5a9a','Tr'],['Vibe Coding','快速落地',86,'#b8922e','Vc']
+  ['Python','工程主力：写脚本与后端逻辑','#3a7ca5',ico('M4 4h16v4H8v3h10v3H8v6H4z')],
+  ['FastAPI','接口服务：把模型能力做成 API','#2e9a7a',ico('M13 2 4 14h6l-1 8 9-12h-6z')],
+  ['RAG','检索增强：文档切分、向量检索与问答','#7a4a9a',ico('M10 3a7 7 0 1 0 4.4 12.5L21 22l1.5-1.5-6.6-6.6A7 7 0 0 0 10 3zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z')],
+  ['Agent','智能体编排：工具调用与任务拆解','#c96a2e',ico('M12 2v3M5 8h14v10H5zM9 12h2v2H9zm4 0h2v2h-2zM9 20h6v2H9z')],
+  ['LangGraph','流程编排：状态图组织多步流程','#4a7a3a',ico('M5 5h4v4H5zm10 0h4v4h-4zM9 15h4v4H9zM7 9v3h10V9h-2v1H9V9z')],
+  ['PyTorch','模型基础：训练与推理练习','#c94a2e',ico('M12 2c1 4-3 5-3 9a3 3 0 0 0 6 0c0-2-1-3-1-5 3 2 5 5 5 8a7 7 0 1 1-14 0c0-5 5-7 7-12z')],
+  ['Transformer','原理理解：注意力机制与结构','#3a5a9a',ico('M4 6h16v3H4zm0 5h16v3H4zm0 5h10v3H4z')],
+  ['Vibe Coding','快速落地：本站即产出证据','#b8922e',ico('M14 3l7 7-9 9H5v-7zM3 21h18v-2H3z')]
 ];
 $('#skill-grid').innerHTML=skills.map(s=>
-  '<div class="inv-slot"><div class="inv-icon" style="background:'+s[3]+'">'+s[4]+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p><div class="inv-bar"><i style="width:'+s[2]+'%"></i></div></div>'
+  '<div class="inv-slot"><div class="inv-icon" style="background:'+s[2]+'">'+s[3]+'</div><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>'
 ).join('');
 
 /* ---- HUD ---- */
@@ -91,7 +81,7 @@ const hud=$('#hud'),xp=$('#xp-fill');
 const secs=['top','profile','skills','projects','achievements','contact'];
 function onScroll(){
   const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
-  hud.classList.toggle('show',y>innerHeight*.55||(location.hash&&location.hash!=='#top'));
+  hud.classList.toggle('show',y>innerHeight*.55);
   xp.style.width=(h>0?Math.min(100,y/h*100):0)+'%';
   let cur='top';
   secs.forEach(id=>{const el=document.getElementById(id);
@@ -101,6 +91,7 @@ function onScroll(){
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('load',onScroll);addEventListener('hashchange',()=>setTimeout(onScroll,60));onScroll();setTimeout(onScroll,400);
 addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
   const n=parseInt(e.key,10);
   if(n>=1&&n<=6){const a=document.querySelector('.slot[data-slot="'+n+'"]');
     if(a){a.click();location.hash=a.getAttribute('href');}}
@@ -145,7 +136,7 @@ if("IntersectionObserver" in window&&motionOn){
 let tx=0,ty=0,cx=0,cy=0,parallaxRun=false;
 addEventListener("pointermove",e=>{
   tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;
-  if(motionOn&&!parallaxRun){parallaxRun=true;requestAnimationFrame(parallaxStep);}
+  if(motionOn&&!document.body.classList.contains('no-motion')&&!parallaxRun){parallaxRun=true;requestAnimationFrame(parallaxStep);}
 },{passive:true});
 function parallaxStep(){
   cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;
@@ -169,7 +160,7 @@ function resize(){
   cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   const mobile=innerWidth<760;
-  const nS=mobile?36:72,nB=mobile?14:28; /* 手机减半 */
+  const nS=mobile?22:44,nB=mobile?8:16; /* 手机减半 */
   sparkles=Array.from({length:nS},()=>({
     x:Math.random(),y:.52+Math.random()*.46, /* 海面区域 */
     len:8+Math.random()*26,ph:Math.random()*6.28,sp:.6+Math.random()*1.4,drift:2+Math.random()*7}));
@@ -181,18 +172,7 @@ function frame(now){
   if(!running)return;
   const t=(now-t0)/1000;
   ctx.clearRect(0,0,W,H);
-  /* 水流波纹：三层横向光带缓慢横移+起伏 */
-  for(let layer=0;layer<3;layer++){
-    const baseY=H*(.60+layer*.13),amp=3+layer*2.2;
-    ctx.beginPath();
-    for(let x=0;x<=W;x+=14){
-      const y=baseY+Math.sin(x*.008+t*(.55+layer*.22)+layer*1.7)*amp
-                   +Math.sin(x*.021-t*.8)*amp*.45;
-      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
-    }
-    ctx.strokeStyle="rgba(220,250,255,"+(.10-layer*.022)+")";
-    ctx.lineWidth=5-layer;ctx.lineCap="round";ctx.stroke();
-  }
+  /* 焦散光斑（无横线划痕） */
   /* 阳光碎金光斑：横向短线闪烁+漂移 */
   ctx.lineCap="round";
   for(const s of sparkles){
