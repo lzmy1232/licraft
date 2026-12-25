@@ -694,3 +694,10 @@ html.intro .topbar,html.intro .menu-btns{pointer-events:auto!important}
 @media(min-width:761px) and (max-width:1023px){.menu-btns{width:440px!important}}
 .splash{right:-70px!important;bottom:-28px!important}
 @media(max-height:500px){.logo{font-size:52px!important}.menu{gap:6px!important;padding:8px!important}.menu-btns .mc-btn{min-height:40px!important;padding:6px!important}.hero-line{font-size:12px!important;margin:2px!important}}
+
+/* v144 overnight: fix HUD focus jump, splash mobile, lighter scrim, logo depth */
+.hud:has(:focus-visible){transform:translate(-50%,0)!important}
+@media(max-width:760px){.splash{right:-8px!important;bottom:-40px!important}}
+@media(max-height:500px){.menu-btns .mc-btn{min-height:44px!important}}
+.logo{text-shadow:0 4px 0 #3a3a3a,4px 4px 0 #222,-2px 0 0 #222,0 -2px 0 #555,6px 8px 0 rgba(0,0,0,.35)!important}
+.hero-scrim,.scrim{opacity:.72!important}
