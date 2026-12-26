@@ -126,14 +126,14 @@ async function setDusk(on,persist){
 }
 /* v160: 取消 hover 预载黄昏图，停留读标签不再白下载 */
 btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
-if(root.classList.contains("dusk-pending")&&!(saveData&&!root.classList.contains("dusk-from-query"))){
+if(root.classList.contains("dusk-pending")&&!saveData){
   /* ?dusk 只是本次预览，不落盘；Save-Data 不自动恢复黄昏图 */
   setDusk(true,!root.classList.contains("dusk-from-query")&&safeGet("licraft-dusk")==="1");
 }
 
 /* ---- 动效三态：auto 跟随系统 / on 开（覆盖 Save-Data）/ off 关；still 锁定 ---- */
 const modeLabel=()=>({auto:"动效·自动（当前"+(motionOn()?"开":"关")+"），点击切换为"+(reducedMQ.matches||saveData?"开":"关"),on:"动效·开，点击切换为关",off:"动效·关，点击切换为跟随系统"});
-const modeShort={auto:"动效·自动",on:"动效·开",off:"动效·关"}; /* 标签改动效，状态看图标与 aria */
+const modeShort={auto:"自动",on:"开",off:"关"}; /* 标签改动效，状态看图标与 aria */
 function syncMotion(){
   root.dataset.motion=mode;
   root.classList.toggle("no-motion",!motionOn());
@@ -325,7 +325,7 @@ function drawSea(){
   ctx.fillStyle=dusk?"#ffd9a0":"#bffcff";
   for(const b of blobs){
     const y=H*(.02+b.d*.94);
-    const seaW=(W<H?.34:.36)-b.d*(W<H?.18:.14); /* v163 收窄避前景沙滩 */ /* 随深度收窄，不洒前景沙滩 */
+    const seaW=(W<H?.30:.30)-b.d*(W<H?.14:.10); /* v163 收窄避前景沙滩 */ /* 随深度收窄，不洒前景沙滩 */
     const rawX=((((b.x+t*b.drift)%1)+1)%1*seaW)*W+Math.sin(t*b.sp+b.ph)*(3+b.d*7)+Math.sin(t*.9+b.ph*2)*(2+b.d*6); /* v161 向岸漂移，前景位移更大 */
     const x=Math.min(rawX,seaW*W-12);
     /* 量化闪烁:3档硬切,方块簇拼焦散,不用柔光椭圆 */
@@ -352,10 +352,10 @@ function frame(now){
   if(coarse){tx=0;ty=0}
   const k=1-Math.exp(-dt*5.5);
   cx+=(tx-cx)*k;cy+=(ty-cy)*k;
-  const pan=Math.sin(panoTime/64*Math.PI*2)*24; /* v160: 64s 全景慢移，振幅 24px */
-  bgPar.style.transform="translate3d("+(pan+cx*-18).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
+  const panAmp=innerWidth<=760?8:24;const pan=Math.sin(panoTime/64*Math.PI*2)*panAmp; /* v164 手机振幅8保太阳入画 */
+  bgPar.style.transform="translate3d("+(pan+cx*(innerWidth<=760?-6:-18)).toFixed(2)+"px,"+(cy*-7).toFixed(2)+"px,0)";
   /* 内容静止，只动背景，按钮不漂移 */
-  if(cv)cv.style.transform="translateX("+((pan+cx*-18)*.55).toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
+  if(cv)cv.style.transform="translateX("+((pan+cx*(innerWidth<=760?-6:-18))*.55).toFixed(1)+"px)";drawSea();if(root.classList.contains("dusk")||particles.length)drawFx(dt);
 }
 function startLoop(){
   if(running||!motionOn()||!heroVisible||document.hidden)return;
