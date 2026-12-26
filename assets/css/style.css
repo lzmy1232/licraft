@@ -1049,3 +1049,23 @@ html{scrollbar-color:#14506b #051c28}
 @media print{.hero-text{background:none!important}.splash{background:none!important;box-shadow:none!important;color:#000!important;text-shadow:none!important}a[href*="github.com/lzmy1232"]::after{content:""!important}}
 
 .splash{white-space:nowrap!important;width:max-content!important;max-width:92vw!important;font-size:clamp(11px,1.6vw,15px)!important}
+
+/* v165 胜出版视觉恢复：无石板、标语居中、Logo渐变、按钮层级、房子入画（保留v164修复） */
+@media screen{
+ .hero-text{background:transparent!important;border:none!important;box-shadow:none!important;width:min(760px,94vw)!important;max-width:min(760px,94vw)!important;padding:6px 10px!important;margin-top:44px!important}
+ .logo-sub{font-size:clamp(15px,2vw,19px)!important;text-shadow:2px 2px 0 rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.45)!important}
+ .logo-sub .nw{display:inline!important}.logo-sub .logo-sep{display:inline!important}
+ .hero-line{font-size:clamp(13px,1.6vw,15px)!important;text-shadow:2px 2px 0 rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.5)!important;margin-top:8px!important}
+ .splash{left:50%!important;right:auto!important;bottom:-30px!important;transform:translateX(-50%) rotate(-2deg)!important;background:transparent!important;box-shadow:none!important;color:#ffff54!important;font-size:clamp(14px,1.8vw,17px)!important}
+ .logo span[aria-hidden]{background:linear-gradient(180deg,#ffffff 30%,#e8f5e0 62%,#9fc98f 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(4px 4px 0 rgba(20,40,20,.9))!important}
+ .mc-btn-ghost{background:rgba(10,30,40,.18)!important;border:2px solid rgba(255,255,255,.9)!important;color:#fff!important;text-shadow:2px 2px 0 rgba(0,0,0,.8)!important}
+ .mc-btn-ghost:hover{background:rgba(255,255,255,.18)!important}
+ .topbar .icon-btn{width:56px!important;min-width:56px!important}
+}
+@media screen and (min-width:761px){.bg-img{object-position:58% 55%!important}}
+@media screen and (max-width:760px){
+ .hero-text{width:94vw!important;max-width:94vw!important;margin-top:40px!important}
+ .logo-sub .nw{display:block!important}.logo-sub .logo-sep{display:none!important}
+ .splash{bottom:-28px!important}
+}
+@media print{.hero-text{background:none!important}.splash{background:none!important;color:#000!important}}
