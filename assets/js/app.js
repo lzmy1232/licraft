@@ -24,7 +24,14 @@ if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
   ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>
     addEventListener(ev,endIntro,{once:true,passive:true}));
-  setTimeout(endIntro,900);
+  const fill=$("#boot-fill"),pct=$("#boot-pct"),st=$("#boot-status");
+  const stages=["生成地形…","加载区块…","点亮海滩…","完成"];
+  const t0=performance.now();
+  (function tick(now){const k=Math.min(1,(now-t0)/1200);const v=Math.round(k*100);
+    if(fill)fill.style.width=v+"%";if(pct)pct.textContent=v+"%";
+    if(st)st.textContent=stages[Math.min(3,Math.floor(k*4))];
+    if(k<1&&root.classList.contains("intro"))requestAnimationFrame(tick)})(t0);
+  setTimeout(endIntro,1500);
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
 /* ---- splash：固定定位句，随机一条 ---- */
