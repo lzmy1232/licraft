@@ -1398,3 +1398,50 @@ html{scrollbar-color:#14506b #051c28}
   .p-rows{grid-template-rows:1fr 1fr;height:100%}
 }
 @media screen and (max-width:760px){.p-rows{grid-template-rows:none;height:auto}}
+
+/* v173 克制动态层：视觉不变，只加动效（动效开关/系统减动效可关） */
+@media screen{
+  .world{position:relative}
+  .world::before{content:""!important;display:block!important;position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background:
+      radial-gradient(ellipse 340px 90px at 18% 12%,rgba(255,255,255,.35),transparent 70%),
+      radial-gradient(ellipse 420px 110px at 82% 34%,rgba(160,240,230,.28),transparent 70%),
+      radial-gradient(ellipse 380px 100px at 30% 62%,rgba(255,255,255,.25),transparent 70%),
+      radial-gradient(ellipse 460px 120px at 75% 88%,rgba(160,240,230,.22),transparent 70%);
+    background-size:720px 520px,820px 620px,760px 580px,880px 660px}
+  .world>*{position:relative;z-index:1}
+  html:not(.no-motion):not(.still) .world::before{animation:caustics-flow 16s ease-in-out infinite alternate}
+  @keyframes caustics-flow{from{background-position:0 0,120px 40px,60px 120px,180px 80px}to{background-position:140px 70px,-60px 130px,190px 30px,20px 170px}}
+  /* 滚动视差：JS 写 --py，标题层轻微反向漂移 */
+  .gui .eyebrow,.gui .gui-title,.sign-wrap .eyebrow{transform:translateY(var(--py,0px));will-change:transform}
+  /* 入场渐显更柔 + 卡片错峰 */
+  .reveal{transform:translateY(22px)}
+  .reveal.in{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+  html:not(.no-motion):not(.still) .gui.in .inv-slot,html:not(.no-motion):not(.still) .gui.in .skill-line,html:not(.no-motion):not(.still) .gui.in .p-rows li{animation:card-in .6s cubic-bezier(.22,.8,.3,1) both}
+  html:not(.no-motion):not(.still) .gui.in .inv-slot:nth-child(2),html:not(.no-motion):not(.still) .gui.in .p-rows li:nth-child(2){animation-delay:.07s}
+  html:not(.no-motion):not(.still) .gui.in .inv-slot:nth-child(3){animation-delay:.14s}
+  html:not(.no-motion):not(.still) .gui.in .inv-slot:nth-child(4){animation-delay:.21s}
+  @keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  /* 卡片 hover 微浮 */
+  .inv-slot,.skill-line,.project-dl>div,.sign{transition:transform .25s ease,box-shadow .25s ease}
+  @media(hover:hover) and (pointer:fine){
+    html:not(.no-motion):not(.still) .inv-slot:hover,html:not(.no-motion):not(.still) .skill-line:hover{transform:translateY(-4px)!important;box-shadow:6px 10px 0 rgba(90,61,26,.22)!important}
+    html:not(.no-motion):not(.still) .project-shot img{transition:transform .5s ease}
+    html:not(.no-motion):not(.still) .project-shot:hover img{transform:scale(1.025)}
+  }
+  /* 按钮扫光（sign-btn 新增，mc-btn 已有则统一节奏） */
+  .sign-btn{position:relative;overflow:hidden}
+  .sign-btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);transition:left .55s ease}
+  @media(hover:hover) and (pointer:fine){.sign-btn:hover::after{left:125%}}
+  /* 头像轻浮 */
+  html:not(.no-motion):not(.still) .avatar-slot{animation:avatar-bob 6s ease-in-out infinite}
+  @keyframes avatar-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+}
+@media(prefers-reduced-motion:reduce){
+  html:not([data-motion="on"]) .world::before,html:not([data-motion="on"]) .gui.in .inv-slot,html:not([data-motion="on"]) .gui.in .skill-line,html:not([data-motion="on"]) .gui.in .p-rows li,html:not([data-motion="on"]) .avatar-slot{animation:none!important}
+  html:not([data-motion="on"]) .gui .eyebrow,html:not([data-motion="on"]) .gui .gui-title{transform:none!important}
+}
+@media print{.world::before{display:none!important}}
+/* v173 名字改纯白像素字+深色硬阴影，去绿渐变 */
+@media screen{.logo span[aria-hidden]{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:5px 5px 0 rgba(10,30,40,.92),0 0 18px rgba(10,40,60,.35)!important;filter:none!important}}
