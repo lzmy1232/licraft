@@ -13,25 +13,33 @@ let mode=root.dataset.motion||"auto";
 const motionOn=()=>!still&&(mode==="on"||(mode==="auto"&&!reducedMQ.matches&&!saveData));
 
 /* ---- 开屏 0.6s 可跳过 ---- */
+let introEnding=false;
 function endIntro(){
   document.querySelectorAll(".topbar,.menu-btns").forEach(el=>el.removeAttribute("inert"));
-  if(root.classList.contains("intro")){
-    root.classList.remove("intro");root.classList.add("intro-done");
-    try{sessionStorage.setItem("licraft-intro","1")}catch(e){}
-  }
+  if(!root.classList.contains("intro")||introEnding)return;
+  introEnding=true;
+  try{sessionStorage.setItem("licraft-intro","1")}catch(e){}
+  const boot=document.querySelector(".boot");
+  const finish=()=>{root.classList.remove("intro","boot-leaving");root.classList.add("intro-done");if(boot)boot.remove()};
+  if(!motionOn()||!boot){finish();return}
+  /* v176 光圈扩散过渡：mask 圆孔自中心扩开露出海滩主页，pointer-events none 不挡首击 */
+  const glow=document.createElement("div");glow.className="boot-glow";glow.setAttribute("aria-hidden","true");
+  boot.appendChild(glow);
+  root.classList.add("boot-leaving");
+  setTimeout(finish,980);
 }
 if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
   ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>
     addEventListener(ev,endIntro,{once:true,passive:true}));
   const fill=$("#boot-fill"),pct=$("#boot-pct"),st=$("#boot-status");
-  const stages=["生成地形…","加载区块…","点亮海滩…","完成"];
+  const stages=["生成地形…","加载区块…","点亮海滩…","唤醒世界…"];
   const t0=performance.now();
-  (function tick(now){const k=Math.min(1,(now-t0)/1200);const v=Math.round(k*100);
+  (function tick(now){const k=Math.min(1,(now-t0)/1400);const v=Math.round(k*100);
     if(fill)fill.style.width=v+"%";if(pct)pct.textContent=v+"%";
     if(st)st.textContent=stages[Math.min(3,Math.floor(k*4))];
-    if(k<1&&root.classList.contains("intro"))requestAnimationFrame(tick)})(t0);
-  setTimeout(endIntro,1500);
+    if(k<1&&root.classList.contains("intro")&&!introEnding)requestAnimationFrame(tick)})(t0);
+  setTimeout(endIntro,1650);
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
 /* ---- splash：固定定位句，随机一条 ---- */
