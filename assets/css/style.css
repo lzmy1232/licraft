@@ -1445,3 +1445,47 @@ html{scrollbar-color:#14506b #051c28}
 @media print{.world::before{display:none!important}}
 /* v173 名字改纯白像素字+深色硬阴影，去绿渐变 */
 @media screen{.logo span[aria-hidden]{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:5px 5px 0 rgba(10,30,40,.92),0 0 18px rgba(10,40,60,.35)!important;filter:none!important}}
+
+/* v175 名字流光：金白光带扫过像素字，海蓝收尾；动效可关，关时静止渐变 */
+@media screen{
+  .logo{filter:drop-shadow(5px 5px 0 rgba(10,30,40,.92)) drop-shadow(0 0 18px rgba(10,40,60,.35))!important}
+  .logo span[aria-hidden]{
+    background:linear-gradient(105deg,#ffffff 0%,#ffffff 34%,#ffd970 42%,#f0b429 50%,#fff3c4 58%,#5fd4f5 68%,#ffffff 78%,#ffffff 100%)!important;
+    background-size:240% 100%!important;background-position:115% 0;
+    -webkit-background-clip:text!important;background-clip:text!important;
+    color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+  html:not(.no-motion):not(.still) .logo span[aria-hidden]{animation:logo-shine 4.8s ease-in-out infinite}
+  html:not(.no-motion):not(.still) .logo span[aria-hidden]:nth-of-type(3){animation-delay:.45s}
+  html:not(.no-motion):not(.still) .logo span[aria-hidden]:nth-of-type(4){animation-delay:.9s}
+  @keyframes logo-shine{
+    0%,18%{background-position:115% 0}
+    55%,72%{background-position:-25% 0}
+    100%{background-position:-25% 0}}
+  html.no-motion .logo span[aria-hidden],html.still .logo span[aria-hidden],html[data-motion="off"] .logo span[aria-hidden]{animation:none!important;background-position:62% 0}
+}
+@media(prefers-reduced-motion:reduce){
+  html:not([data-motion="on"]) .logo span[aria-hidden]{animation:none!important;background-position:62% 0}
+}
+@media print{.logo{filter:none!important}.logo span[aria-hidden]{background:none!important;color:#000!important;-webkit-text-fill-color:#000!important;animation:none!important}}
+@media(forced-colors:active){.logo{filter:none!important}.logo span[aria-hidden]{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;animation:none!important}}
+
+/* v175 开机动画：MC 加载世界，1.5s 自动进、点击跳过、不挡首击；动效关/同会话重复进不播 */
+.boot{display:none}
+@media screen{
+  html.intro .boot{display:grid;place-items:center;position:fixed;inset:0;z-index:60;pointer-events:none;
+    background:
+      radial-gradient(90% 70% at 50% 42%,transparent 40%,rgba(0,0,0,.55) 100%),
+      repeating-conic-gradient(#4a3520 0% 25%,#3d2c1a 0% 50%) 0 0/32px 32px;
+    animation:boot-out .3s ease 1.2s both}
+  @keyframes boot-out{to{opacity:0;visibility:hidden}}
+  .boot-box{width:min(440px,calc(100vw - 48px));text-align:center;color:#fff}
+  .boot-title{font-family:var(--pixel);font-size:clamp(30px,6vw,44px);letter-spacing:.06em;text-shadow:4px 4px 0 rgba(0,0,0,.7);margin:0}
+  .boot-sub{margin:10px 0 26px;font-weight:700;color:#ffe9a8;text-shadow:2px 2px 0 rgba(0,0,0,.7)}
+  .boot-bar{height:22px;border:3px solid #000;background:#1c1c1c;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 4px 0 rgba(0,0,0,.45);overflow:hidden}
+  .boot-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#6cc349 0 14px,#57a83a 14px 16px);transition:width .12s steps(3)}
+  .boot-meta{display:flex;justify-content:space-between;margin:12px 2px 0;font-weight:700;text-shadow:2px 2px 0 rgba(0,0,0,.7)}
+  .boot-tip{margin:26px 0 0;font-size:13px;color:rgba(255,255,255,.75);text-shadow:1px 1px 0 rgba(0,0,0,.7)}
+  html.no-motion .boot,html.still .boot,html[data-motion="off"] .boot{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){html:not([data-motion="on"]) .boot{display:none!important}}
+@media print{.boot{display:none!important}}
