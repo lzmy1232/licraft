@@ -23,10 +23,11 @@ function endIntro(){
   const finish=()=>{root.classList.remove("intro","boot-leaving");root.classList.add("intro-done");if(boot)boot.remove()};
   if(!motionOn()||!boot){finish();return}
   /* v176 光圈扩散过渡：mask 圆孔自中心扩开露出海滩主页，pointer-events none 不挡首击 */
-  const glow=document.createElement("div");glow.className="boot-glow";glow.setAttribute("aria-hidden","true");
-  boot.appendChild(glow);
-  root.classList.add("boot-leaving");
-  setTimeout(finish,980);
+  const portal=document.createElement("div");portal.className="portal";portal.setAttribute("aria-hidden","true");
+  portal.innerHTML="<i></i><i></i><i></i><b></b>";
+  document.body.appendChild(portal);
+  root.classList.add("boot-leaving","portal-warp");
+  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},1450);
 }
 if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
