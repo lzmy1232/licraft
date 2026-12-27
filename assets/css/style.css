@@ -1117,3 +1117,23 @@ html{scrollbar-color:#14506b #051c28}
  .world{background:linear-gradient(180deg,rgba(10,60,84,.38),rgba(6,34,50,.68) 30%,rgba(4,22,34,.9) 82%)!important}
 }
 @media screen and (max-width:760px){.profile-grid{grid-template-columns:112px 1fr!important}}
+
+/* v168 swarm修正：下潜渐变替贴图/光柱/透光石板/木牌暖光/reveal修复配套 */
+@media screen{
+ .world{padding-top:76px!important;padding-bottom:96px!important;background:radial-gradient(70% 520px at 16% -60px,rgba(255,220,150,.34),rgba(255,190,110,.08) 46%,transparent 68%),radial-gradient(90% 700px at 84% 240px,rgba(64,200,225,.20),transparent 62%),linear-gradient(180deg,#2b7a94 0,#17617e 200px,#0d4258 760px,#082f42 58%,#051c28 92%)!important;transition:filter 1.1s ease}
+ .world::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(112deg,rgba(190,240,255,.055) 0 34px,transparent 34px 96px)!important;filter:none!important;opacity:1!important;-webkit-mask-image:linear-gradient(180deg,#000,transparent 46%);mask-image:linear-gradient(180deg,#000,transparent 46%)}
+ html.dusk .world{filter:hue-rotate(32deg) saturate(1.06) brightness(.9);background:radial-gradient(70% 520px at 16% -60px,rgba(255,190,120,.3),transparent 68%),linear-gradient(180deg,#3a5a7a 0,#1c3a54 300px,#0a2438 70%,#05121e 92%)!important}
+ html.dusk .world::after{background:repeating-linear-gradient(112deg,rgba(255,210,160,.05) 0 34px,transparent 34px 96px)!important}
+ .gui,.sign-wrap{position:relative;z-index:1}
+ .gui{background:linear-gradient(180deg,rgba(10,44,60,.84),rgba(5,26,38,.9))!important;backdrop-filter:none!important;box-shadow:inset 0 2px 0 rgba(200,240,255,.35),inset 0 22px 26px -20px rgba(140,230,255,.45),0 16px 36px rgba(0,0,0,.45),0 6px 0 rgba(0,0,0,.35)!important}
+ .gui::before{display:none!important}
+ #profile::before{display:block!important;height:10px!important}
+ .inv-slot:hover{transform:none!important}
+ .sign-act:not(.sign-act2) .sign-btn{background:linear-gradient(180deg,#2e7a26,#1e5c18)!important;color:#fff!important}
+ .sign-act2 .sign-btn{background:#241804!important;color:#ffe9b0!important}
+ .reveal{opacity:0;transform:translateY(18px)}
+ .foot-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+ .foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid rgba(255,255,255,.28);color:#e8f2f6;font-weight:600;text-decoration:none}
+}
+@media screen and (max-width:760px){.reveal{transform:translateY(12px)}}
+@media print{.world::after{display:none!important}}
