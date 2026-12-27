@@ -415,3 +415,5 @@ if(m)m.addEventListener("click",function(){if(document.documentElement.classList
 
 /* v138 HUD idle fade */
 (function(){const h=document.querySelector('#hud');if(!h)return;let t;const wake=()=>{h.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>{var r=document.documentElement;if(!r.classList.contains('no-motion')&&!r.classList.contains('still'))h.classList.add('idle')},3000)};['scroll','touchstart','keydown'].forEach(e=>addEventListener(e,wake,{passive:true}));wake()})();
+
+;(function(){var els=document.querySelectorAll('.gui,.sign-wrap');if(!('IntersectionObserver' in window)||document.documentElement.classList.contains('no-motion'))return;els.forEach(function(e){e.classList.add('reveal')});var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},4000)})();
