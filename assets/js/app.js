@@ -27,7 +27,7 @@ function endIntro(){
   portal.innerHTML="<i></i><i></i><i></i><b></b>";
   document.body.appendChild(portal);
   root.classList.add("boot-leaving","portal-warp");
-  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},1450);
+  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2700);
 }
 if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
@@ -36,11 +36,11 @@ if(root.classList.contains("intro")){
   const fill=$("#boot-fill"),pct=$("#boot-pct"),st=$("#boot-status");
   const stages=["生成地形…","加载区块…","点亮海滩…","唤醒世界…"];
   const t0=performance.now();
-  (function tick(now){const k=Math.min(1,(now-t0)/1400);const v=Math.round(k*100);
+  (function tick(now){const k=Math.min(1,(now-t0)/2100);const v=Math.round(k*100);
     if(fill)fill.style.width=v+"%";if(pct)pct.textContent=v+"%";
     if(st)st.textContent=stages[Math.min(3,Math.floor(k*4))];
     if(k<1&&root.classList.contains("intro")&&!introEnding)requestAnimationFrame(tick)})(t0);
-  setTimeout(endIntro,1650);
+  setTimeout(endIntro,2300);
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
 /* ---- splash：固定定位句，随机一条 ---- */
