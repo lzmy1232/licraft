@@ -418,3 +418,12 @@ if(m)m.addEventListener("click",function(){if(document.documentElement.classList
 
 
 ;(function(){var root=document.documentElement;if(!('IntersectionObserver' in window)||root.classList.contains('no-motion')||root.classList.contains('still'))return;var els=[].slice.call(document.querySelectorAll('.gui,.sign-wrap'));var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)show(en.target)})},{threshold:0,rootMargin:'0px 0px -6% 0px'});function show(e){e.classList.add('in');io.unobserve(e)}els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)e.classList.add('in');else{e.classList.add('reveal');io.observe(e)}e.addEventListener('focusin',function(){show(e)},{once:true})});document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.hash.slice(1));if(t&&t.classList.contains('reveal'))show(t)})})();
+
+/* v173 滚动视差：标题层随滚动轻微漂移，动效关时清零 */
+;(function(){var root=document.documentElement;var secs=[].slice.call(document.querySelectorAll('.gui,.sign-wrap'));if(!secs.length)return;var tick=false;
+function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
+function upd(){tick=false;if(off()){secs.forEach(function(s){s.style.removeProperty('--py')});return}
+var vh=innerHeight;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
+var c=(r.top+r.height/2-vh/2)/vh;var py=Math.max(-10,Math.min(10,-c*14));s.style.setProperty('--py',py.toFixed(1)+'px')})}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',upd,{passive:true});new MutationObserver(upd).observe(root,{attributes:true,attributeFilter:['class']});upd()})();
