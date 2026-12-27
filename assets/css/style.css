@@ -1555,3 +1555,4 @@ html{scrollbar-color:#14506b #051c28}
   .sign-act{grid-template-columns:1fr}
   .sign-btn{white-space:normal}
 }
+@media screen and (max-width:760px){.gui-title{font-size:44px!important}}
