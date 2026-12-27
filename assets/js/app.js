@@ -418,3 +418,24 @@ if(m)m.addEventListener("click",function(){if(document.documentElement.classList
 
 
 ;(function(){var root=document.documentElement;if(!('IntersectionObserver' in window)||root.classList.contains('no-motion')||root.classList.contains('still'))return;var els=[].slice.call(document.querySelectorAll('.gui,.sign-wrap'));var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)show(en.target)})},{threshold:0,rootMargin:'0px 0px -6% 0px'});function show(e){e.classList.add('in');io.unobserve(e)}els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight*.92&&r.bottom>0)e.classList.add('in');else{e.classList.add('reveal');io.observe(e)}e.addEventListener('focusin',function(){show(e)},{once:true})});document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a)return;var t=document.getElementById(a.hash.slice(1));if(t&&t.classList.contains('reveal'))show(t)})})();
+
+/* v172 幽灵水印视差 + 项目图微倾斜（尊重动效开关） */
+(function(){var root=document.documentElement;
+function motionOK(){return !root.classList.contains('no-motion')&&!root.classList.contains('still')}
+var secs=[].slice.call(document.querySelectorAll('.gui[data-ghost],.sign-wrap[data-ghost]'));
+var ticking=false;
+function update(){ticking=false;if(!motionOK()){secs.forEach(function(s){s.style.setProperty('--gx','0px')});return}
+  var vh=innerHeight;
+  secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
+    var p=(r.top+r.height/2-vh/2)/vh;var gx=Math.max(-90,Math.min(90,-p*70));
+    s.style.setProperty('--gx',gx.toFixed(1)+'px')})}
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+addEventListener('resize',update);update();
+var shot=document.querySelector('.project-shot');
+if(shot&&matchMedia('(pointer:fine)').matches){
+  shot.addEventListener('mousemove',function(e){if(!motionOK())return;var r=shot.getBoundingClientRect();
+    var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    shot.style.setProperty('--ry',(x*5).toFixed(2)+'deg');
+    shot.style.setProperty('--rx',(-y*5).toFixed(2)+'deg')});
+  shot.addEventListener('mouseleave',function(){shot.style.setProperty('--rx','0deg');shot.style.setProperty('--ry','0deg')});
+}})();
