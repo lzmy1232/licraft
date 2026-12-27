@@ -1614,3 +1614,12 @@ html.portal-warp .menu-inner{animation:portal-menu-in 1.6s cubic-bezier(.16,1,.3
 
 /* v189 li: 手机名字白块紧急修。移动端WebView background-clip:text+filter失效，改纯色字不依赖裁剪 */
 .logo,.logo span.name-hei[aria-hidden],.boot-name,.boot-name span.name-hei{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#eaf9ff!important;-webkit-text-fill-color:#eaf9ff!important;filter:none!important;text-shadow:0 3px 0 rgba(8,42,64,.65),0 6px 18px rgba(0,25,45,.45),2px 2px 0 rgba(8,42,64,.35)!important}
+
+/* v190 li要渐变版名字：SVG文字海蓝渐变，避开移动端background-clip:text失效白块 */
+.name-svg{display:block;margin:0 auto;height:auto;overflow:visible}
+.name-svg-logo{width:min(520px,88vw)}
+.name-svg-boot{width:min(460px,84vw)}
+.name-svg text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;font-size:104px;font-weight:900;letter-spacing:10px}
+.name-svg-shadow{fill:rgba(8,42,64,.85)}
+@media print{.name-svg-main{fill:#000!important}.name-svg-shadow{display:none}}
+@media(forced-colors:active){.name-svg-main{fill:CanvasText!important}.name-svg-shadow{display:none}}
