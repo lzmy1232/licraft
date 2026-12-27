@@ -44,7 +44,7 @@ if(root.classList.contains("intro")){
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
 /* ---- splash：固定定位句，随机一条 ---- */
-$("#splash").textContent="方块世界，认真做后端";
+
 
 /* ---- 黄昏状态机：busy / 失败可重试 / srcset 无条件装 / ?dusk 不落盘 ---- */
 const btnDusk=$("#btn-daynight"),btnMotion=$("#btn-motion");
