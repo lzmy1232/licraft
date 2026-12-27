@@ -391,7 +391,7 @@ function applyMotionState(){
   if(motionOn())startLoop();
   else{stopLoop();resetTransforms();drawStaticSea()}
 }
-if(!coarse)addEventListener("pointermove",e=>{
+if(false&&!coarse)addEventListener("pointermove" /* v193 li关鼠标视差 */,e=>{
   if(!motionOn())return;
   tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;
 },{passive:true});
@@ -444,7 +444,7 @@ var c=(r.top+r.height/2-vh/2)/vh;var py=Math.max(-10,Math.min(10,-c*14));s.style
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd,{passive:true});new MutationObserver(upd).observe(root,{attributes:true,attributeFilter:['class']});upd()})();
 
-/* v192 动态拉满：海浪/云漂/萤火/粒子/鼠标视差/按钮波纹，单canvas限帧，可关 */
+/* v192 动态拉满：海浪/云漂/萤火/粒子/按钮波纹（无鼠标视差），单canvas限帧，可关 */
 ;(function(){var root=document.documentElement;var header=document.querySelector('header')||document.body;
 var cv=document.createElement('canvas');cv.id='mega-fx';cv.setAttribute('aria-hidden','true');header.appendChild(cv);
 var ctx=cv.getContext('2d');var W=0,H=0,mx=0,my=0,tx=0,ty=0,raf=0,last=0,t0=performance.now();
@@ -460,7 +460,7 @@ var t=(now-t0)/1000;mx+=(tx-mx)*.06;my+=(ty-my)*.06;ctx.clearRect(0,0,W,H);
 var dusk=root.classList.contains('dusk')||root.classList.contains('dusk-pending');
 /* 云漂 像素云 */
 ctx.fillStyle=dusk?'rgba(255,190,160,.28)':'rgba(255,255,255,.5)';
-clouds.forEach(function(c){c.x+=c.v*dt;if(c.x-c.w>W)c.x=-c.w;var x=c.x+mx*-14,y=c.y+my*-6;
+clouds.forEach(function(c){c.x+=c.v*dt;if(c.x-c.w>W)c.x=-c.w;var x=c.x,y=c.y;
 ctx.fillRect(x,y,c.w,14);ctx.fillRect(x+18,y-12,c.w*.55,12);ctx.fillRect(x+34,y+14,c.w*.4,10);});
 /* 海浪 三层正弦波底边 */
 for(var L=0;L<3;L++){ctx.beginPath();var base=H-26-L*20,amp=7+L*3;
@@ -469,18 +469,13 @@ ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
 ctx.fillStyle=['rgba(64,196,220,.20)','rgba(46,168,221,.16)','rgba(255,255,255,.13)'][L];ctx.fill();
 ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.stroke();}
 /* 萤火虫 黄昏更亮 */
-flies.forEach(function(f){f.p+=dt*f.s;var x=f.x+Math.sin(f.p*1.7)*26+mx*18,y=f.y+Math.cos(f.p*1.3)*18+my*10;
+flies.forEach(function(f){f.p+=dt*f.s;var x=f.x+Math.sin(f.p*1.7)*26,y=f.y+Math.cos(f.p*1.3)*18;
 var a=(dusk?.95:.45)*(.45+.55*Math.abs(Math.sin(f.p*2.2)));
 ctx.beginPath();ctx.arc(x,y,2.4,0,6.29);ctx.fillStyle='rgba(255,235,150,'+a+')';ctx.shadowColor='rgba(255,220,100,.9)';ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;});
 /* 粒子 上浮光点 */
 sparks.forEach(function(s){s.y-=dt*14;s.p+=dt;if(s.y<-4){s.y=H+4;s.x=Math.random()*W}
-ctx.beginPath();ctx.arc(s.x+Math.sin(s.p)*10+mx*10,s.y,s.r,0,6.29);
-ctx.fillStyle='rgba(190,240,255,'+(.25+.35*Math.abs(Math.sin(s.p*2)))+')';ctx.fill();});
-/* 鼠标视差 logo/按钮组 */
-var lw=document.querySelector('.logo-wrap'),mb=document.querySelector('.menu-btns');
-if(lw)lw.style.translate=(mx*12)+'px '+(my*7)+'px';
-if(mb)mb.style.translate=(mx*-7)+'px '+(my*-4)+'px';}
-addEventListener('pointermove',function(e){tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+ctx.beginPath();ctx.arc(s.x+Math.sin(s.p)*10,s.y,s.r,0,6.29);
+ctx.fillStyle='rgba(190,240,255,'+(.25+.35*Math.abs(Math.sin(s.p*2)))+')';ctx.fill();});}
 addEventListener('resize',resize,{passive:true});resize();raf=requestAnimationFrame(draw);
 /* 按钮波纹 */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mc-btn');if(!b||off())return;
