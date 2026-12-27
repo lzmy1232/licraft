@@ -1623,3 +1623,9 @@ html.portal-warp .menu-inner{animation:portal-menu-in 1.6s cubic-bezier(.16,1,.3
 .name-svg-shadow{fill:rgba(8,42,64,.85)}
 @media print{.name-svg-main{fill:#000!important}.name-svg-shadow{display:none}}
 @media(forced-colors:active){.name-svg-main{fill:CanvasText!important}.name-svg-shadow{display:none}}
+
+/* v191 li: 名字和下面字中间空太多，收紧间距 */
+.logo-wrap{margin-bottom:0!important;padding-bottom:0!important}
+.name-svg-logo{margin-bottom:-18px!important}
+.hero-text{margin-top:6px!important}
+@media(max-width:760px){.hero-text{margin-top:2px!important}.name-svg-logo{margin-bottom:-12px!important}}
