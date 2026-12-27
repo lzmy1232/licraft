@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=170") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=171") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1291,3 +1291,110 @@ html{scrollbar-color:#14506b #051c28}
   .sign-btn{overflow-wrap:anywhere;padding:8px 12px}
   .foot{padding-left:16px;padding-right:16px}
 }
+
+/* ===== v171 明亮同世界推翻重做：浅滩下潜 + 羊皮纸/砂岩面板（首页胜出版不动）=====
+   概念：首屏海滩向下延续为浅海礁湖→沙滩，内容是漂在浅滩上的浅木框羊皮纸，
+   不再深海黑面板断裂。蜂群6路：获奖明亮UI/MC官网Ore+星露谷浅木/挑刺/趋势浅滩下潜/HR层级/技术涂装层。 */
+@media screen{
+  .world{
+    background-image:
+      radial-gradient(ellipse 60% 180px at 18% 120px,rgba(255,255,255,.55),transparent 70%),
+      radial-gradient(ellipse 50% 160px at 82% 46%,rgba(255,255,255,.4),transparent 70%),
+      linear-gradient(rgba(18,90,90,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(18,90,90,.05) 1px,transparent 1px),
+      linear-gradient(180deg,#8fd3c9 0,#c9f0e4 180px,#e8f8f5 420px,#fff6dc 46%,#f6e7c1 72%,#cdeede 100%)!important;
+    background-size:100% 100%,100% 100%,32px 32px,32px 32px,100% 100%!important}
+  html.dusk .world{
+    background-image:
+      radial-gradient(ellipse 60% 180px at 18% 120px,rgba(255,214,165,.5),transparent 70%),
+      linear-gradient(rgba(90,52,33,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(90,52,33,.05) 1px,transparent 1px),
+      linear-gradient(180deg,#c9a0b8 0,#f2c9a0 220px,#fbe3c2 48%,#f6d9ae 78%,#e8c39a 100%)!important;
+    background-size:100% 100%,32px 32px,32px 32px,100% 100%!important}
+  .gui{
+    background:linear-gradient(180deg,#fffaf0,#fff6dc 55%,#f7ead0)!important;
+    border:3px solid #8a6535;border-top:8px solid #52a535;
+    box-shadow:inset 0 0 0 4px #e8ce96,inset 0 -12px 0 rgba(138,101,53,.14),8px 8px 0 rgba(90,61,26,.28);
+    color:#2b2118}
+  #profile,#skills,#projects{background-color:#fff6dc!important}
+  html.dusk .gui{background:linear-gradient(180deg,#fdf0d8,#f7e3c0)!important}
+  .eyebrow{color:#0a6b62;font-weight:700}
+  .gui-title{color:#173b2e}
+  .gui-title::before{width:12px;height:12px;background:linear-gradient(180deg,#6cc349 0 40%,#8a6535 40%);box-shadow:2px 2px 0 rgba(90,61,26,.35)}
+  .gui-title::after{height:3px;background:repeating-linear-gradient(90deg,#d9bd85 0 12px,transparent 12px 20px)}
+  .gui-note{color:#5a4a33;border-top:2px dashed #d9bd85}
+  .text-link{color:#075e75;font-weight:700}
+  .text-link:hover{color:#0a6b62}
+  /* 档案：事实条填满右列，意向做主角 */
+  .p-side{border-right:2px dashed #d9bd85}
+  .avatar-slot{border:3px solid #8a6535;box-shadow:inset 0 0 0 3px #e8ce96,5px 5px 0 rgba(90,61,26,.3)}
+  .p-name{color:#173b2e}
+  .p-name span{color:#0a6b62;font-weight:700}
+  .p-meta b{color:#8a6535}
+  .p-meta span{color:#2b2118}
+  .p-meta-note span{color:#5a4a33}
+  .p-rows{align-content:stretch;gap:16px}
+  .p-rows li{background:rgba(255,255,255,.62);border:2px solid #e3cf9f;border-left:6px solid #6cc349;padding:16px 18px;box-shadow:3px 3px 0 rgba(90,61,26,.16)}
+  .p-rows b{color:#0a6b62}
+  .p-rows span{color:#173b2e;font-size:17px}
+  /* 技能：浅色背包凹槽 + 分组粉彩 */
+  .skill-group>h3{font-size:18px;color:#173b2e;letter-spacing:.06em}
+  .skill-group>h3::before{content:"▸ ";color:#3c8527}
+  .inv-slot,.skill-line{
+    background:#f3e5c3;border:3px solid;border-color:#b08954 #fff8e1 #fff8e1 #b08954;
+    box-shadow:inset 3px 3px 0 rgba(101,67,33,.2)!important;color:#5a4a33}
+  .skill-group:nth-of-type(1) .inv-slot{background:#dff6ec}
+  .skill-group:nth-of-type(2) .inv-slot{background:#e3f3ff}
+  .skill-group:nth-of-type(3) .skill-line{background:#fff1cf;width:100%}
+  .inv-slot:hover{background:#fffaf0!important;box-shadow:inset 3px 3px 0 rgba(101,67,33,.16),5px 5px 0 rgba(90,61,26,.28)!important}
+  .inv-icon{border:2px solid rgba(23,22,21,.55);box-shadow:inset 0 -4px 0 rgba(0,0,0,.28)}
+  .inv-icon.c-eng{background:#3c8527!important}
+  .inv-icon.c-llm{background:#0e7c86!important}
+  .inv-icon.c-model{background:#c2611d!important}
+  .inv-slot h4,.skill-line b{color:#173b2e}
+  .inv-slot p{color:#4d5f56}
+  /* 项目：截图完整入画不裁字，规格芯片浅色 */
+  .project-shot{border:4px solid #8a6535;box-shadow:inset 0 0 0 3px #e8ce96,6px 6px 0 rgba(90,61,26,.3);background:#a9def9}
+  .project-shot img{aspect-ratio:4/3;object-fit:contain;object-position:center;background:#a9def9}
+  .project-text h3{color:#173b2e}
+  .project-dl{color:#2b2118}
+  .project-dl>div{background:rgba(255,255,255,.55);border:2px solid #e3cf9f;padding:14px 16px}
+  .project-dl dt{color:#0a6b62;font-weight:700}
+  .project-meta span{background:#e8f3e9;border:2px solid #a0e081;color:#14532d;font-weight:600}
+  .chest-links a{color:#075e75}
+  .chest-links a:hover{color:#0a6b62}
+  .project-card:hover{background:none!important}
+  /* 联系：白桦木牌缩回告示牌比例，绿主按钮独占 */
+  .sign{max-width:760px!important;margin:0 auto;
+    background:repeating-linear-gradient(180deg,rgba(101,67,33,.22) 0 2px,transparent 2px 44px),linear-gradient(180deg,#e6c98c,#d7b878);
+    border:3px solid #5b4026;box-shadow:inset 3px 3px 0 rgba(255,248,225,.8),inset -3px -6px 0 rgba(101,67,33,.4),8px 8px 0 rgba(90,61,26,.3)}
+  .sign-btn{background:#fcf5f1;color:#2b2118;border:2px solid #171615;box-shadow:inset 0 -6px 0 #cbbfa8,4px 4px 0 rgba(90,61,26,.3)}
+  .sign-btn:hover{background:#fff!important;color:#2b2118}
+  .sign-btn-main{background:#3c8527;color:#fff;box-shadow:inset 0 -6px 0 #2a641c,4px 4px 0 rgba(90,61,26,.3)}
+  .sign-btn-main:hover{background:#357a22!important;color:#fff}
+  /* 页脚：草地地面收尾，不再黑洞 */
+  .foot{background:linear-gradient(180deg,#6cc349 0 10px,#8a6535 10px 18px,#fff6dc 18px);color:#4a3421;border-top:0}
+  html.dusk .foot{background:linear-gradient(180deg,#3c8527 0 10px,#66412c 10px 18px,#f2ddba 18px)}
+  .foot-nav a{color:#075e75}
+  .foot-nav a:hover{color:#0a6b62}
+  .gui:focus-visible,.sign-wrap:focus-visible{outline:3px solid #0a6b62!important;outline-offset:3px}
+}
+@media screen and (max-width:760px){
+  .p-side{border-right:0;border-bottom:2px dashed #d9bd85}
+  .sign{max-width:none!important}
+}
+@media print{
+  .world,.gui,.inv-slot,.skill-line,.project-card,.sign,.foot{background:#fff!important;color:#000!important;box-shadow:none!important}
+}
+@media(forced-colors:active){
+  .world,.gui,.inv-slot,.skill-line,.sign,.foot{background:Canvas!important;color:CanvasText!important}
+}
+@media screen{
+  .skill-group:nth-of-type(1) .inv-slot{background-color:#dff6ec!important}
+  .skill-group:nth-of-type(2) .inv-slot{background-color:#e3f3ff!important}
+  .skill-group:nth-of-type(3) .skill-line{background-color:#fff1cf!important}
+  .p-rows li:first-child{border:2px solid #e3cf9f;border-left:6px solid #6cc349}
+  .profile-grid{align-items:stretch}
+  .p-rows{grid-template-rows:1fr 1fr;height:100%}
+}
+@media screen and (max-width:760px){.p-rows{grid-template-rows:none;height:auto}}
