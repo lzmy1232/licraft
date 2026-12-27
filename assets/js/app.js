@@ -459,7 +459,7 @@ if(off()||document.hidden||scrollY>H*1.2){ctx.clearRect(0,0,W,H);return}
 var t=(now-t0)/1000;mx+=(tx-mx)*.06;my+=(ty-my)*.06;ctx.clearRect(0,0,W,H);
 var dusk=root.classList.contains('dusk')||root.classList.contains('dusk-pending');
 /* 云漂 像素云 */
-ctx.fillStyle=dusk?'rgba(255,190,160,.28)':'rgba(255,255,255,.5)';
+ctx.fillStyle=dusk?'rgba(255,200,175,.13)':'rgba(255,255,255,.22)';
 clouds.forEach(function(c){c.x+=c.v*dt;if(c.x-c.w>W)c.x=-c.w;var x=c.x,y=c.y;
 ctx.fillRect(x,y,c.w,14);ctx.fillRect(x+18,y-12,c.w*.55,12);ctx.fillRect(x+34,y+14,c.w*.4,10);});
 /* 海浪 三层正弦波底边 */
