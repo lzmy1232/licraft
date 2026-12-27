@@ -334,7 +334,7 @@ function resizeSea(){
   }
 }
 function drawSea(){
-  if(!ctx||!cv)return;
+  if(!ctx||!cv)return;ctx.clearRect(0,0,W,H);return; /* v186 去掉左下角点线 */
   const t=seaTime,dusk=root.classList.contains("dusk");
   ctx.clearRect(0,0,W,H);
   ctx.globalCompositeOperation="lighter";
