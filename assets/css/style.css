@@ -1720,8 +1720,7 @@ html:not(.no-motion):not(.still) .btn-pop .ui-mob{animation:mob-pop .5s cubic-be
 /* 卡片倾斜+高光（JS写--rx/--ry/--mx/--my，无JS时静止） */
 .inv-slot,.project-card{position:relative}
 html:not(.no-motion):not(.still) .inv-slot.tilting,html:not(.no-motion):not(.still) .project-card.tilting{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)!important;transition:transform .08s linear!important;z-index:3}
-html:not(.no-motion):not(.still) .inv-slot::after,html:not(.no-motion):not(.still) .project-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s ease;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,244,190,.28),transparent 65%)}
-html:not(.no-motion):not(.still) .inv-slot.tilting::after,html:not(.no-motion):not(.still) .project-card.tilting::after{opacity:1}
+/* v209 去掉光标旁黄色光晕（原卡片高光跟随 radial-gradient 黄圈，li不要） */
 html:not(.no-motion):not(.still) .p-rows li{transition:transform .18s ease,background .18s ease}
 html:not(.no-motion):not(.still) .p-rows li:hover{transform:translateX(6px)}
 html:not(.no-motion):not(.still) .card-pop{animation:card-pop .45s cubic-bezier(.2,1.4,.4,1)}
