@@ -1735,3 +1735,92 @@ html:not(.no-motion):not(.still) body.screen-shake{animation:screen-shake .45s s
 @keyframes screen-shake{0%{transform:translate(0,0)}25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,3px)}75%{transform:translate(3px,2px)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){#interact-fx,.float-xp,.float-heart{display:none}.mc-toast{transition:none}}
 @media print{#interact-fx,.mc-toast,.float-xp,.float-heart{display:none!important}}
+
+/* ===== v212 动画+前端效果拉满（li，v211基准；黄圈不回，大卡倾斜±0.8deg不变） ===== */
+::selection{background:#3c8527;color:#fff}
+html:not(.no-motion):not(.still){scroll-behavior:smooth}
+#scroll-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:90;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#3c8527,#6cc349,#7fe3ff);box-shadow:0 1px 8px rgba(108,195,73,.55);pointer-events:none}
+@media print{#scroll-progress{display:none!important}}
+/* 背景：光线缓扫 + 太阳光晕呼吸（在背景层，不加粒子点点/波浪） */
+.bg-wrap::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.5;background:radial-gradient(42% 34% at 18% 12%,rgba(255,214,150,.34),transparent 70%)}
+.bg-wrap::after{content:"";position:absolute;inset:-20% -40%;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.16;background:linear-gradient(102deg,transparent 42%,rgba(190,240,255,.55) 50%,transparent 58%)}
+html:not(.no-motion):not(.still) .bg-wrap::before{animation:sun-breathe 6s ease-in-out infinite alternate}
+html:not(.no-motion):not(.still) .bg-wrap::after{animation:light-sweep 11s ease-in-out infinite}
+@keyframes sun-breathe{from{opacity:.34;transform:scale(1)}to{opacity:.62;transform:scale(1.06)}}
+@keyframes light-sweep{0%,55%{transform:translateX(-38%)}85%,100%{transform:translateX(38%)}}
+/* 名字海蓝光泽呼吸 + 副标题渐显 */
+html:not(.no-motion):not(.still) .name-svg-logo{animation:name-glow 4.6s ease-in-out infinite}
+@keyframes name-glow{0%,100%{filter:drop-shadow(0 4px 14px rgba(20,90,140,.35))}50%{filter:drop-shadow(0 4px 26px rgba(80,200,255,.65))}}
+html.intro-done:not(.no-motion):not(.still) .hero-text{animation:hero-rise .9s cubic-bezier(.2,.9,.3,1) .15s both}
+html.intro-done:not(.no-motion):not(.still) .menu-btns .mc-btn{animation:hero-rise .8s cubic-bezier(.2,.9,.3,1) both}
+html.intro-done:not(.no-motion):not(.still) .menu-btns .mc-btn:nth-child(1){animation-delay:.3s}
+html.intro-done:not(.no-motion):not(.still) .menu-btns .mc-btn:nth-child(2){animation-delay:.45s}
+html.intro-done:not(.no-motion):not(.still) .menu-btns .mc-btn:nth-child(3){animation-delay:.6s}
+html.intro-done:not(.no-motion):not(.still) .topbar{animation:topbar-drop .8s cubic-bezier(.2,.9,.3,1) both}
+@keyframes hero-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes topbar-drop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+/* 按钮白色扫光（非黄色光圈）+ hover上浮 */
+.mc-btn,.sign-btn{position:relative;overflow:hidden}
+.mc-btn::after,.sign-btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-18deg)}
+html:not(.no-motion):not(.still) .mc-btn:hover::after,html:not(.no-motion):not(.still) .sign-btn:hover::after{animation:btn-shine .75s ease}
+@keyframes btn-shine{to{left:125%}}
+html:not(.no-motion):not(.still) .mc-btn,html:not(.no-motion):not(.still) .sign-btn{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+html:not(.no-motion):not(.still) .mc-btn:hover,html:not(.no-motion):not(.still) .sign-btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+/* 顶栏图标 hover 转动 */
+html:not(.no-motion):not(.still) .icon-btn svg{transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+html:not(.no-motion):not(.still) .icon-btn:hover svg{transform:rotate(-14deg) scale(1.14)}
+html:not(.no-motion):not(.still) .icon-btn:hover{transform:translateY(-2px)}
+/* 滚动入场：子元素错峰上浮 */
+html:not(.no-motion):not(.still) .reveal .inv-slot,html:not(.no-motion):not(.still) .reveal .p-rows li,html:not(.no-motion):not(.still) .reveal .project-meta>*{opacity:0;transform:translateY(18px)}
+html:not(.no-motion):not(.still) .reveal.in .inv-slot,html:not(.no-motion):not(.still) .reveal.in .p-rows li,html:not(.no-motion):not(.still) .reveal.in .project-meta>*{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1);transition-delay:calc(var(--i,0)*70ms)}
+html:not(.no-motion):not(.still) .reveal.in .p-rows li:hover{transform:translateX(6px);transition-delay:0s}
+.eyebrow{position:relative}
+.eyebrow::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:64px;background:linear-gradient(90deg,#6cc349,#7fe3ff);transform-origin:0 50%;transform:scaleX(0)}
+html:not(.no-motion):not(.still) .reveal.in .eyebrow::after,html:not(.no-motion):not(.still) .gui:not(.reveal) .eyebrow::after{transform:scaleX(1);transition:transform .8s cubic-bezier(.2,.9,.3,1) .15s}
+html:not(.no-motion):not(.still) .reveal.in .gui-title .ui-mob-title{animation:title-pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes title-pop{0%{transform:scale(.4) rotate(-14deg)}60%{transform:scale(1.22) rotate(5deg)}100%{transform:scale(1)}}
+/* 标题生物/食物待机轻浮 */
+html:not(.no-motion):not(.still) .ui-mob-title{animation:mob-idle 3.2s ease-in-out infinite}
+@keyframes mob-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* 技能图标错峰浮动 */
+html:not(.no-motion):not(.still) .inv-icon{animation:icon-float 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*.35s)}
+@keyframes icon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px) rotate(-2deg)}}
+/* 卡片 hover 边框流光（绿海色边框，非光标黄圈） */
+html:not(.no-motion):not(.still) .inv-slot,html:not(.no-motion):not(.still) .project-card{transition:box-shadow .25s ease}
+html:not(.no-motion):not(.still) .inv-slot:hover,html:not(.no-motion):not(.still) .project-card:hover{box-shadow:0 10px 26px rgba(10,50,60,.22),inset 0 0 0 2px rgba(108,195,73,.55)}
+/* 项目截图慢推近 */
+.project-shot{overflow:hidden;display:block}
+html:not(.no-motion):not(.still) .project-shot img{transition:transform 1.2s cubic-bezier(.2,.8,.3,1)}
+html:not(.no-motion):not(.still) .project-shot:hover img{transform:scale(1.06)}
+/* 头像框光环缓转 */
+.avatar-slot{position:relative}
+.avatar-slot::after{content:"";position:absolute;inset:-5px;pointer-events:none;border:3px solid transparent;border-top-color:rgba(108,195,73,.8);border-bottom-color:rgba(127,227,255,.8)}
+html:not(.no-motion):not(.still) .avatar-slot::after{animation:avatar-ring 7s linear infinite}
+@keyframes avatar-ring{to{transform:rotate(360deg)}}
+html:not(.no-motion):not(.still) .avatar-slot:hover{animation:avatar-wiggle .5s ease-in-out}
+@keyframes avatar-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-3deg) scale(1.03)}65%{transform:rotate(3deg)}}
+/* 链接下划线生长 */
+.text-link,.chest-links a{position:relative;text-decoration:none}
+.text-link::after,.chest-links a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;transform-origin:0 50%;transform:scaleX(.35);opacity:.55}
+html:not(.no-motion):not(.still) .text-link::after,html:not(.no-motion):not(.still) .chest-links a::after{transition:transform .3s ease,opacity .3s ease}
+.text-link:hover::after,.chest-links a:hover::after{transform:scaleX(1);opacity:1}
+/* HUD 槽位上浮 + XP 流光 */
+html:not(.no-motion):not(.still) .hud .slot{transition:transform .18s ease,filter .18s ease}
+html:not(.no-motion):not(.still) .hud .slot:hover{transform:translateY(-5px) scale(1.05);filter:brightness(1.15)}
+#xp-fill{background:linear-gradient(90deg,#3c8527,#8dff6a,#3c8527);background-size:200% 100%}
+html:not(.no-motion):not(.still) #xp-fill{animation:xp-shimmer 2.4s linear infinite}
+@keyframes xp-shimmer{to{background-position:-200% 0}}
+/* 联系木牌灯笼光呼吸 */
+html:not(.no-motion):not(.still) .sign{animation:sign-glow 4.5s ease-in-out infinite}
+@keyframes sign-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.05) drop-shadow(0 8px 22px rgba(255,190,90,.28))}}
+/* 页脚草地色带缓移 */
+html:not(.no-motion):not(.still) .foot{background-size:200% 100%;animation:foot-shift 12s ease-in-out infinite alternate}
+@keyframes foot-shift{from{background-position:0 0}to{background-position:60% 0}}
+/* 焦点可见动画 */
+:focus-visible{outline:3px solid #7fe3ff;outline-offset:3px}
+html:not(.no-motion):not(.still) :focus-visible{animation:focus-pulse 1.1s ease-in-out infinite alternate}
+@keyframes focus-pulse{from{outline-offset:2px}to{outline-offset:5px}}
+/* 开机提示呼吸（进度条匀速不变） */
+html:not(.no-motion):not(.still) .boot-tip{animation:boot-tip-pulse 1.6s ease-in-out infinite alternate}
+@keyframes boot-tip-pulse{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#scroll-progress{display:none}.bg-wrap::before,.bg-wrap::after,.name-svg-logo,.hero-text,.menu-btns .mc-btn,.topbar,.ui-mob-title,.inv-icon,.avatar-slot::after,.sign,.foot,#xp-fill{animation:none!important}}
