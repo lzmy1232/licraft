@@ -1717,8 +1717,9 @@ html:not(.no-motion):not(.still) .ui-mob.mob-pop{animation:mob-pop .5s cubic-bez
 /* 按钮按下 squash + 图标弹跳 */
 html:not(.no-motion):not(.still) .mc-btn:active,html:not(.no-motion):not(.still) .sign-btn:active,html:not(.no-motion):not(.still) .slot:active,html:not(.no-motion):not(.still) .icon-btn:active{transform:translateY(2px) scale(.96)!important}
 html:not(.no-motion):not(.still) .btn-pop .ui-mob{animation:mob-pop .5s cubic-bezier(.2,1.6,.4,1)}
-/* v210 卡片3D倾斜已关（li：大卡片太晃看着晕） */
+/* v211 卡片轻微倾斜（li：一点点就行）：大卡±0.8deg/小卡±1.2deg，慢过渡防晕，无黄色高光 */
 .inv-slot,.project-card{position:relative}
+html:not(.no-motion):not(.still) .inv-slot.tilting,html:not(.no-motion):not(.still) .project-card.tilting{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)!important;transition:transform .22s ease-out!important;z-index:3}
 /* v209 去掉光标旁黄色光晕（原卡片高光跟随 radial-gradient 黄圈，li不要） */
 html:not(.no-motion):not(.still) .p-rows li{transition:transform .18s ease,background .18s ease}
 html:not(.no-motion):not(.still) .p-rows li:hover{transform:translateX(6px)}
