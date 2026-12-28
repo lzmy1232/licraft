@@ -24,10 +24,12 @@ function endIntro(){
   if(!motionOn()||!boot){finish();return}
   /* v176 光圈扩散过渡：mask 圆孔自中心扩开露出海滩主页，pointer-events none 不挡首击 */
   const portal=document.createElement("div");portal.className="portal";portal.setAttribute("aria-hidden","true");
-  portal.innerHTML="<i></i><i></i><i></i><b></b>";
+  /* v221 MC下界门：黑曜石框+紫漩涡+方块粒子，镜头穿门 */
+  let dots="";for(let n=0;n<22;n++){dots+='<span style="--x:'+(6+((n*37)%88))+'%;--d:'+(-(n%11)*.28).toFixed(2)+'s;--s:'+(4+(n%4)*2)+'px"></span>'}
+  portal.innerHTML='<div class="gate"><div class="gate-inner"><div class="gate-swirl"></div><div class="gate-pixels">'+dots+'</div></div></div><div class="gate-glow"></div><div class="gate-flash"></div>';
   document.body.appendChild(portal);
   root.classList.add("boot-leaving","portal-warp");
-  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2700);
+  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2450);
 }
 if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
