@@ -491,3 +491,163 @@ var r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ri
 var d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
 s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650);});
 })();
+
+/* v208 互动拉满：点击粒子/拖拽挖掘/按钮卡片/生物食物/成就彩蛋（动效关全停，不改v207版式，无鼠标视差） */
+;(function(){
+var root=document.documentElement;
+function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
+var cv=document.createElement('canvas');cv.id='interact-fx';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+var ctx=cv.getContext('2d'),W=0,H=0,parts=[],raf=0,last=0;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+addEventListener('resize',resize,{passive:true});resize();
+var PALETTES={
+  creeper:['#6cc349','#3c8527','#b6ff7a','#ffffff'],enderman:['#a64df0','#d8a6ff','#5b2a86','#ffffff'],
+  sheep:['#ffffff','#f3e9d2','#ffb7d5','#8ee65a'],chicken:['#ffffff','#ffe14d','#ff8a5c','#ffd9a0'],
+  apple:['#e63946','#ff8fa3','#6cc349','#ffffff'],cake:['#ff8fb8','#fff3e0','#e63946','#ffd9a0'],
+  honey:['#f5b041','#ffe14d','#fff3c4','#ffffff'],carrot:['#f47c20','#ffb26b','#6cc349','#ffffff'],
+  gold:['#ffe14d','#f5b041','#ffffff','#8ee65a'],sea:['#8fd8ff','#ffffff','#ffe14d','#8ee65a']};
+function burst(x,y,palette,n,power){
+  if(off()||!ctx)return;
+  var cols=PALETTES[palette]||PALETTES.sea;n=n||16;power=power||1;
+  for(var i=0;i<n&&parts.length<240;i++){
+    var a=Math.random()*6.283,v=(60+Math.random()*190)*power;
+    parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,s:3+Math.random()*5,
+      life:.55+Math.random()*.55,t:0,col:cols[i%cols.length],rot:Math.random()*3.14,vr:(Math.random()-.5)*10});
+  }
+  if(!raf){last=performance.now();raf=requestAnimationFrame(draw)}
+}
+function draw(now){
+  raf=0;if(off()){parts=[];ctx.clearRect(0,0,W,H);return}
+  var dt=Math.min(.05,(now-last)/1000||.016);last=now;ctx.clearRect(0,0,W,H);
+  parts=parts.filter(function(p){return p.t<p.life});
+  parts.forEach(function(p){
+    p.t+=dt;p.vy+=520*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+    ctx.globalAlpha=Math.max(0,1-p.t/p.life);ctx.fillStyle=p.col;
+    ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);ctx.restore();
+  });
+  ctx.globalAlpha=1;
+  if(parts.length)raf=requestAnimationFrame(draw);else ctx.clearRect(0,0,W,H);
+}
+function fireworks(){
+  if(off())return;
+  var pals=['gold','creeper','enderman','apple','sea'];
+  for(var i=0;i<5;i++)(function(k){setTimeout(function(){
+    burst(W*(.18+.16*k),H*(.22+Math.random()*.25),pals[k],42,1.7);
+  },k*180)})(i);
+}
+/* 成就提示（MC advancement 式） */
+var toast=document.createElement('div');toast.className='mc-toast';toast.setAttribute('aria-live','polite');
+toast.innerHTML='<b>成就达成！</b><span></span>';document.body.appendChild(toast);
+var toastT=0;
+function achieve(text,title){
+  toast.querySelector('b').textContent=title||'成就达成！';
+  toast.querySelector('span').textContent=text;
+  toast.classList.add('show');clearTimeout(toastT);
+  toastT=setTimeout(function(){toast.classList.remove('show')},2600);
+}
+function floatText(x,y,text,cls){
+  if(off())return;
+  var s=document.createElement('span');s.className=cls||'float-xp';s.textContent=text;
+  s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
+  setTimeout(function(){s.remove()},1200);
+}
+/* 生物/食物档案 */
+var MOB={
+  'mob-creeper':{pal:'creeper',line:'苦力怕：嘶——别靠太近！'},
+  'mob-enderman':{pal:'enderman',line:'末影人：别盯着我看。'},
+  'mob-sheep':{pal:'sheep',line:'羊：咩~'},
+  'mob-chicken':{pal:'chicken',line:'鸡：咯咯哒！'},
+  'food-apple':{pal:'apple',line:'苹果：+4 饱食度'},
+  'food-cake':{pal:'cake',line:'蛋糕：派对时间！'},
+  'food-honey':{pal:'honey',line:'蜂蜜瓶：甜甜的~'},
+  'food-carrot':{pal:'carrot',line:'胡萝卜：咔嚓！'}};
+function mobOf(el){
+  if(!el||!el.classList)return null;
+  for(var k in MOB)if(el.classList.contains(k))return k;
+  return null;
+}
+var combo=0,comboT=0,creeperHits=0,logoHits=0,avatarHits=0,seen={};
+function pop(el,cls){if(!el||off())return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);
+  setTimeout(function(){el.classList.remove(cls)},900)}
+/* 全站点击：粒子+连击；生物食物专属 */
+document.addEventListener('pointerdown',function(e){
+  if(off()||e.button>0)return;
+  var mobEl=e.target.closest&&e.target.closest('.ui-mob');
+  var key=mobOf(mobEl);
+  var btn=e.target.closest&&e.target.closest('.mc-btn,.sign-btn,.slot,.icon-btn');
+  burst(e.clientX,e.clientY,key?MOB[key].pal:(btn?'gold':'sea'),key?22:(btn?18:12),key?1.15:1);
+  combo++;clearTimeout(comboT);comboT=setTimeout(function(){combo=0},1400);
+  if(combo===10){achieve('连击 x10，手速拉满！');fireworks()}
+  else if(combo>0&&combo%5===0)floatText(e.clientX,e.clientY-24,'连击 x'+combo);
+  if(key){
+    pop(mobEl,'mob-pop');floatText(e.clientX,e.clientY-30,'♥','float-heart');
+    if(!seen[key]){seen[key]=1;achieve(MOB[key].line,'新发现！')}
+    else floatText(e.clientX,e.clientY-54,MOB[key].line.split('：')[1]||'');
+    if(key==='mob-creeper'&&mobEl.classList.contains('ui-mob-title')){
+      creeperHits++;
+      if(creeperHits>=3){creeperHits=0;burst(e.clientX,e.clientY,'creeper',70,2.1);
+        document.body.classList.add('screen-shake');
+        setTimeout(function(){document.body.classList.remove('screen-shake')},500);
+        achieve('苦力怕爆炸了！（无伤）')}
+    }
+  }
+  if(btn){pop(btn,'btn-pop');floatText(e.clientX,e.clientY-26,'+1 XP')}
+},{passive:true});
+/* 按住拖拽 = 挖掘轨迹（不是鼠标视差，背景不动） */
+var dragging=false,lastTrail=0;
+addEventListener('pointerdown',function(e){dragging=true},{passive:true});
+addEventListener('pointerup',function(){dragging=false},{passive:true});
+addEventListener('pointercancel',function(){dragging=false},{passive:true});
+addEventListener('pointermove',function(e){
+  if(!dragging||off())return;
+  var now=performance.now();if(now-lastTrail<45)return;lastTrail=now;
+  burst(e.clientX,e.clientY,'gold',3,.45);
+},{passive:true});
+/* 卡片倾斜+高光（仅精细指针，触屏不倾斜防抖） */
+if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.inv-slot,.project-card').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      if(off())return;
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',(px*100)+'%');card.style.setProperty('--my',(py*100)+'%');
+      card.style.setProperty('--ry',((px-.5)*7).toFixed(2)+'deg');
+      card.style.setProperty('--rx',((.5-py)*7).toFixed(2)+'deg');
+      card.classList.add('tilting');
+    },{passive:true});
+    card.addEventListener('pointerleave',function(){card.classList.remove('tilting')},{passive:true});
+  });
+}
+document.addEventListener('click',function(e){
+  if(off())return;
+  var card=e.target.closest&&e.target.closest('.inv-slot,.p-rows li,.skill-line');
+  if(card&&!e.target.closest('a')){pop(card,'card-pop');floatText(e.clientX,e.clientY-24,'+2 XP')}
+},{passive:true});
+/* 彩蛋：点名字5次 / 点头像 / 双击首屏 / 键盘 licraft */
+var logo=document.querySelector('.logo-wrap');
+if(logo)logo.addEventListener('click',function(e){
+  if(off())return;logoHits++;burst(e.clientX,e.clientY,'sea',18,1.1);
+  if(logoHits>=5){logoHits=0;fireworks();achieve('LiCraft! 你发现了隐藏彩蛋');
+    root.classList.add('name-party');setTimeout(function(){root.classList.remove('name-party')},3000)}
+  else floatText(e.clientX,e.clientY-30,'名字 x'+logoHits+'/5');
+});
+var avatar=document.querySelector('.avatar-slot');
+if(avatar)avatar.addEventListener('click',function(e){
+  if(off())return;avatarHits++;pop(avatar,'avatar-spin');
+  burst(e.clientX,e.clientY,'apple',20,1.1);floatText(e.clientX,e.clientY-30,'♥','float-heart');
+  if(avatarHits===5)achieve('头像转起来了！');
+});
+var menu=document.querySelector('.menu');
+if(menu)menu.addEventListener('dblclick',function(e){
+  if(off()||e.target.closest('a,button'))return;
+  burst(e.clientX,e.clientY,'gold',46,1.8);achieve('双击烟花！');
+});
+var typed='';
+addEventListener('keydown',function(e){
+  if(off()||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1)return;
+  typed=(typed+e.key.toLowerCase()).slice(-7);
+  if(typed==='licraft'){typed='';fireworks();achieve('输入 licraft，世界为你点亮！')}
+});
+window.__licraftInteract={burst:burst,fireworks:fireworks,achieve:achieve};
+})();
