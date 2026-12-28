@@ -651,3 +651,28 @@ addEventListener('keydown',function(e){
 });
 window.__licraftInteract={burst:burst,fireworks:fireworks,achieve:achieve};
 })();
+
+/* v212 动画+前端：错峰序号 / 顶部滚动进度 / 主按钮轻磁吸（≤4px，非鼠标视差） */
+;(function(){
+var root=document.documentElement;
+function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
+document.querySelectorAll('.gui,.sign-wrap').forEach(function(sec){
+  sec.querySelectorAll('.inv-slot,.p-rows li,.project-meta>*').forEach(function(el,i){el.style.setProperty('--i',i%8)});
+});
+var bar=document.createElement('div');bar.id='scroll-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+var tick=false;
+function upd(){tick=false;var h=document.documentElement.scrollHeight-innerHeight;var p=h>0?Math.min(1,Math.max(0,scrollY/h)):0;bar.style.transform='scaleX('+p.toFixed(4)+')'}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',upd,{passive:true});upd();
+if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.menu-btns .mc-btn,.sign-btn-main').forEach(function(btn){
+    btn.addEventListener('pointermove',function(e){
+      if(off())return;var r=btn.getBoundingClientRect();
+      var dx=((e.clientX-r.left)/r.width-.5)*8,dy=((e.clientY-r.top)/r.height-.5)*6;
+      btn.style.transform='translate('+dx.toFixed(1)+'px,'+(dy-3).toFixed(1)+'px)';
+    },{passive:true});
+    btn.addEventListener('pointerleave',function(){btn.style.transform=''});
+  });
+}
+window.__licraftAnim212={progress:upd};
+})();
