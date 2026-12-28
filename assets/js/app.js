@@ -604,21 +604,7 @@ addEventListener('pointermove',function(e){
   var now=performance.now();if(now-lastTrail<45)return;lastTrail=now;
   burst(e.clientX,e.clientY,'gold',3,.45);
 },{passive:true});
-/* 卡片倾斜+高光（仅精细指针，触屏不倾斜防抖） */
-if(matchMedia('(pointer:fine)').matches){
-  document.querySelectorAll('.inv-slot,.project-card').forEach(function(card){
-    card.addEventListener('pointermove',function(e){
-      if(off())return;
-      var r=card.getBoundingClientRect();
-      var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-      card.style.setProperty('--mx',(px*100)+'%');card.style.setProperty('--my',(py*100)+'%');
-      card.style.setProperty('--ry',((px-.5)*7).toFixed(2)+'deg');
-      card.style.setProperty('--rx',((.5-py)*7).toFixed(2)+'deg');
-      card.classList.add('tilting');
-    },{passive:true});
-    card.addEventListener('pointerleave',function(){card.classList.remove('tilting')},{passive:true});
-  });
-}
+/* v210 卡片3D倾斜已关（li：大卡片太晃看着晕），卡片保持静止 */
 document.addEventListener('click',function(e){
   if(off())return;
   var card=e.target.closest&&e.target.closest('.inv-slot,.p-rows li,.skill-line');
