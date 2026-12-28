@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=235") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=236") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1901,3 +1901,18 @@ html:not(.no-motion):not(.still) .sign-btn:focus-visible,html:not(.no-motion):no
   .gui{border-top-width:1px}
   .eyebrow{color:#000}
 }
+
+/* v236 100agent审计修复层（v235视觉基准不变） */
+@media(max-height:500px){.name-svg-logo{width:min(330px,72vw)!important}.name-svg-boot{width:min(300px,70vw)!important}}
+@media(min-width:761px) and (max-width:900px){.inv-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:761px) and (max-width:980px){.project-card{grid-template-columns:1fr!important}.sign-act{grid-template-columns:1fr!important}}
+.sign-wrap::before{left:calc(50% - 300px)!important}.sign-wrap::after{right:calc(50% - 300px)!important}
+.sign-wrap .eyebrow{color:#5a3a14!important}
+.gui.in .p-rows li{animation-fill-mode:backwards!important}
+.project-fig,.project-media{overflow:hidden!important}
+@media(max-width:760px){.hud .slot{height:52px!important;min-height:52px!important}.hud .ui-mob-slot{width:20px!important;height:20px!important}.mc-toast{bottom:calc(104px + env(safe-area-inset-bottom))!important;right:calc(12px + env(safe-area-inset-right))!important}.gui{background-blend-mode:normal!important}}
+.world,.foot{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media(hover:none){.mc-btn:hover .ui-mob,.inv-slot:hover,.skill-line:hover,.sign-btn:hover{transform:none!important;animation:none!important}}
+html.no-motion .inv-slot:hover,html.no-motion .skill-line:hover,html.no-motion .p-rows li:hover,html.no-motion .sign-btn:hover,html.no-motion .mc-btn:hover{transform:none!important}
+@media(pointer:coarse) and (max-height:500px){#mega-fx{mix-blend-mode:normal!important}.boot-scene,.menu-inner,.bg-wrap{filter:none!important}.gui{background-blend-mode:normal!important}}
+img{-webkit-user-drag:none}
