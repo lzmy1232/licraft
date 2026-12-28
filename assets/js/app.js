@@ -27,7 +27,10 @@ function endIntro(){
   portal.innerHTML="<i></i><i></i><i></i><b></b>";
   document.body.appendChild(portal);
   root.classList.add("boot-leaving","portal-warp");
-  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2700);
+  /* v229 摘层错帧：先摘portal/portal-warp，下一帧再finish恢复萤火层，
+     避免动画结束+拆层+恢复画布同帧重绘闪白；portal此时已淡完不可见 */
+  setTimeout(()=>{portal.remove();root.classList.remove("portal-warp");
+    requestAnimationFrame(()=>requestAnimationFrame(finish))},2700);
 }
 if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
