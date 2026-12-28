@@ -491,3 +491,173 @@ var r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ri
 var d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
 s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';b.appendChild(s);setTimeout(function(){s.remove()},650);});
 })();
+
+/* v201 MC生物进背景层（村民/苦力怕/猪/末影人/羊/鸡，原创像素绘制非原版贴图）：
+   canvas 挂 .bg-wrap 内 z1（背景图之上、menu-overlay 之下），暖色轮廓光+地面影融入黄昏，
+   只站两边+下面地面，中间名字区（x27%-73% y15%-65%）不放；轻微待机动作，动效关时静态站立 */
+;(function(){var root=document.documentElement;var header=document.querySelector('header');if(!header)return;
+var cv=document.createElement('canvas');cv.id='mob-fx';cv.setAttribute('aria-hidden','true');
+(document.querySelector('.bg-wrap')||header).appendChild(cv);
+var ctx=cv.getContext('2d');var W=0,H=0,raf=0,last=0,t0=performance.now();
+function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
+/* 像素精灵：字符=色块，.=透明。原创绘制，只取生物识别特征 */
+var SPR={
+villager:{pal:{h:'#4a3520',s:'#c99a68',S:'#a87c4e',e:'#2e7d32',w:'#f5f0e6',n:'#b5854f',r:'#7d5836',R:'#5f4023',g:'#8a6a42',b:'#3a2a18',k:'#2b1d10'},map:[
+"....hhhhhh....",
+"...hhhhhhhh...",
+"...ssssssss...",
+"...ssssssss...",
+"...wwesseww...",
+"...ssssssss...",
+"....snnnns....",
+"....snnnns....",
+"....snnnns....",
+".....ssss.....",
+"..rrrrrrrrrr..",
+".rrrrrrrrrrrr.",
+".rrRrrrrrrRrr.",
+".rrRrggggRrr..",
+".ssRrrrrrrRss.",
+".ssRrrrrrrRss.",
+"..sRrrrrrrRs..",
+"....rrrrrr....",
+"....rrrrrr....",
+"....bbbbbb....",
+"....bb..bb....",
+"....bb..bb....",
+"...kkk..kkk..."]},
+creeper:{pal:{a:'#4caf3c',b:'#3d9440',c:'#2f7a33',d:'#67c24e',k:'#14240f'},map:[
+".abcaabcaabca.",
+"badcbadcbadcba",
+"acbadcbadcbaac",
+"abkkkkabkkkkba",
+"cbkkkkcbkkkkac",
+"badcbadcbadcba",
+"acbaakkkkaabca",
+"abcaakkkkaabca",
+"cbcaakkkkaacba",
+"badcakkkkacbda",
+"acbaakkkkaabca",
+"abcaabcaabcaab",
+".abcaabcaabca.",
+".bcabcaabcaac.",
+".abcaabcaabca.",
+".cbcaabcaacba.",
+".abcaabcaabca.",
+".bcabcaabcaac.",
+".abcaabcaabca.",
+".kkkk....kkkk.",
+".kkkk....kkkk."]},
+pig:{pal:{p:'#f2a7b8',P:'#e58aa0',d:'#d96f8c',n:'#f7c3cf',k:'#2b1d20',w:'#ffffff'},map:[
+".pp........pp.",
+".pPp......pPp.",
+"..pppppppppp..",
+".pppppppppppp.",
+".ppwkppppkwpp.",
+".pppppppppppp.",
+".pppnnnnnnppp.",
+".pppnkppknppp.",
+".pppnnnnnnppp.",
+"..pppppppppp..",
+".PPppppppppPP.",
+".PPppppppppPP.",
+"..pppppppppp..",
+"..pp..pp..pp..",
+"..dd..dd..dd.."]},
+enderman:{pal:{k:'#241b36',K:'#33254d',e:'#c86bff',E:'#e6b3ff'},map:[
+"...kkkkkk...",
+"..kkkkkkkk..",
+"..kkkkkkkk..",
+"..kekkkkek..",
+"..kEEkkEEk..",
+"..kkkkkkkk..",
+"...kkkkkk...",
+"....kkkk....",
+".k..kkkk..k.",
+".k..kKKk..k.",
+".k..kkkk..k.",
+".k..kkkk..k.",
+".kk.kkkk.kk.",
+"....kkkk....",
+"....k..k....",
+"....k..k....",
+"....k..k....",
+"....k..k....",
+"....k..k....",
+"...kk..kk..."]},
+sheep:{pal:{w:'#f2ede2',W:'#ddd3c0',f:'#8a7360',k:'#2b2118',e:'#ffffff'},map:[
+"...wwwwww...",
+"..wwwwwwww..",
+".wwwwwwwwww.",
+".wwffffffww.",
+".wwfekkefww.",
+".wwwffffwww.",
+"..wwffffww..",
+".wwwwwwwwww.",
+"wwwwwwwwwwww",
+"wWWwwwwwwWWw",
+"wwwwwwwwwwww",
+".wwwwwwwwww.",
+"..ff....ff..",
+"..ff....ff..",
+"..kk....kk.."]},
+chicken:{pal:{w:'#f7f4ec',W:'#e3ddd0',y:'#f2b33d',r:'#d64541',k:'#2b2118'},map:[
+"....wwww....",
+"...wwwwww...",
+"...wkwkw....",
+"...wwyyw....",
+"....wrrw....",
+"..wwwwwwww..",
+".wwwwwwwwww.",
+".wWWwwwwWWw.",
+".wWWwwwwWWw.",
+"..wwwwwwww..",
+"...y....y...",
+"...y....y...",
+"..yy....yy.."]}
+};
+/* 站位：x=中心横向比例，y=脚底纵向比例，s=相对大小；全在两边/下面，避开中间名字与按钮 */
+var MOBS=[
+ {t:'creeper', x:.06,y:.885,s:1.0, ph:0.0},
+ {t:'pig',     x:.165,y:.97,s:.95, ph:1.3},
+ {t:'chicken', x:.265,y:.99,s:.62, ph:2.6},
+ {t:'sheep',   x:.735,y:.985,s:.9, ph:0.7},
+ {t:'villager',x:.84,y:.885,s:1.05,ph:1.9},
+ {t:'enderman',x:.95,y:.845,s:1.15,ph:3.4}
+];
+function resize(){var r=header.getBoundingClientRect();W=cv.width=Math.min(1600,Math.round(r.width));H=cv.height=Math.round(r.height);draw(performance.now(),true)}
+function drawMob(m,t,dusk){
+ var spr=SPR[m.t],map=spr.map,pal=spr.pal,mw=map[0].length,mh=map.length;
+ var base=Math.min(W,H)*(W<640?.11:.145)*m.s; /* 生物高度约屏高10% */
+ var u=base/mh; if(u<1.6)u=1.6;
+ var bob=off()?0:Math.sin(t*1.6+m.ph)*u*.55;
+ var sway=off()?0:Math.sin(t*.9+m.ph)*u*.4;
+ var cx=m.x*W+sway, foot=m.y*H+bob*.3, x0=cx-mw*u/2, y0=foot-mh*u+bob;
+ /* 地面影：贴地椭圆，随 bob 微缩，生物像站在背景地面上 */
+ ctx.save();ctx.globalAlpha=dusk?.42:.3;ctx.fillStyle='#1a1208';
+ ctx.beginPath();ctx.ellipse(cx,foot+u*.4,mw*u*.42,u*1.1,0,0,6.29);ctx.fill();ctx.restore();
+ /* 黄昏暖光：整体微暖，左侧受光 */
+ ctx.save();ctx.globalAlpha=1;
+ for(var j=0;j<mh;j++){var row=map[j];
+  for(var i=0;i<mw;i++){var ch=row[i];if(ch==='.')continue;
+   ctx.fillStyle=pal[ch]||'#f0f';
+   ctx.fillRect(x0+i*u,y0+j*u,Math.ceil(u),Math.ceil(u));
+   if(dusk&&i===0){ctx.fillStyle='rgba(255,170,90,.28)';ctx.fillRect(x0+i*u,y0+j*u,Math.max(1,u*.35),Math.ceil(u))}
+  }}
+ ctx.restore();
+ /* 末影人眼睛微光 */
+ if(m.t==='enderman'&&dusk){ctx.save();ctx.globalCompositeOperation='screen';
+  var ey=y0+4*u;[-2.2,1.2].forEach(function(dx){var ex=cx+dx*u;
+   var g=ctx.createRadialGradient(ex,ey,0,ex,ey,u*2.2);
+   g.addColorStop(0,'rgba(200,110,255,.5)');g.addColorStop(1,'rgba(200,110,255,0)');
+   ctx.beginPath();ctx.arc(ex,ey,u*2.2,0,6.29);ctx.fillStyle=g;ctx.fill()});ctx.restore()}
+}
+function draw(now,once){if(!once){raf=requestAnimationFrame(draw);if(now-last<50)return;last=now}
+ if(document.hidden||scrollY>H*1.2){ctx.clearRect(0,0,W,H);return}
+ var t=(now-t0)/1000;ctx.clearRect(0,0,W,H);
+ var dusk=root.classList.contains('dusk')||root.classList.contains('dusk-pending');
+ MOBS.forEach(function(m){if(W<640&&(m.t==='chicken'||m.t==='sheep'))return;drawMob(m,t,dusk)});
+}
+addEventListener('resize',resize,{passive:true});resize();raf=requestAnimationFrame(draw);
+new MutationObserver(function(){draw(performance.now(),true)}).observe(root,{attributes:true,attributeFilter:['class']});
+})();
