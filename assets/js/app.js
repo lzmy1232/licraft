@@ -20,7 +20,7 @@ function endIntro(){
   introEnding=true;
   try{sessionStorage.setItem("licraft-intro","1")}catch(e){}
   const boot=document.querySelector(".boot");
-  const finish=()=>{root.classList.remove("intro","boot-leaving");root.classList.add("intro-done");if(boot)boot.remove()};
+  const finish=()=>{root.classList.remove("intro","boot-leaving","warp-done");root.classList.add("intro-done");if(boot)boot.remove()};
   if(!motionOn()||!boot){finish();return}
   /* v176 光圈扩散过渡：mask 圆孔自中心扩开露出海滩主页，pointer-events none 不挡首击 */
   const portal=document.createElement("div");portal.className="portal";portal.setAttribute("aria-hidden","true");
@@ -28,8 +28,11 @@ function endIntro(){
   document.body.appendChild(portal);
   root.classList.add("boot-leaving","portal-warp");
   /* v229 摘层错帧：先摘portal/portal-warp，下一帧再finish恢复萤火层，
-     避免动画结束+拆层+恢复画布同帧重绘闪白；portal此时已淡完不可见 */
-  setTimeout(()=>{portal.remove();root.classList.remove("portal-warp");
+     避免动画结束+拆层+恢复画布同帧重绘闪白；portal此时已淡完不可见。
+     v230 先加warp-done锁动画再摘portal-warp：否则menu-inner/bg-wrap的
+     animation-name回退到boot-menu-in/boot-bg-in并从头重播（菜单opacity0
+     消失一下、背景scale跳回1.07），即模糊结束闪消失，桌面手机都有。 */
+  setTimeout(()=>{root.classList.add("warp-done");portal.remove();root.classList.remove("portal-warp");
     requestAnimationFrame(()=>requestAnimationFrame(finish))},2700);
 }
 if(root.classList.contains("intro")){
