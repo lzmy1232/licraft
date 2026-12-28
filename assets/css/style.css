@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=171") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=219") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1519,7 +1519,7 @@ html{scrollbar-color:#14506b #051c28}
 /* v176 精致开机：海滩全景渐亮去模糊、像素云漂移、太阳升起、流光大名、经验条进度 */
 @media screen{
   html.intro .boot{background:#0b2a3d;overflow:hidden}
-  .boot-scene{position:absolute;inset:-4%;background:url("../img/pano-day-1280.webp?v=177") center 62%/cover no-repeat;
+  .boot-scene{position:absolute;inset:-4%;background:url("../img/pano-day-1280.webp") center 62%/cover no-repeat;
     animation:boot-scene-in 1.65s cubic-bezier(.16,1,.3,1) both}
   @keyframes boot-scene-in{from{filter:brightness(.32) saturate(.7) blur(14px);transform:scale(1.1)}55%{filter:brightness(.72) saturate(1) blur(4px)}to{filter:brightness(1.02) saturate(1.08) blur(0);transform:scale(1.02)}}
   .boot-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,24,38,.42),transparent 34%,transparent 58%,rgba(4,24,38,.55));animation:boot-shade-in 1.65s ease both}
@@ -1735,3 +1735,19 @@ html:not(.no-motion):not(.still) body.screen-shake{animation:screen-shake .45s s
 @keyframes screen-shake{0%{transform:translate(0,0)}25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,3px)}75%{transform:translate(3px,2px)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){#interact-fx,.float-xp,.float-heart{display:none}.mc-toast{transition:none}}
 @media print{#interact-fx,.mc-toast,.float-xp,.float-heart{display:none!important}}
+
+/* v219 微调优化：保v211视觉，手机减负/粘性hover/离屏暂停 */
+html{-webkit-text-size-adjust:100%}
+html.intro .topbar,html.intro .menu-inner{pointer-events:none!important} /* 开屏跳过不盲点按钮 */
+html.hero-off:not(.no-motion):not(.still) .logo-wrap{animation-play-state:paused}
+@media (max-width:760px){
+ .world::before{animation:none!important} /* 焦散静态保留，停整页重绘 */
+ .bg-img{filter:none!important}
+ .ui-mob{filter:none!important}
+ .gui .eyebrow,.gui-title{will-change:auto!important}
+ .portal i{filter:none!important}
+}
+@media (hover:none){
+ .mc-btn:hover{transform:none!important;filter:none!important}
+ .mc-btn:hover .ui-mob,.ui-mob:hover{animation:none!important}
+}
