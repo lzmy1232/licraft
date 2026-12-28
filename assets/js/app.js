@@ -641,20 +641,25 @@ addEventListener('pointermove',function(e){
   var now=performance.now();if(now-lastTrail<45)return;lastTrail=now;
   burst(e.clientX,e.clientY,'gold',3,.45);
 },{passive:true});
-/* v220 小卡轻微3D倾斜；li：项目大卡片晃动关掉 */
+/* v237 技能卡丝滑倾斜：目标值+阻尼插值跟随，离开平滑回正，不跳变 */
 if(matchMedia('(pointer:fine)').matches){
   document.querySelectorAll('.inv-slot').forEach(function(card){
-    var amp=2.4; /* 小卡总摆幅2.4deg（±1.2deg）；项目大卡不倾斜 */
-    var tiltTick=false;card.addEventListener('pointermove',function(e){
-      if(off()||tiltTick)return;tiltTick=true;requestAnimationFrame(function(){tiltTick=false;
-      if(!card.matches(':hover'))return; /* v232 快速划过不残留倾斜 */
+    var amp=2.4,tx=0,ty=0,cx=0,cy=0,raf=0,inside=false;
+    function loop(){
+      cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;
+      card.style.setProperty('--ry',(cx*amp).toFixed(3)+'deg');
+      card.style.setProperty('--rx',(cy*amp).toFixed(3)+'deg');
+      if(inside||Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001){raf=requestAnimationFrame(loop)}
+      else{raf=0;card.classList.remove('tilting');card.style.removeProperty('--rx');card.style.removeProperty('--ry')}
+    }
+    function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+    card.addEventListener('pointermove',function(e){
+      if(off())return;inside=true;
       var r=card.getBoundingClientRect();
-      var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-      card.style.setProperty('--ry',((px-.5)*amp).toFixed(2)+'deg');
-      card.style.setProperty('--rx',((.5-py)*amp).toFixed(2)+'deg');
-      card.classList.add('tilting');});
+      tx=((e.clientX-r.left)/r.width-.5);ty=(.5-(e.clientY-r.top)/r.height);
+      card.classList.add('tilting');kick();
     },{passive:true});
-    card.addEventListener('pointerleave',function(){card.classList.remove('tilting');card.style.removeProperty('--rx');card.style.removeProperty('--ry')},{passive:true});
+    card.addEventListener('pointerleave',function(){inside=false;tx=0;ty=0;kick()},{passive:true});
   });
 }
 document.addEventListener('click',function(e){
