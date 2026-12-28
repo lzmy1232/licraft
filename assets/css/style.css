@@ -1652,7 +1652,3 @@ html.no-motion .menu-corner-r,html.still .menu-corner-r{animation:none}
 
 /* v200 萤火融入背景：mega-fx 在 bg-wrap 内、背景图之上 menu-overlay 之下，screen 混合+降透明 */
 #mega-fx{z-index:1!important;opacity:.85;mix-blend-mode:screen}
-
-/* v201 MC生物在背景层：mob-fx 挂 bg-wrap 内 z1（背景图之上、menu-overlay z2 之下），不浮层不挡名字 */
-#mob-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1!important;opacity:.96}
-@media print{#mob-fx{display:none!important}}
