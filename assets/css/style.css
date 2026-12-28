@@ -1916,3 +1916,25 @@ html:not(.no-motion):not(.still) .sign-btn:focus-visible,html:not(.no-motion):no
 html.no-motion .inv-slot:hover,html.no-motion .skill-line:hover,html.no-motion .p-rows li:hover,html.no-motion .sign-btn:hover,html.no-motion .mc-btn:hover{transform:none!important}
 @media(pointer:coarse) and (max-height:500px){#mega-fx{mix-blend-mode:normal!important}.boot-scene,.menu-inner,.bg-wrap{filter:none!important}.gui{background-blend-mode:normal!important}}
 img{-webkit-user-drag:none}
+
+/* v237 档案四卡互动重做（li：旧互动不好看）：去整卡右移+点击缩放，
+   改轻抬升+底边草线生长+标签点亮，按下回落；版式/颜色/文字不变 */
+.p-rows li{position:relative}
+.p-rows li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#6cc349,#3c8527);transform:scaleX(0);transform-origin:left;opacity:0;pointer-events:none}
+html:not(.no-motion):not(.still) .p-rows li{transition:transform .28s cubic-bezier(.22,.8,.3,1),background .28s ease,border-color .28s ease,box-shadow .28s ease}
+html:not(.no-motion):not(.still) .p-rows li::after{transition:transform .38s cubic-bezier(.22,.8,.3,1),opacity .25s ease}
+html:not(.no-motion):not(.still) .p-rows b{transition:color .25s ease,letter-spacing .3s ease}
+@media(hover:hover) and (pointer:fine){
+  html:not(.no-motion):not(.still) .p-rows li:hover{transform:translateY(-3px);background:rgba(255,251,235,.95);border-color:#d9bd7a;border-left-color:#6cc349;box-shadow:5px 7px 0 rgba(90,61,26,.18)}
+  html:not(.no-motion):not(.still) .p-rows li:hover::after{transform:scaleX(1);opacity:1}
+  html:not(.no-motion):not(.still) .p-rows li:hover b{color:#3c8527;letter-spacing:.2em}
+  html:not(.no-motion):not(.still) .p-rows li:active{transform:translateY(0);box-shadow:2px 3px 0 rgba(90,61,26,.16)}
+}
+html:not(.no-motion):not(.still) .p-rows li.card-pop{animation:none}
+@media(hover:none){.p-rows li:hover{transform:none!important}}
+@media print{.p-rows li::after{display:none!important}}
+/* v237 技能卡丝滑：JS阻尼插值驱动倾斜，CSS只管抬升/阴影/图标缓动 */
+html:not(.no-motion):not(.still) .inv-slot{transition:transform .45s cubic-bezier(.22,.8,.3,1),box-shadow .35s ease,background .3s ease}
+html:not(.no-motion):not(.still) .inv-slot.tilting{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)!important;transition:box-shadow .35s ease,background .3s ease!important;will-change:transform;z-index:3}
+html:not(.no-motion):not(.still) .inv-icon{transition:transform .4s cubic-bezier(.22,.8,.3,1)}
+@media(hover:hover) and (pointer:fine){html:not(.no-motion):not(.still) .inv-slot:hover .inv-icon{transform:translateY(-2px) scale(1.06)}}
