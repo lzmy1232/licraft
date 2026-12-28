@@ -620,10 +620,10 @@ addEventListener('pointermove',function(e){
   var now=performance.now();if(now-lastTrail<45)return;lastTrail=now;
   burst(e.clientX,e.clientY,'gold',3,.45);
 },{passive:true});
-/* 卡片轻微3D倾斜（li：倾斜一点点就行，不要全关；原±3.5deg太晃，现±1deg，大卡片更稳） */
+/* v220 小卡轻微3D倾斜；li：项目大卡片晃动关掉 */
 if(matchMedia('(pointer:fine)').matches){
-  document.querySelectorAll('.inv-slot,.project-card').forEach(function(card){
-    var amp=card.classList.contains('project-card')?1.6:2.4; /* 总摆幅：大卡±0.8deg，小卡±1.2deg */
+  document.querySelectorAll('.inv-slot').forEach(function(card){
+    var amp=2.4; /* 小卡总摆幅2.4deg（±1.2deg）；项目大卡不倾斜 */
     var tiltTick=false;card.addEventListener('pointermove',function(e){
       if(off()||tiltTick)return;tiltTick=true;requestAnimationFrame(function(){tiltTick=false;
       var r=card.getBoundingClientRect();
