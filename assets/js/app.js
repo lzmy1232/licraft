@@ -644,9 +644,9 @@ addEventListener('pointermove',function(e){
 /* v237 技能卡丝滑倾斜：目标值+阻尼插值跟随，离开平滑回正，不跳变 */
 if(matchMedia('(pointer:fine)').matches){
   document.querySelectorAll('.inv-slot').forEach(function(card){
-    var amp=2.4,tx=0,ty=0,cx=0,cy=0,raf=0,inside=false;
+    var amp=1.6,tx=0,ty=0,cx=0,cy=0,raf=0,inside=false;
     function loop(){
-      cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;
+      cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;
       card.style.setProperty('--ry',(cx*amp).toFixed(3)+'deg');
       card.style.setProperty('--rx',(cy*amp).toFixed(3)+'deg');
       if(inside||Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001){raf=requestAnimationFrame(loop)}
@@ -695,4 +695,19 @@ addEventListener('keydown',function(e){
 });
 addEventListener('blur',function(){typed=''});
 window.__licraftInteract={burst:burst,fireworks:fireworks,achieve:achieve};
+})();
+/* v239 在线简历点击转场（li）：MC加载式遮罩+进度条，再进简历页；修饰键/中键/减动效直达 */
+(function(){
+  var root=document.documentElement,going=false;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href="resume.html"]');
+    if(!a||going||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(root.classList.contains('no-motion')||root.classList.contains('still')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    e.preventDefault();going=true;
+    var ov=document.createElement('div');ov.className='resume-warp';ov.setAttribute('aria-hidden','true');
+    ov.innerHTML='<div class="resume-warp-box"><p>正在打开简历</p><div class="resume-warp-bar"><i></i></div></div>';
+    document.body.appendChild(ov);root.classList.add('resume-leaving');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('on')})});
+    setTimeout(function(){location.href='resume.html'},680);
+  });
 })();
