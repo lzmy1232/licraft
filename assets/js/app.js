@@ -20,7 +20,10 @@ function endIntro(){
   introEnding=true;
   try{sessionStorage.setItem("licraft-intro","1")}catch(e){}
   const boot=document.querySelector(".boot");
-  const finish=()=>{root.classList.remove("intro","boot-leaving","warp-done");root.classList.add("intro-done");if(boot)boot.remove()};
+  /* v231 手机闪修复：finish只翻状态类，boot拆除与warp-done解锁延后800ms，
+     避免与萤火层恢复/动画解冻同帧拆层重绘（手机GPU分块跟不上即闪一下） */
+  const finish=()=>{root.classList.remove("intro","boot-leaving");root.classList.add("intro-done");
+    setTimeout(()=>{root.classList.remove("warp-done");if(boot)boot.remove()},800)};
   if(!motionOn()||!boot){finish();return}
   /* v176 光圈扩散过渡：mask 圆孔自中心扩开露出海滩主页，pointer-events none 不挡首击 */
   const portal=document.createElement("div");portal.className="portal";portal.setAttribute("aria-hidden","true");
