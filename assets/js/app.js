@@ -264,8 +264,14 @@ hud.addEventListener("keydown",e=>{
 const bgPar=$("#bg-parallax"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv?cv.getContext("2d"):null;
 const fxCv=$("#fx-canvas"),fxCtx=fxCv?fxCv.getContext("2d"):null;
 let fxW=0,fxH=0,particles=[];
-const flies=Array.from({length:3},(_,i)=>({x:(i*.61803)%1,y:.55+((i*43)%10)/10*.4,
-  ph:i*2.399,sp:.5+((i*31)%10)/10*.7}));
+/* v199 萤火加量 3→8：只放左右两侧+底部，中间名字区（x .27-.73 / y .15-.65）禁入 */
+const flies=Array.from({length:8},(_,i)=>{
+  const zone=i%3;let x,y;
+  if(zone===0){x=.03+((i*37)%10)/10*.20;y=.30+((i*43)%10)/10*.55}       /* 左侧 */
+  else if(zone===1){x=.77+((i*41)%10)/10*.20;y=.30+((i*47)%10)/10*.55}  /* 右侧 */
+  else{x=.08+((i*53)%10)/10*.84;y=.74+((i*29)%10)/10*.20}               /* 底部 */
+  return {x,y,ph:i*2.399,sp:.5+((i*31)%10)/10*.7};
+});
 function resizeFx(){
   if(fxCv){const w=Math.max(160,Math.round(fxCv.clientWidth/3)),h=Math.max(90,Math.round(fxCv.clientHeight/3));
     if(w!==fxW||h!==fxH){fxW=w;fxH=h;fxCv.width=w;fxCv.height=h}}
@@ -277,8 +283,12 @@ function drawFx(dt){
   if(root.classList.contains("dusk")){
     fxCtx.globalCompositeOperation="lighter";
     for(const f of flies){
-      const fx=(f.x+Math.sin(seaTime*f.sp+f.ph)*.025)*fxW;
-      const fy=(f.y+Math.cos(seaTime*f.sp*.8+f.ph)*.04)*fxH;
+      let fx=(f.x+Math.sin(seaTime*f.sp+f.ph)*.025)*fxW;
+      let fy=(f.y+Math.cos(seaTime*f.sp*.8+f.ph)*.04)*fxH;
+      /* v199 中间名字区禁入：漂进来就推到最近的边 */
+      if(fx>fxW*.27&&fx<fxW*.73&&fy>fxH*.15&&fy<fxH*.65){
+        if(fy>fxH*.52)fy=fxH*.68;else fx=(fx<fxW*.5?fxW*.24:fxW*.76);
+      }
       const tw=.5+.5*Math.sin(seaTime*2.2*f.sp+f.ph*3);
       fxCtx.globalAlpha=.1+tw*.4;fxCtx.fillStyle="#ffe98a";
       fxCtx.fillRect(fx,fy,2,2);
@@ -444,14 +454,18 @@ var c=(r.top+r.height/2-vh/2)/vh;var py=Math.max(-10,Math.min(10,-c*14));s.style
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd,{passive:true});new MutationObserver(upd).observe(root,{attributes:true,attributeFilter:['class']});upd()})();
 
-/* v198 动态（粒子点点全去，只留萤火3+7=10）：云漂/萤火/按钮波纹（无海浪、无鼠标视差），单canvas限帧，可关 */
+/* v199 动态（萤火加量8+18=26，只放两边+下面，中间名字区禁入；无粒子点点/海浪/鼠标视差）：云漂/萤火/按钮波纹，单canvas限帧，可关 */
 ;(function(){var root=document.documentElement;var header=document.querySelector('header')||document.body;
 var cv=document.createElement('canvas');cv.id='mega-fx';cv.setAttribute('aria-hidden','true');header.appendChild(cv);
 var ctx=cv.getContext('2d');var W=0,H=0,mx=0,my=0,tx=0,ty=0,raf=0,last=0,t0=performance.now();
 var flies=[],clouds=[];
 function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
 function resize(){var r=header.getBoundingClientRect();W=cv.width=Math.min(1600,Math.round(r.width));H=cv.height=Math.round(r.height);
-flies=[];for(var i=0;i<7;i++)flies.push({x:Math.random()*W,y:H*.35+Math.random()*H*.6,p:Math.random()*6.28,s:.4+Math.random()});
+flies=[];for(var i=0;i<18;i++){var zone=i%3,fx0,fy0;
+if(zone===0){fx0=W*(.02+Math.random()*.21);fy0=H*(.28+Math.random()*.58)}        /* 左侧 */
+else if(zone===1){fx0=W*(.77+Math.random()*.21);fy0=H*(.28+Math.random()*.58)}   /* 右侧 */
+else{fx0=W*(.05+Math.random()*.90);fy0=H*(.72+Math.random()*.24)}                /* 底部 */
+flies.push({x:fx0,y:fy0,p:Math.random()*6.28,s:.4+Math.random()});}
 clouds=[];for(var k=0;k<6;k++)clouds.push({x:Math.random()*W,y:20+Math.random()*H*.22,w:90+Math.random()*150,v:4+Math.random()*7});}
 function draw(now){raf=requestAnimationFrame(draw);if(now-last<33)return;var dt=Math.min(.05,(now-last)/1000||.033);last=now;
 if(off()||document.hidden||scrollY>H*1.2){ctx.clearRect(0,0,W,H);return}
@@ -463,6 +477,8 @@ clouds.forEach(function(c){c.x+=c.v*dt;if(c.x-c.w>W)c.x=-c.w;var x=c.x,y=c.y;
 ctx.fillRect(x,y,c.w,14);ctx.fillRect(x+18,y-12,c.w*.55,12);ctx.fillRect(x+34,y+14,c.w*.4,10);});
 /* 萤火虫 黄昏更亮 */
 flies.forEach(function(f){f.p+=dt*f.s;var x=f.x+Math.sin(f.p*1.7)*26,y=f.y+Math.cos(f.p*1.3)*18;
+/* v199 中间名字区禁入：x 27%-73% 且 y 15%-65% 内不画，漂移也不进名字 */
+if(x>W*.27&&x<W*.73&&y>H*.15&&y<H*.65)return;
 var a=(dusk?.95:.45)*(.45+.55*Math.abs(Math.sin(f.p*2.2)));
 ctx.beginPath();ctx.arc(x,y,2.4,0,6.29);ctx.fillStyle='rgba(255,235,150,'+a+')';ctx.shadowColor='rgba(255,220,100,.9)';ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;});
 }
