@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=225") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=227") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1774,4 +1774,39 @@ html.hero-off:not(.no-motion):not(.still) .logo-wrap{animation-play-state:paused
  @keyframes boot-cloud-x3{from{transform:scale(.45) translateX(0)}to{transform:scale(.45) translateX(35.56vw)}}
  /* 点击粒子画布空闲隐藏，有粒子时 JS 显示 */
  #interact-fx{visibility:hidden}
+}
+
+/* v227 手机黑块闪修复：只换合成实现，不改版式/颜色/时长，桌面不变。
+   病根：开机→主页同时叠全屏 mask 光圈、filter blur 背景/菜单、mix-blend 萤火层、
+   chunk 暗块层与 will-change 大层，移动 GPU 分块光栅跟不上即黑块闪+卡。
+   手机改等效 opacity/transform 实现：同场景、同传送门、同时间线。 */
+@media (max-width:760px){
+ /* chunk 暗块本在开机遮罩下且露出前已淡完，手机直接摘层，防暗块闪现 */
+ .chunk-load{display:none!important}
+ /* 萤火层去 screen 混合（全屏混合每帧重合成），光晕精灵本身带 alpha，观感一致 */
+ #mega-fx{mix-blend-mode:normal;opacity:.78}
+ /* 转场期萤火/粒子本就停画且不可见，整层摘掉，结束后自动回来 */
+ html.intro #mega-fx,html.boot-leaving #mega-fx,
+ html.intro .fx-canvas,html.boot-leaving .fx-canvas{display:none!important}
+ .bg-parallax{will-change:auto}
+ /* 开机场景：全屏 blur 动画改 opacity 渐亮（遮罩渐隐叠加，亮度曲线一致） */
+ .boot-scene{animation:boot-scene-lite 1.65s cubic-bezier(.16,1,.3,1) both}
+ @keyframes boot-scene-lite{from{opacity:.32;transform:scale(1.1)}55%{opacity:.72}to{opacity:1;transform:scale(1.02)}}
+ .boot-cloud{filter:none}
+ /* 光圈 mask 全屏逐帧重绘改同曲线淡出，传送门光环在上层给出穿越感 */
+ html.boot-leaving .boot{-webkit-mask-image:none;mask-image:none;
+  animation:boot-fade-lite .95s cubic-bezier(.6,0,.2,1) both,boot-hide .01s linear 1s forwards}
+ @keyframes boot-fade-lite{0%{opacity:1}55%{opacity:.5}100%{opacity:0}}
+ html.boot-leaving .boot-box{animation:boot-box-out-lite .45s cubic-bezier(.5,0,.8,.4) both}
+ @keyframes boot-box-out-lite{to{opacity:0;transform:translateY(-26px) scale(.94)}}
+ /* 传送门背景/菜单去全屏 blur 滤镜，只留同款缩放旋转与上浮 */
+ html.portal-warp .bg-wrap{animation:portal-warp-lite 2.7s cubic-bezier(.16,1,.3,1) both!important}
+ @keyframes portal-warp-lite{0%{transform:scale(1.35) rotate(1.2deg)}100%{transform:scale(1) rotate(0)}}
+ html.portal-warp .menu-inner{animation:portal-menu-lite 1.6s cubic-bezier(.16,1,.3,1) 1s both}
+ @keyframes portal-menu-lite{from{opacity:0;transform:scale(.86) translateY(26px)}to{opacity:1;transform:none}}
+ .portal i,.portal b{will-change:auto;filter:none}
+ /* 按钮噪点去 overlay 混合，降透明等效 */
+ .icon-btn::before,.mc-btn::before{mix-blend-mode:normal;opacity:.12}
+ /* 世界区顶部渐变自带透明收尾，mask 冗余，摘掉少一层 */
+ .world::before{-webkit-mask-image:none;mask-image:none}
 }
