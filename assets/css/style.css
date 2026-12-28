@@ -1824,3 +1824,11 @@ html:not(.no-motion):not(.still) :focus-visible{animation:focus-pulse 1.1s ease-
 html:not(.no-motion):not(.still) .boot-tip{animation:boot-tip-pulse 1.6s ease-in-out infinite alternate}
 @keyframes boot-tip-pulse{from{opacity:.55}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#scroll-progress{display:none}.bg-wrap::before,.bg-wrap::after,.name-svg-logo,.hero-text,.menu-btns .mc-btn,.topbar,.ui-mob-title,.inv-icon,.avatar-slot::after,.sign,.foot,#xp-fill{animation:none!important}}
+/* v213 入场初始隐藏：先藏再显示，修按钮先显→消失→再显闪烁。开场/传送门/已看过刷新三态，副标题+三按钮+顶栏从第一帧opacity0，开场结束intro-done才hero-rise错峰上浮；旧intro阶段小动画会把opacity填回1，必须关掉 */
+html.intro:not(.no-motion):not(.still) .hero-text,html.intro:not(.no-motion):not(.still) .menu-btns .mc-btn,html.intro:not(.no-motion):not(.still) .topbar,html.intro-fade:not(.no-motion):not(.still) .hero-text,html.intro-fade:not(.no-motion):not(.still) .menu-btns .mc-btn,html.intro-fade:not(.no-motion):not(.still) .topbar{opacity:0;animation:none!important}
+@media print{.hero-text,.menu-btns .mc-btn,.topbar{opacity:1!important}}
+/* v214 头像两条转线去掉（li）+ 背景活层画布（海/烟/叶/草，云在mega-fx） */
+.avatar-slot::after{display:none!important;animation:none!important}
+#bg-life{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+html.no-motion #bg-life,html.still #bg-life{display:none}
+@media(prefers-reduced-motion:reduce){#bg-life{display:none}}
