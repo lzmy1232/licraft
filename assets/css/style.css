@@ -1649,3 +1649,6 @@ html:not(.no-motion):not(.still) .gui,html:not(.no-motion):not(.still) .sign-wra
 html.no-motion .menu-corner-r,html.still .menu-corner-r{animation:none}
 @keyframes bounce-down{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){#mega-fx{display:none}.logo-wrap,.menu-corner-r{animation:none!important}}
+
+/* v200 萤火融入背景：mega-fx 在 bg-wrap 内、背景图之上 menu-overlay 之下，screen 混合+降透明 */
+#mega-fx{z-index:1!important;opacity:.85;mix-blend-mode:screen}
