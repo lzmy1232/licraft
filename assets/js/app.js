@@ -36,9 +36,11 @@ if(root.classList.contains("intro")){
   const fill=$("#boot-fill"),pct=$("#boot-pct"),st=$("#boot-status");
   const stages=["生成地形…","加载区块…","点亮海滩…","唤醒世界…"];
   const t0=performance.now();
+  let lastV=-1;
   (function tick(now){const k=Math.min(1,(now-t0)/3100) /* v219 开机延长1秒，进度匀速 */;const v=Math.round(k*100);
-    if(fill)fill.style.width=(k*100).toFixed(2)+"%"; /* v196 匀速：小数宽度线性推进 */if(pct)pct.textContent=v+"%";
-    if(st)st.textContent=stages[Math.min(3,Math.floor(k*4))];
+    if(v!==lastV){lastV=v; /* v228 整数变化才写，少布局绘制，视觉一致 */
+    if(fill)fill.style.width=v+"%";if(pct)pct.textContent=v+"%";
+    if(st)st.textContent=stages[Math.min(3,Math.floor(k*4))];}
     if(k<1&&root.classList.contains("intro")&&!introEnding)requestAnimationFrame(tick)})(t0);
   setTimeout(endIntro,3300);
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
@@ -377,7 +379,7 @@ let raf=0,running=false,lastT=0,lastFrame=0,heroVisible=true,panoTime=0;
 function frame(now){
   if(!running)return;
   raf=requestAnimationFrame(frame);
-  if(now-lastFrame<33)return; /* 33ms 节流合并所有层更新 */
+  if(now-lastFrame<(coarse?100:33))return; /* v228 手机平移10fps足够，桌面33ms不变 */
   if(coarse&&(root.classList.contains("intro")||root.classList.contains("boot-leaving"))){lastT=now;lastFrame=now;return} /* v227 转场期停全景平移，遮罩下不可见 */
   const dt=Math.min(.08,(now-lastT)/1000||.033);lastT=now;lastFrame=now;
   seaTime+=dt;panoTime+=dt; /* 累计时间：重启不跳变 */
