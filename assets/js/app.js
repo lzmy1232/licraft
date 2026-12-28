@@ -378,6 +378,7 @@ function frame(now){
   if(!running)return;
   raf=requestAnimationFrame(frame);
   if(now-lastFrame<33)return; /* 33ms 节流合并所有层更新 */
+  if(coarse&&(root.classList.contains("intro")||root.classList.contains("boot-leaving"))){lastT=now;lastFrame=now;return} /* v227 转场期停全景平移，遮罩下不可见 */
   const dt=Math.min(.08,(now-lastT)/1000||.033);lastT=now;lastFrame=now;
   seaTime+=dt;panoTime+=dt; /* 累计时间：重启不跳变 */
   if(coarse){tx=0;ty=0}
