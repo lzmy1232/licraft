@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=229") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=230") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1833,3 +1833,12 @@ html{background:#07222e}
 @keyframes portal-core{0%{scale:.2;opacity:0}30%{opacity:.9}55%{scale:1.35;opacity:.72}78%{scale:2;opacity:0}100%{scale:2.2;opacity:0}}
 @keyframes portal-grow{0%{scale:.25;opacity:0}25%{opacity:1}62%{scale:1.45;opacity:.9}85%{scale:2.1;opacity:0}100%{scale:2.3;opacity:0}}
 @keyframes portal-bg{0%{opacity:0}18%{opacity:1}68%{opacity:1}90%{opacity:0}100%{opacity:0}}
+
+/* v230 修模糊结束闪消失（li：不是白闪，是消失一下又还原，电脑也有）。
+   病根：JS摘portal-warp后、double rAF摘intro/boot-leaving前的中间帧，
+   .menu-inner/.bg-wrap的animation-name从portal-*回退到boot-menu-in/
+   boot-bg-in，animation-name变化即从头重播：菜单opacity0+下移34px、
+   背景scale1.07+增亮，下一帧finish摘类又恢复，即消失闪一下。
+   修：摘portal-warp前先加warp-done锁animation:none（终态与portal动画
+   终点scale1/opacity1/无位移完全一致，零视觉变化），finish时一并摘掉。 */
+html.warp-done .bg-wrap,html.warp-done .menu-inner,html.warp-done .topbar{animation:none!important}
