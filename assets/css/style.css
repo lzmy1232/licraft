@@ -1482,7 +1482,7 @@ html{scrollbar-color:#14506b #051c28}
   .boot-title{font-family:var(--pixel);font-size:clamp(30px,6vw,44px);letter-spacing:.06em;text-shadow:4px 4px 0 rgba(0,0,0,.7);margin:0}
   .boot-sub{margin:10px 0 26px;font-weight:700;color:#ffe9a8;text-shadow:2px 2px 0 rgba(0,0,0,.7)}
   .boot-bar{height:22px;border:3px solid #000;background:#1c1c1c;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 4px 0 rgba(0,0,0,.45);overflow:hidden}
-  .boot-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#6cc349 0 14px,#57a83a 14px 16px);transition:width .12s steps(3)}
+  .boot-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#6cc349 0 14px,#57a83a 14px 16px);transition:none /* v196 匀速 */}
   .boot-meta{display:flex;justify-content:space-between;margin:12px 2px 0;font-weight:700;text-shadow:2px 2px 0 rgba(0,0,0,.7)}
   .boot-tip{margin:26px 0 0;font-size:13px;color:rgba(255,255,255,.75);text-shadow:1px 1px 0 rgba(0,0,0,.7)}
   html.no-motion .boot,html.still .boot,html[data-motion="off"] .boot{display:none!important}
@@ -1546,7 +1546,7 @@ html{scrollbar-color:#14506b #051c28}
   html.intro .boot-bar{position:relative;height:18px;border:3px solid rgba(0,0,0,.85);background:rgba(10,26,18,.72);
     box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 0 22px rgba(108,195,73,.35),0 6px 0 rgba(0,0,0,.35)}
   html.intro .boot-bar i{background:repeating-linear-gradient(90deg,#8ee65a 0 12px,#57a83a 12px 14px),linear-gradient(#b6ff7a,#57a83a);
-    box-shadow:0 0 14px rgba(142,230,90,.9);transition:width .1s steps(4)}
+    box-shadow:0 0 14px rgba(142,230,90,.9);transition:none /* v196 匀速 */}
   .boot-xp{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.55) 46px 48px);pointer-events:none}
   html.intro .boot-meta{font-size:15px}
   html.intro .boot-tip{color:rgba(255,255,255,.88)}
