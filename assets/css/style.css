@@ -1666,3 +1666,17 @@ html.no-motion .menu-corner-r,html.still .menu-corner-r{animation:none}
 @keyframes mob-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 @media(max-width:760px){.mc-btn .ui-mob{width:22px;height:22px}.ui-mob-title{width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){.mc-btn:hover .ui-mob,.slot:hover .ui-mob{animation:none}}
+/* v204 精致UI生物：16x16精细像素精灵+立体框+发光 */
+.ui-mob{width:28px;height:28px;border:2px solid rgba(12,10,8,.85);outline:1px solid rgba(255,255,255,.35);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.35);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));transition:transform .25s ease,filter .25s ease}
+.ui-mob img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.mc-btn .ui-mob{width:30px;height:30px}
+.mc-btn-main .ui-mob{width:34px;height:34px}
+.ui-mob-title{width:38px;height:38px;margin-right:12px;vertical-align:-9px}
+.ui-mob-slot{width:24px;height:24px}
+.ui-mob-corner{width:42px;height:42px}
+.mob-creeper{box-shadow:0 3px 10px rgba(60,180,60,.45),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.35)}
+.mob-enderman{box-shadow:0 3px 12px rgba(166,77,240,.55),inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.5)}
+.mob-pig{box-shadow:0 3px 10px rgba(242,160,181,.5),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
+.mc-btn:hover .ui-mob,.slot:hover .ui-mob{transform:translateY(-2px) scale(1.08);filter:drop-shadow(0 4px 6px rgba(0,0,0,.45)) brightness(1.08)}
+@media(max-width:760px){.mc-btn .ui-mob{width:26px;height:26px}.mc-btn-main .ui-mob{width:28px;height:28px}.ui-mob-title{width:32px;height:32px}}
+@media(prefers-reduced-motion:reduce){.ui-mob{transition:none}.mc-btn:hover .ui-mob,.slot:hover .ui-mob{transform:none}}
