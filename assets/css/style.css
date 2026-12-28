@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=219") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=220") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1717,9 +1717,9 @@ html:not(.no-motion):not(.still) .ui-mob.mob-pop{animation:mob-pop .5s cubic-bez
 /* 按钮按下 squash + 图标弹跳 */
 html:not(.no-motion):not(.still) .mc-btn:active,html:not(.no-motion):not(.still) .sign-btn:active,html:not(.no-motion):not(.still) .slot:active,html:not(.no-motion):not(.still) .icon-btn:active{transform:translateY(2px) scale(.96)!important}
 html:not(.no-motion):not(.still) .btn-pop .ui-mob{animation:mob-pop .5s cubic-bezier(.2,1.6,.4,1)}
-/* v211 卡片轻微倾斜（li：一点点就行）：大卡±0.8deg/小卡±1.2deg，慢过渡防晕，无黄色高光 */
+/* v220 小卡轻微倾斜±1.2deg；项目大卡晃动关掉，无黄色高光 */
 .inv-slot,.project-card{position:relative}
-html:not(.no-motion):not(.still) .inv-slot.tilting,html:not(.no-motion):not(.still) .project-card.tilting{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)!important;transition:transform .22s ease-out!important;z-index:3}
+html:not(.no-motion):not(.still) .inv-slot.tilting{transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)!important;transition:transform .22s ease-out!important;z-index:3}
 /* v209 去掉光标旁黄色光晕（原卡片高光跟随 radial-gradient 黄圈，li不要） */
 html:not(.no-motion):not(.still) .p-rows li{transition:transform .18s ease,background .18s ease}
 html:not(.no-motion):not(.still) .p-rows li:hover{transform:translateX(6px)}
@@ -1751,3 +1751,6 @@ html.hero-off:not(.no-motion):not(.still) .logo-wrap{animation-play-state:paused
  .mc-btn:hover{transform:none!important;filter:none!important}
  .mc-btn:hover .ui-mob,.ui-mob:hover{animation:none!important}
 }
+
+/* v220 li：项目大卡片不晃 */
+.project-card:hover,.project-card.tilting{transform:none!important}
