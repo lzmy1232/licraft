@@ -479,7 +479,7 @@ else if(zone===1){fx0=W*(.77+Math.random()*.21);fy0=H*(.28+Math.random()*.58)}
 else{fx0=W*(.05+Math.random()*.90);fy0=H*(.72+Math.random()*.24)}
 flies.push({x:fx0,y:fy0,p:Math.random()*6.28,s:.4+Math.random()});}
 clouds=[];for(var k=0;k<6;k++)clouds.push({x:Math.random()*W,y:20*sc+Math.random()*H*.22,w:(90+Math.random()*150)*sc,v:(4+Math.random()*7)*sc});}
-function runningFx(){return !off()&&!document.hidden&&scrollY<=H/(coarseFx?.5:1)*1.2}
+function runningFx(){return !off()&&!document.hidden&&scrollY<=H/(coarseFx?.5:1)*1.2&&!(coarseFx&&(root.classList.contains('intro')||root.classList.contains('boot-leaving')))} /* v226 转场期停萤火画布，显示不变 */
 function draw(now){raf=0;if(!runningFx()){ctx.clearRect(0,0,W,H);return}
 raf=requestAnimationFrame(draw);var frameMs=coarseFx?50:33;if(now-last<frameMs)return;
 var dt=Math.min(.05,(now-last)/1000||.033);last=now;ctx.clearRect(0,0,W,H);
@@ -529,7 +529,7 @@ function burst(x,y,palette,n,power){
     parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-90,s:3+Math.random()*5,
       life:.55+Math.random()*.55,t:0,col:cols[i%cols.length],rot:Math.random()*3.14,vr:(Math.random()-.5)*10});
   }
-  if(!raf){last=performance.now();raf=requestAnimationFrame(draw)}
+  cv.style.visibility='visible';if(!raf){last=performance.now();raf=requestAnimationFrame(draw)}
 }
 function draw(now){
   if(coarseFx&&now-last<33&&parts.length){raf=requestAnimationFrame(draw);return}
@@ -543,7 +543,7 @@ function draw(now){
     ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s);ctx.restore();
   });
   ctx.globalAlpha=1;
-  if(parts.length)raf=requestAnimationFrame(draw);else ctx.clearRect(0,0,W,H);
+  if(parts.length)raf=requestAnimationFrame(draw);else{ctx.clearRect(0,0,W,H);cv.style.visibility='hidden'} /* v226 空闲隐藏粒子层 */
 }
 function fireworks(){
   if(off())return;
