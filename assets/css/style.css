@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=221") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=222") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1837,3 +1837,84 @@ html.portal-warp .menu-inner{animation:portal-menu2 .8s cubic-bezier(.22,1,.36,1
   78%{transform:scale(3.4);opacity:1}
   100%{transform:scale(7);opacity:0}}
 @media (max-width:760px){.portal .gate{width:min(62vw,300px);height:min(60vh,470px)}.portal .gate-inner{inset:34px}}
+
+/* v222 li：传送门精致化+传送动画重做——纵深隧道/光线/吸入粒子/镜头穿越/屏幕扭曲 */
+.portal{background:radial-gradient(ellipse 62% 54% at 50% 46%,transparent 0 26%,rgba(24,6,48,.52) 58%,rgba(4,1,14,.94) 100%);animation:portal-bg3 2.6s ease both;perspective:900px}
+@keyframes portal-bg3{0%{opacity:0}12%{opacity:1}74%{opacity:1}100%{opacity:0}}
+.portal .gate{width:min(38vmin,330px);height:min(66vmin,530px);transform-style:preserve-3d;
+ background:
+  radial-gradient(circle at 12% 8%,rgba(216,180,254,.85) 0 2px,transparent 3px),
+  radial-gradient(circle at 88% 16%,rgba(168,85,247,.8) 0 3px,transparent 4px),
+  radial-gradient(circle at 10% 82%,rgba(168,85,247,.75) 0 3px,transparent 4px),
+  radial-gradient(circle at 90% 90%,rgba(216,180,254,.7) 0 2px,transparent 3px),
+  linear-gradient(115deg,rgba(196,181,253,.55),transparent 34%,transparent 68%,rgba(124,58,237,.35)),
+  repeating-linear-gradient(0deg,transparent 0 40px,rgba(0,0,0,.78) 40px 44px),
+  repeating-linear-gradient(90deg,transparent 0 40px,rgba(0,0,0,.68) 40px 44px),
+  linear-gradient(155deg,#3d256e,#1a0e38 52%,#0a0518);
+ box-shadow:0 0 0 2px rgba(10,4,28,.9),0 0 44px rgba(168,85,247,.85),0 0 120px rgba(124,58,237,.55),0 34px 70px rgba(0,0,0,.65),inset 0 2px 0 rgba(216,180,254,.5),inset 0 -3px 0 rgba(0,0,0,.8);
+ animation:gate-through3 2.6s cubic-bezier(.5,.02,.24,1) both}
+.portal .gate::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.22),transparent 18%,transparent 82%,rgba(0,0,0,.45)),
+ repeating-linear-gradient(90deg,rgba(168,85,247,.20) 0 3px,transparent 3px 40px);
+ box-shadow:inset 0 0 0 3px rgba(216,180,254,.28),inset 6px 0 14px rgba(0,0,0,.55),inset -6px 0 14px rgba(0,0,0,.55);
+ animation:gate-flicker 1.15s ease-in-out infinite alternate}
+.portal .gate::after{content:"";position:absolute;left:8px;right:8px;top:6px;height:120px;z-index:5;pointer-events:none;opacity:.75;
+ background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(192,132,252,.85) 26px 29px,transparent 29px 58px);
+ -webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent);
+ animation:gate-drip 1.5s linear infinite}
+@keyframes gate-drip{to{background-position:0 44px}}
+@keyframes gate-flicker{from{opacity:.72}to{opacity:1}}
+@keyframes gate-through3{
+ 0%{transform:translateY(38px) rotateX(7deg) scale(.72);opacity:0;filter:brightness(.7)}
+ 14%{transform:translateY(0) rotateX(0) scale(1);opacity:1;filter:brightness(1)}
+ 34%{transform:translateY(-5px) rotateY(-2.2deg) scale(1.035);opacity:1}
+ 50%{transform:translateY(0) rotateY(1.6deg) scale(1.14);opacity:1;filter:brightness(1.12)}
+ 64%{transform:scale(1.55,1.38);opacity:1;filter:brightness(1.3)}
+ 80%{transform:scale(3.6,3.1);opacity:.96;filter:brightness(1.65) saturate(1.35)}
+ 100%{transform:scale(8,7);opacity:0;filter:brightness(2.1)}}
+.portal .gate-inner{inset:42px;background:radial-gradient(ellipse at 50% 44%,#f3e8ff 0,#d8b4fe 16%,#a855f7 40%,#6d28d9 68%,#2e1065 100%);
+ box-shadow:inset 0 0 0 3px rgba(24,6,48,.9),inset 0 0 70px rgba(88,28,135,.9),inset 0 0 26px rgba(243,232,255,.85);
+ animation:gate-inner-fade3 2.6s ease both}
+@keyframes gate-inner-fade3{0%,70%{opacity:1}90%,100%{opacity:0}}
+.portal .gate-tunnel{position:absolute;inset:-18%;z-index:1;
+ background:repeating-radial-gradient(ellipse at 50% 50%,transparent 0 26px,rgba(76,29,149,.42) 27px 31px,rgba(233,213,255,.34) 32px 34px,transparent 35px 52px);
+ animation:gate-tunnel-in 1.15s linear infinite;will-change:transform,opacity}
+@keyframes gate-tunnel-in{from{transform:scale(.72);opacity:.35}to{transform:scale(1.28);opacity:.95}}
+.portal .gate-swirl{z-index:2;inset:-72%;opacity:.82;animation-duration:6.5s}
+.portal .gate-rays{position:absolute;inset:-46%;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.65;
+ background:conic-gradient(from 0deg at 50% 50%,transparent 0 18deg,rgba(255,255,255,.34) 24deg,transparent 34deg,transparent 82deg,rgba(216,180,254,.42) 90deg,transparent 102deg,transparent 168deg,rgba(255,255,255,.28) 176deg,transparent 188deg,transparent 252deg,rgba(192,132,252,.4) 262deg,transparent 274deg,transparent 330deg,rgba(255,255,255,.3) 338deg,transparent 350deg);
+ -webkit-mask:radial-gradient(circle,#000 0 34%,transparent 72%);mask:radial-gradient(circle,#000 0 34%,transparent 72%);
+ animation:gate-swirl-spin 9s linear infinite reverse}
+.portal .gate-core{position:absolute;left:50%;top:46%;width:46%;aspect-ratio:1;z-index:3;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,#fff 0,rgba(243,232,255,.95) 26%,rgba(192,132,252,.55) 52%,transparent 72%);
+ filter:blur(3px);animation:gate-core3 2.6s ease both}
+@keyframes gate-core3{0%{transform:translate(-50%,-50%) scale(.45);opacity:0}22%{opacity:.9}52%{transform:translate(-50%,-50%) scale(1);opacity:1}78%{transform:translate(-50%,-50%) scale(2.6);opacity:1}100%{transform:translate(-50%,-50%) scale(5);opacity:0}}
+.portal .gate-pixels{z-index:4}
+.portal .gate-pixels span{box-shadow:0 0 10px rgba(233,213,255,1),0 0 22px rgba(168,85,247,.9);animation-duration:1.35s}
+@keyframes gate-rise{0%{transform:translate(0,0) rotate(0);opacity:0}16%{opacity:1}78%{opacity:.9}100%{transform:translate(var(--w),-560px) rotate(160deg);opacity:0}}
+.portal .gate-orbit{position:absolute;left:50%;top:46%;z-index:1;width:0;height:0;animation:gate-orbit-fade 2.6s ease both}
+.portal .gate-orbit span{position:absolute;left:0;top:0;width:var(--s);height:var(--s);background:#e9d5ff;box-shadow:0 0 12px rgba(216,180,254,1);
+ animation:gate-suck 1.25s cubic-bezier(.55,0,.85,.4) infinite;animation-delay:var(--d);opacity:0}
+.portal .gate-orbit span:nth-child(3n){background:#c084fc}
+@keyframes gate-suck{0%{transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(var(--a)*-1));opacity:0}24%{opacity:1}100%{transform:rotate(calc(var(--a) + 72deg)) translateX(18px) rotate(calc(var(--a)*-1));opacity:0}}
+@keyframes gate-orbit-fade{0%,72%{opacity:1}92%,100%{opacity:0}}
+.portal .gate-glow{width:min(64vmin,520px);height:74px;background:radial-gradient(ellipse,rgba(192,132,252,.9),rgba(124,58,237,.42) 46%,transparent 72%);filter:blur(2px);animation:gate-glow3 2.6s ease both}
+@keyframes gate-glow3{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}18%{opacity:1}56%{opacity:1;transform:translate(-50%,-50%) scale(1.18)}84%,100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
+.portal .gate-warp{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:repeating-radial-gradient(ellipse at 50% 46%,transparent 0 54px,rgba(192,132,252,.20) 56px 60px,transparent 62px 118px);
+ animation:gate-warp3 2.6s ease both}
+@keyframes gate-warp3{0%,48%{opacity:0;transform:scale(.8)}68%{opacity:1}88%{opacity:.75;transform:scale(1.45)}100%{opacity:0;transform:scale(2)}}
+.portal .gate-flash{z-index:6;background:radial-gradient(circle at 50% 46%,#fff 0,rgba(243,232,255,.96) 30%,rgba(192,132,252,.5) 58%,transparent 84%);animation:gate-flash3 2.6s ease both}
+@keyframes gate-flash3{0%,66%{opacity:0}82%{opacity:.98}100%{opacity:0}}
+html.portal-warp .bg-wrap{animation:portal-warp3 2.6s cubic-bezier(.22,1,.36,1) both!important}
+@keyframes portal-warp3{0%{transform:scale(1.22) rotate(.7deg);filter:brightness(.58) saturate(1.5) hue-rotate(-14deg) blur(7px)}46%{transform:scale(1.08);filter:brightness(.88) saturate(1.28) hue-rotate(-6deg) blur(2px)}76%{filter:brightness(1.12) saturate(1.12)}100%{transform:scale(1);filter:none}}
+html.portal-warp .menu-inner{animation:portal-menu3 .95s cubic-bezier(.16,1,.3,1) 1.72s both}
+@keyframes portal-menu3{0%{opacity:0;transform:translateY(38px) scale(.94);filter:blur(9px) brightness(1.5)}58%{opacity:1;filter:blur(0) brightness(1.08)}100%{opacity:1;transform:none;filter:none}}
+@media (max-width:760px){
+ .portal .gate{width:min(60vw,290px);height:min(58vh,450px)}
+ .portal .gate-inner{inset:32px}
+ .portal .gate-pixels span:nth-child(n+19){display:none}
+ .portal .gate-orbit span:nth-child(n+11){display:none}
+ .portal .gate-rays{opacity:.45}
+}
+@media (prefers-reduced-motion:reduce){.portal{display:none}}
