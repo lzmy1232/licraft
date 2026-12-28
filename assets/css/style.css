@@ -1852,3 +1852,30 @@ html.no-motion #bg-life,html.still #bg-life{display:none}
   .portal i,.portal b{filter:none!important}
   html:not(.no-motion):not(.still) .mc-btn,html:not(.no-motion):not(.still) .sign-btn{transition:transform .18s ease,box-shadow .18s ease}
 }
+
+/* ===== v216 手机大幅减负（li：还是很卡）：桌面不变 =====
+   砍：空转sea/fx画布、整页焦散层、传送门大模糊/旋转mask、非关键无限动画、大阴影/drop-shadow、复杂世界背景。
+   留关键：海波光/云/烟/叶/草/萤火画布（JS 1/3分辨率15fps、滚动停画）、入场错峰、名字浮动、向下弹跳、按钮按下/波纹/点击粒子、滚动入场、昼夜过渡。 */
+@media(max-width:760px){
+  .sea-canvas,.fx-canvas,.chunk-load{display:none!important}
+  .world::before{display:none!important}
+  .world{background-image:linear-gradient(180deg,#8fd3c9 0,#c9f0e4 180px,#e8f8f5 420px,#fff6dc 46%,#f6e7c1 72%,#cdeede 100%)!important;background-size:100% 100%!important}
+  html.dusk .world{background-image:linear-gradient(180deg,#c9a0b8 0,#f2c9a0 220px,#fbe3c2 48%,#f6d9ae 78%,#e8c39a 100%)!important}
+  .portal i{animation:portal-grow 2.7s cubic-bezier(.6,0,.2,1) both!important;filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;opacity:.55}
+  .portal b{filter:none!important}
+  html.portal-warp .bg-wrap{animation:none!important}
+  html.portal-warp .menu-inner{animation:portal-menu-in 1s ease 1s both!important}
+  @keyframes portal-menu-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .boot-scene,.boot-cloud,.boot-sun{animation:none!important;filter:none!important}
+  .ui-mob{filter:none!important;box-shadow:0 2px 0 rgba(0,0,0,.35)!important}
+  .gui,.sign,.project-card,.inv-slot,.hud{box-shadow:0 3px 0 rgba(0,0,0,.28)!important}
+  .mc-btn{box-shadow:0 4px 0 rgba(0,0,0,.35)!important;transition:transform .15s ease!important}
+  .mc-btn:hover{filter:none!important;box-shadow:0 4px 0 rgba(0,0,0,.35)!important}
+  html:not(.no-motion):not(.still) .avatar-slot,
+  html:not(.no-motion):not(.still) .inv-icon,
+  html:not(.no-motion):not(.still) .ui-mob-title{animation:none!important}
+  .menu-overlay{background:linear-gradient(180deg,rgba(4,20,36,.18),transparent 28%),linear-gradient(0deg,rgba(4,20,36,.48),transparent 52%)!important}
+  .bg-img{transition:opacity .8s ease!important}
+  #scroll-progress{box-shadow:none!important}
+  .float-xp,.float-heart{text-shadow:1px 1px 0 rgba(0,0,0,.7)!important}
+}
