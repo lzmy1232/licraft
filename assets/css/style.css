@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=232") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=233") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1877,3 +1877,27 @@ html.intro-done .boot{display:grid;place-items:center;position:fixed;inset:0;z-i
 @media print{.portal{display:none!important}}
 @media(forced-colors:active){.world::before,.menu-overlay{display:none!important}}
 html.hero-off:not(.no-motion):not(.still) .menu-corner-r,html.hero-off:not(.no-motion):not(.still) .avatar-slot{animation-play-state:paused}
+
+/* v233 顶级设计师细节层（只追加，不动旧补丁层，v231基准不变）：
+   联系标题光学居中、档案卡垂直居中、排印防孤字、滚动条世界观、
+   页脚层级、HUD字距、focus与hover同待遇、active阴影收缩、打印收口。 */
+.sign h2{display:flex;justify-content:center;align-items:center;gap:12px}
+.sign .ui-mob-title{margin-right:0}
+.p-rows li{display:flex;flex-direction:column;justify-content:center}
+.gui-title,.project-text h3,.sign h2{text-wrap:balance}
+.gui-note,.project-dl dd,.inv-slot p,.foot-small{text-wrap:pretty}
+.eyebrow,.foot,.project-meta{font-variant-numeric:tabular-nums}
+html{scrollbar-color:#8a6535 #2b1a33}
+.foot-meta{font-weight:700;color:#3a2812}
+.foot-small{opacity:.78}
+.slot em{letter-spacing:.04em}
+.hero-text{cursor:default}
+html:not(.no-motion):not(.still) .mc-btn:focus-visible{transform:translateY(-3px) scale(1.02);filter:brightness(1.12)}
+html:not(.no-motion):not(.still) .sign-btn:focus-visible,html:not(.no-motion):not(.still) .slot:focus-visible{transform:translateY(-2px)}
+.sign-btn:active{box-shadow:2px 2px 0 rgba(0,0,0,.35)!important}
+@media print{
+  .name-svg-logo{width:180px;margin-bottom:0!important}
+  .ui-mob{width:20px;height:20px;box-shadow:none;filter:none}
+  .gui{border-top-width:1px}
+  .eyebrow{color:#000}
+}

@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<meta charset="utf-8">
+<head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#2b1a33">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="/licraft/favicon.svg?v=232" type="image/svg+xml">
+<link rel="icon" href="/licraft/favicon.svg?v=233" type="image/svg+xml"><link rel="apple-touch-icon" href="/licraft/apple-touch-icon.png?v=233">
 <title>404 · LiCraft</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
     padding:32px 20px;text-align:center;color:#f4f9fb;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
-    background:linear-gradient(180deg,rgba(8,48,70,.45),rgba(5,28,40,.82)),url("/licraft/assets/img/pano-day-1280.webp") center/cover no-repeat #07263a}
+    background:linear-gradient(180deg,rgba(43,26,51,.35),rgba(20,12,28,.78)),url("/licraft/assets/img/pano-dusk-1280.webp") center/cover no-repeat #2b1a33}
   .cube{width:56px;height:56px;border:3px solid #04161f;
     background:linear-gradient(180deg,#6fce5a 0 38%,#8a5a2b 38%);
     box-shadow:inset 0 3px 0 rgba(255,255,255,.4),0 5px 0 rgba(0,0,0,.35)}
@@ -28,16 +28,27 @@
   :focus-visible{outline:3px solid #ffe14d;outline-offset:2px;box-shadow:0 0 0 6px #04161f}
   @media(hover:hover) and (pointer:fine){a:hover{background:#2e3a42;box-shadow:inset 2px 2px 0 rgba(255,255,255,.5),inset -2px -3px 0 rgba(0,0,0,.4),0 0 0 2px #fff}a.main:hover{background:linear-gradient(180deg,#358a2c,#256b1e)}}
 @media(forced-colors:active){a{border:2px solid ButtonText}:focus-visible{outline:3px solid Highlight}}
-.sign{background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 54px),linear-gradient(180deg,#d8b878,#c39a58);border:4px solid #4a3010;padding:28px 36px;transform:rotate(-1deg);box-shadow:0 0 60px rgba(255,190,90,.35),0 10px 0 rgba(0,0,0,.4);color:#241505}.sign p{color:#4a3010;font-weight:700}.sign h1{text-shadow:2px 2px 0 rgba(255,255,255,.4)}</style>
+.sign{background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 54px),linear-gradient(180deg,#d8b878,#c39a58);border:4px solid #4a3010;padding:28px 36px;transform:rotate(-1deg);box-shadow:8px 8px 0 rgba(0,0,0,.35);color:#241505}.sign p{color:#4a3010;font-weight:700}.sign h1{text-shadow:2px 2px 0 rgba(255,255,255,.4)}
+  /* v233 回到黄昏世界+细节 */
+  ::selection{background:#52a535;color:#fff}
+  main{display:flex;flex-direction:column;align-items:center;gap:18px}
+  a{transition:background .15s ease,transform .15s ease,box-shadow .15s ease}
+  a:active{box-shadow:inset 2px 2px 0 rgba(255,255,255,.35),inset -2px -3px 0 rgba(0,0,0,.4),0 1px 0 rgba(0,0,0,.45)}
+  .sign p{margin-top:8px}
+  nav{margin-top:0}
+  @media(max-width:480px){nav a{width:min(320px,100%);justify-content:center}}
+</style>
 </head>
 <body>
+  <main>
   <div class="cube" aria-hidden="true"></div>
   <div class="sign"><h1>404 · 这个方块不存在</h1>
   <p>你找的页面不在这个世界里。</p></div>
   <nav aria-label="404 导航">
     <a class="main" href="/licraft/">回到 LiCraft 主页</a>
-    <a href="/licraft/resume.html">查看简历</a>
-    <a href="/licraft/assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf?v=232" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载简历 PDF · 342 KB</a>
+    <a href="/licraft/resume.html">在线简历</a>
+    <a href="/licraft/assets/李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf?v=233" download="李嘉豪-湖南涉外经济学院-后端开发-2027届.pdf">下载简历 PDF · 约 340 KB</a>
   </nav>
+  </main>
 </body>
 </html>
