@@ -1652,3 +1652,17 @@ html.no-motion .menu-corner-r,html.still .menu-corner-r{animation:none}
 
 /* v200 萤火融入背景：mega-fx 在 bg-wrap 内、背景图之上 menu-overlay 之下，screen 混合+降透明 */
 #mega-fx{z-index:1!important;opacity:.85;mix-blend-mode:screen}
+
+/* v203 MC生物进UI：按钮/章节标题/卡片角/HUD快捷栏，背景无生物 */
+.ui-mob{display:inline-flex;flex:0 0 auto;width:24px;height:24px;border:2px solid rgba(0,0,0,.55);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),2px 2px 0 rgba(0,0,0,.35);image-rendering:pixelated;vertical-align:-6px}
+.ui-mob svg{width:100%;height:100%;display:block}
+.mc-btn .ui-mob{width:26px;height:26px}
+.mc-btn-main .ui-mob{width:30px;height:30px}
+.ui-mob-title{width:32px;height:32px;margin-right:10px;vertical-align:-7px}
+.ui-mob-slot{width:22px;height:22px}
+.project-card{position:relative}
+.ui-mob-corner{position:absolute;top:10px;right:10px;width:34px;height:34px;z-index:2}
+.mc-btn:hover .ui-mob,.slot:hover .ui-mob{animation:mob-bob .45s ease-in-out infinite alternate}
+@keyframes mob-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@media(max-width:760px){.mc-btn .ui-mob{width:22px;height:22px}.ui-mob-title{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.mc-btn:hover .ui-mob,.slot:hover .ui-mob{animation:none}}
