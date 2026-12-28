@@ -444,7 +444,7 @@ var c=(r.top+r.height/2-vh/2)/vh;var py=Math.max(-10,Math.min(10,-c*14));s.style
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd,{passive:true});new MutationObserver(upd).observe(root,{attributes:true,attributeFilter:['class']});upd()})();
 
-/* v192 动态拉满：海浪/云漂/萤火/粒子/按钮波纹（无鼠标视差），单canvas限帧，可关 */
+/* v195 动态：云漂/萤火/粒子/按钮波纹（无海浪、无鼠标视差），单canvas限帧，可关 */
 ;(function(){var root=document.documentElement;var header=document.querySelector('header')||document.body;
 var cv=document.createElement('canvas');cv.id='mega-fx';cv.setAttribute('aria-hidden','true');header.appendChild(cv);
 var ctx=cv.getContext('2d');var W=0,H=0,mx=0,my=0,tx=0,ty=0,raf=0,last=0,t0=performance.now();
@@ -462,12 +462,6 @@ var dusk=root.classList.contains('dusk')||root.classList.contains('dusk-pending'
 ctx.fillStyle=dusk?'rgba(255,200,175,.13)':'rgba(255,255,255,.22)';
 clouds.forEach(function(c){c.x+=c.v*dt;if(c.x-c.w>W)c.x=-c.w;var x=c.x,y=c.y;
 ctx.fillRect(x,y,c.w,14);ctx.fillRect(x+18,y-12,c.w*.55,12);ctx.fillRect(x+34,y+14,c.w*.4,10);});
-/* 海浪 三层正弦波底边 */
-for(var L=0;L<3;L++){ctx.beginPath();var base=H-26-L*20,amp=7+L*3;
-for(var x=0;x<=W;x+=14){var y=base+Math.sin(x*.012+t*(1.1+L*.35)+L*2)*amp+Math.sin(x*.03-t*1.7)*3;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
-ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();
-ctx.fillStyle=['rgba(64,196,220,.20)','rgba(46,168,221,.16)','rgba(255,255,255,.13)'][L];ctx.fill();
-ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.stroke();}
 /* 萤火虫 黄昏更亮 */
 flies.forEach(function(f){f.p+=dt*f.s;var x=f.x+Math.sin(f.p*1.7)*26,y=f.y+Math.cos(f.p*1.3)*18;
 var a=(dusk?.95:.45)*(.45+.55*Math.abs(Math.sin(f.p*2.2)));
