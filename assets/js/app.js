@@ -24,13 +24,15 @@ function endIntro(){
   if(!motionOn()||!boot){finish();return}
   /* v176 光圈扩散过渡：mask 圆孔自中心扩开露出海滩主页，pointer-events none 不挡首击 */
   const portal=document.createElement("div");portal.className="portal";portal.setAttribute("aria-hidden","true");
-  /* v222 精致下界门+穿越镜头重做：黑曜石框+紫漩涡+方块粒子，镜头穿门 */
-  let dots="",orbit="";for(let n=0;n<36;n++){dots+='<span style="--x:'+(4+((n*37)%92))+'%;--d:'+(-(n%13)*.22).toFixed(2)+'s;--s:'+(3+(n%4)*2)+'px;--w:'+((n%5-2)*14)+'px"></span>'}
-  for(let n=0;n<20;n++){orbit+='<span style="--a:'+(n*18)+'deg;--r:'+(150+(n%4)*46)+'px;--d:'+(-(n%10)*.18).toFixed(2)+'s;--s:'+(3+(n%3)*2)+'px"></span>'}
-  portal.innerHTML='<div class="gate-orbit">'+orbit+'</div><div class="gate"><div class="gate-inner"><div class="gate-tunnel"></div><div class="gate-swirl"></div><div class="gate-rays"></div><div class="gate-core"></div><div class="gate-pixels">'+dots+'</div></div></div><div class="gate-glow"></div><div class="gate-warp"></div><div class="gate-flash"></div>';
+  /* v223 漩涡传送：螺旋臂加速旋转+切向光痕螺旋吸入中心+画面被吸入 */
+  let dots="",streaks="",arcs="";for(let n=0;n<12;n++){arcs+='<span style="--r0:'+(n*67%360)+'deg;--in:'+(n*3.6).toFixed(1)+'%;--bw:'+(26-n*1.4).toFixed(1)+'px;--t:'+(2.6-n*.13).toFixed(2)+'s;animation-direction:'+(n%3===2?"reverse":"normal")+'"></span>'}for(let n=0;n<30;n++){dots+='<span style="--a:'+(n*47%360)+'deg;--r:'+(70+(n%5)*34)+'px;--d:'+(-(n%11)*.16).toFixed(2)+'s;--s:'+(3+(n%4)*2)+'px"></span>'}
+  for(let n=0;n<54;n++){streaks+='<span style="--a:'+(n*37%360)+'deg;--r:'+(120+(n%6)*52)+'px;--d:'+(-(n%14)*.13).toFixed(2)+'s;--t:'+(0.95+(n%5)*.14).toFixed(2)+'s;--len:'+(26+(n%4)*16)+'px"></span>'}
+  let spiralD="";for(let n=0;n<=90;n++){const th=n/90*Math.PI*4.2,r=7+13.2*th;spiralD+=(n?"L":"M")+(200+r*Math.cos(th)).toFixed(1)+" "+(200+r*Math.sin(th)).toFixed(1)}
+  const spiral='<svg class="vortex-spiral" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="vgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#c084fc"/><stop offset="1" stop-color="#6d28d9"/></linearGradient></defs><path d="'+spiralD+'"/><path d="'+spiralD+'" transform="rotate(120 200 200)"/><path d="'+spiralD+'" transform="rotate(240 200 200)"/></svg><svg class="vortex-spiral s2" viewBox="0 0 400 400" aria-hidden="true"><path d="'+spiralD+'" transform="rotate(60 200 200)"/><path d="'+spiralD+'" transform="rotate(180 200 200)"/><path d="'+spiralD+'" transform="rotate(300 200 200)"/></svg>';
+  portal.innerHTML='<div class="vortex"><div class="vortex-halo"></div><div class="vortex-arms a1"></div><div class="vortex-arms a2"></div><div class="vortex-arms a3"></div><div class="vortex-rings"></div>'+spiral+'<div class="vortex-arcs">'+arcs+'</div><div class="vortex-streaks">'+streaks+'</div><div class="gate-pixels">'+dots+'</div><div class="vortex-core"></div></div><div class="gate-warp"></div><div class="gate-flash"></div>';
   document.body.appendChild(portal);
   root.classList.add("boot-leaving","portal-warp");
-  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2600);
+  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2900);
 }
 if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */

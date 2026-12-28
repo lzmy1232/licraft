@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=222") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=223") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1918,3 +1918,113 @@ html.portal-warp .menu-inner{animation:portal-menu3 .95s cubic-bezier(.16,1,.3,1
  .portal .gate-rays{opacity:.45}
 }
 @media (prefers-reduced-motion:reduce){.portal{display:none}}
+
+/* v223 li：传送动画更像漩涡传送——圆形漩涡吸入，弃矩形门推近 */
+.portal{background:radial-gradient(circle at 50% 46%,transparent 0 16%,rgba(24,6,48,.42) 46%,rgba(4,1,14,.93) 82%);animation:portal-bg4 2.9s ease both;perspective:none}
+@keyframes portal-bg4{0%{opacity:0}10%{opacity:1}78%{opacity:1}100%{opacity:0}}
+.portal .vortex{position:absolute;left:50%;top:46%;width:min(80vmin,700px);aspect-ratio:1;z-index:2;pointer-events:none;will-change:transform,opacity;animation:vortex-approach 2.9s cubic-bezier(.5,.02,.3,1) both}
+@keyframes vortex-approach{
+ 0%{transform:translate(-50%,-50%) scale(.16) rotate(-24deg);opacity:0}
+ 16%{transform:translate(-50%,-50%) scale(.58) rotate(-6deg);opacity:1}
+ 40%{transform:translate(-50%,-50%) scale(.84) rotate(7deg);opacity:1}
+ 60%{transform:translate(-50%,-50%) scale(1.1) rotate(20deg);opacity:1}
+ 78%{transform:translate(-50%,-50%) scale(2.1) rotate(46deg);opacity:1}
+ 100%{transform:translate(-50%,-50%) scale(5.4) rotate(96deg);opacity:0}}
+.portal .vortex-halo{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(216,180,254,.5) 0,rgba(124,58,237,.34) 42%,transparent 68%);filter:blur(6px);animation:vortex-halo-pulse 1.1s ease-in-out infinite alternate}
+@keyframes vortex-halo-pulse{from{opacity:.65;transform:scale(.97)}to{opacity:1;transform:scale(1.04)}}
+.portal .vortex-arms{position:absolute;border-radius:50%;mix-blend-mode:screen;will-change:transform}
+.portal .vortex-arms.a1{inset:0;opacity:.92;filter:blur(1px) drop-shadow(0 0 26px rgba(168,85,247,.85));
+ background:conic-gradient(from 0deg,transparent 0deg,rgba(233,213,255,.95) 26deg,rgba(168,85,247,.75) 58deg,transparent 96deg,transparent 128deg,rgba(192,132,252,.9) 158deg,rgba(109,40,217,.7) 196deg,transparent 236deg,transparent 262deg,rgba(245,208,254,.85) 292deg,rgba(147,51,234,.65) 326deg,transparent 360deg);
+ -webkit-mask:radial-gradient(circle,transparent 0 7%,#000 17%,#000 70%,transparent 79%);mask:radial-gradient(circle,transparent 0 7%,#000 17%,#000 70%,transparent 79%);
+ animation:vortex-spin-a 2.9s cubic-bezier(.42,0,.88,.5) both}
+@keyframes vortex-spin-a{from{transform:rotate(0)}to{transform:rotate(900deg)}}
+.portal .vortex-arms.a2{inset:13%;opacity:.85;filter:blur(1px);
+ background:conic-gradient(from 40deg,transparent 0deg,rgba(255,255,255,.9) 34deg,rgba(124,58,237,.8) 78deg,transparent 128deg,transparent 178deg,rgba(216,180,254,.9) 214deg,rgba(76,29,149,.75) 262deg,transparent 316deg,transparent 360deg);
+ -webkit-mask:radial-gradient(circle,transparent 0 10%,#000 24%,#000 74%,transparent 84%);mask:radial-gradient(circle,transparent 0 10%,#000 24%,#000 74%,transparent 84%);
+ animation:vortex-spin-b 2.9s cubic-bezier(.42,0,.88,.5) both}
+@keyframes vortex-spin-b{from{transform:rotate(0)}to{transform:rotate(-760deg)}}
+.portal .vortex-arms.a3{inset:27%;opacity:.95;
+ background:conic-gradient(from 90deg,transparent 0deg,rgba(255,255,255,1) 42deg,rgba(192,132,252,.9) 92deg,transparent 152deg,transparent 196deg,rgba(233,213,255,.95) 240deg,rgba(109,40,217,.85) 298deg,transparent 360deg);
+ -webkit-mask:radial-gradient(circle,transparent 0 13%,#000 30%,#000 76%,transparent 88%);mask:radial-gradient(circle,transparent 0 13%,#000 30%,#000 76%,transparent 88%);
+ animation:vortex-spin-c 2.9s cubic-bezier(.38,0,.9,.52) both}
+@keyframes vortex-spin-c{from{transform:rotate(0)}to{transform:rotate(1320deg)}}
+.portal .vortex-rings{position:absolute;inset:2%;border-radius:50%;mix-blend-mode:screen;opacity:.75;
+ background:repeating-radial-gradient(circle,transparent 0 30px,rgba(233,213,255,.5) 32px 35px,transparent 37px 62px,rgba(147,51,234,.45) 64px 67px,transparent 69px 94px);
+ -webkit-mask:radial-gradient(circle,transparent 0 9%,#000 20%,#000 72%,transparent 80%);mask:radial-gradient(circle,transparent 0 9%,#000 20%,#000 72%,transparent 80%);
+ animation:vortex-rings-in .85s linear infinite;will-change:transform,opacity}
+@keyframes vortex-rings-in{from{transform:scale(1.16) rotate(0);opacity:.35}to{transform:scale(.84) rotate(26deg);opacity:.85}}
+.portal .vortex-core{position:absolute;left:50%;top:50%;width:23%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:4;
+ background:radial-gradient(circle,#05010f 0 34%,#2e1065 52%,rgba(168,85,247,.95) 72%,rgba(255,255,255,.95) 84%,transparent 96%);
+ box-shadow:0 0 34px rgba(168,85,247,.95),0 0 90px rgba(124,58,237,.7),inset 0 0 26px #000;
+ animation:vortex-core4 2.9s ease both}
+@keyframes vortex-core4{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}18%{opacity:1}52%{transform:translate(-50%,-50%) scale(1)}76%{transform:translate(-50%,-50%) scale(1.9);opacity:1}92%{transform:translate(-50%,-50%) scale(3.4);opacity:.95}100%{transform:translate(-50%,-50%) scale(5);opacity:0}}
+.portal .vortex-streaks{position:absolute;inset:0;z-index:3}
+.portal .vortex-streaks span{position:absolute;left:50%;top:50%;width:var(--len);height:3px;border-radius:3px;transform-origin:0 50%;opacity:0;
+ background:linear-gradient(90deg,transparent,rgba(192,132,252,.9) 45%,#fff);box-shadow:0 0 9px rgba(216,180,254,.95);
+ animation:vortex-suck var(--t) cubic-bezier(.55,.02,.9,.55) infinite;animation-delay:var(--d);will-change:transform,opacity}
+.portal .vortex-streaks span:nth-child(3n){background:linear-gradient(90deg,transparent,rgba(125,211,252,.85) 45%,#fff)}
+@keyframes vortex-suck{
+ 0%{transform:rotate(var(--a)) translateX(var(--r)) rotate(76deg) scaleX(.35);opacity:0}
+ 18%{opacity:1}
+ 72%{opacity:.95}
+ 100%{transform:rotate(calc(var(--a) + 305deg)) translateX(14px) rotate(76deg) scaleX(1.7);opacity:0}}
+.portal .vortex .gate-pixels{position:absolute;inset:0;z-index:3}
+.portal .vortex .gate-pixels span{position:absolute;left:50%;top:50%;bottom:auto;width:var(--s);height:var(--s);background:#e9d5ff;box-shadow:0 0 10px rgba(233,213,255,1),0 0 20px rgba(168,85,247,.9);opacity:0;
+ animation:vortex-pixel-suck 1.25s cubic-bezier(.55,.02,.9,.55) infinite;animation-delay:var(--d)}
+.portal .vortex .gate-pixels span:nth-child(3n){background:#c084fc}
+@keyframes vortex-pixel-suck{
+ 0%{transform:rotate(var(--a)) translateX(var(--r)) rotate(0);opacity:0}
+ 20%{opacity:1}
+ 100%{transform:rotate(calc(var(--a) + 270deg)) translateX(8px) rotate(220deg) scale(.4);opacity:0}}
+.portal .gate-warp{z-index:2;background:repeating-radial-gradient(circle at 50% 46%,transparent 0 62px,rgba(192,132,252,.22) 64px 68px,transparent 70px 132px);animation:vortex-warp 2.9s ease both}
+@keyframes vortex-warp{0%,34%{opacity:0;transform:scale(1.55) rotate(0)}62%{opacity:1}86%{opacity:.7;transform:scale(.72) rotate(38deg)}100%{opacity:0;transform:scale(.5) rotate(52deg)}}
+.portal .gate-flash{z-index:6;animation:vortex-flash 2.9s ease both}
+@keyframes vortex-flash{0%,72%{opacity:0}86%{opacity:.98}100%{opacity:0}}
+html.portal-warp .boot-box{animation:boot-suck .75s cubic-bezier(.55,0,.9,.5) both!important}
+@keyframes boot-suck{from{opacity:1;transform:scale(1) rotate(0);filter:blur(0)}to{opacity:0;transform:scale(.14) rotate(-26deg) translateY(-6vh);filter:blur(7px)}}
+html.portal-warp .bg-wrap{animation:vortex-bg 2.9s cubic-bezier(.3,.02,.3,1) both!important}
+@keyframes vortex-bg{
+ 0%{transform:scale(1.3) rotate(2.6deg);filter:brightness(.52) saturate(1.55) hue-rotate(-16deg) blur(8px)}
+ 42%{transform:scale(1.14) rotate(1.1deg);filter:brightness(.82) saturate(1.3) hue-rotate(-7deg) blur(3px)}
+ 74%{transform:scale(1.035) rotate(-.5deg);filter:brightness(1.14) saturate(1.14)}
+ 100%{transform:scale(1) rotate(0);filter:none}}
+html.portal-warp .menu-inner{animation:vortex-menu 1s cubic-bezier(.16,1,.3,1) 1.95s both}
+@keyframes vortex-menu{0%{opacity:0;transform:scale(.8) rotate(-2.6deg) translateY(30px);filter:blur(10px) brightness(1.55)}58%{opacity:1;filter:blur(0) brightness(1.08)}100%{opacity:1;transform:none;filter:none}}
+@media (max-width:760px){
+ .portal .vortex{width:min(94vw,520px)}
+ .portal .vortex-streaks span:nth-child(n+29){display:none}
+ .portal .vortex .gate-pixels span:nth-child(n+16){display:none}
+ .portal .vortex-arms.a1{filter:none}
+}
+@media (prefers-reduced-motion:reduce){.portal{display:none}}
+
+/* v223 自看修正：压实心光盘感，弧形旋臂成漩涡 */
+.portal .vortex-halo{opacity:.55}
+.portal .vortex-arms.a1{opacity:.38}
+.portal .vortex-arms.a2{opacity:.42}
+.portal .vortex-arms.a3{opacity:.5}
+.portal .vortex-rings{opacity:.28}
+.portal .vortex-core{width:17%}
+.portal .vortex-arcs{position:absolute;inset:0;z-index:3;pointer-events:none}
+.portal .vortex-arcs span{position:absolute;inset:var(--in);border-radius:50%;border:var(--bw) solid transparent;
+ border-top-color:rgba(233,213,255,.92);border-right-color:rgba(147,51,234,.72);
+ filter:blur(1.5px) drop-shadow(0 0 12px rgba(168,85,247,.8));
+ animation:vortex-arc-spin var(--t) cubic-bezier(.42,0,.88,.55) infinite;will-change:transform}
+.portal .vortex-arcs span:nth-child(3n){border-top-color:rgba(125,211,252,.75);border-right-color:rgba(124,58,237,.8)}
+.portal .vortex-arcs span:nth-child(4n){border-top-color:rgba(255,255,255,.95)}
+@keyframes vortex-arc-spin{from{transform:rotate(var(--r0)) scale(1.06)}to{transform:rotate(calc(var(--r0) + 360deg)) scale(.94)}}
+.portal .vortex-streaks span{height:4px}
+@media (max-width:760px){.portal .vortex-arcs span{filter:none}}
+
+/* v223 自看修正2：真螺旋旋臂，弧环退为淡衬 */
+.portal .vortex-arcs{opacity:.16}
+.portal .vortex-arcs span{filter:blur(4px)}
+.portal .vortex-arms.a1{opacity:.5}
+.portal .vortex-arms.a2{opacity:.45}
+.portal .vortex-spiral{position:absolute;inset:-4%;width:108%;height:108%;z-index:3;overflow:visible;mix-blend-mode:screen;will-change:transform;animation:vortex-spiral-spin 2.9s cubic-bezier(.42,0,.88,.55) both}
+.portal .vortex-spiral path{fill:none;stroke:url(#vgrad);stroke-width:17;stroke-linecap:round;opacity:.82;filter:drop-shadow(0 0 10px rgba(168,85,247,.85))}
+.portal .vortex-spiral.s2{inset:7%;width:86%;height:86%;opacity:.75;animation:vortex-spiral-spin2 2.9s cubic-bezier(.42,0,.88,.55) both}
+.portal .vortex-spiral.s2 path{stroke:#e9d5ff;stroke-width:10;opacity:.65}
+@keyframes vortex-spiral-spin{from{transform:rotate(0) scale(1.08)}to{transform:rotate(820deg) scale(.82)}}
+@keyframes vortex-spiral-spin2{from{transform:rotate(0) scale(1.05)}to{transform:rotate(-980deg) scale(.78)}}
+@media (max-width:760px){.portal .vortex-spiral path{filter:none}}
