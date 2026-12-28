@@ -265,7 +265,7 @@ const bgPar=$("#bg-parallax"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv?
 const fxCv=$("#fx-canvas"),fxCtx=fxCv?fxCv.getContext("2d"):null;
 let fxW=0,fxH=0,particles=[];
 /* v199 萤火加量 3→8：只放左右两侧+底部，中间名字区（x .27-.73 / y .15-.65）禁入 */
-const flies=Array.from({length:8},(_,i)=>{
+const flies=Array.from({length:0} /* v200 萤火并入背景层 mega-fx */,(_,i)=>{
   const zone=i%3;let x,y;
   if(zone===0){x=.03+((i*37)%10)/10*.20;y=.30+((i*43)%10)/10*.55}       /* 左侧 */
   else if(zone===1){x=.77+((i*41)%10)/10*.20;y=.30+((i*47)%10)/10*.55}  /* 右侧 */
@@ -454,14 +454,14 @@ var c=(r.top+r.height/2-vh/2)/vh;var py=Math.max(-10,Math.min(10,-c*14));s.style
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd,{passive:true});new MutationObserver(upd).observe(root,{attributes:true,attributeFilter:['class']});upd()})();
 
-/* v199 动态（萤火加量8+18=26，只放两边+下面，中间名字区禁入；无粒子点点/海浪/鼠标视差）：云漂/萤火/按钮波纹，单canvas限帧，可关 */
+/* v200 动态（萤火26只全在背景层 bg-wrap 内、柔光晕染融入背景，只放两边+下面，中间名字区禁入；无粒子点点/海浪/鼠标视差）：云漂/萤火/按钮波纹，单canvas限帧，可关 */
 ;(function(){var root=document.documentElement;var header=document.querySelector('header')||document.body;
-var cv=document.createElement('canvas');cv.id='mega-fx';cv.setAttribute('aria-hidden','true');header.appendChild(cv);
+var cv=document.createElement('canvas');cv.id='mega-fx';cv.setAttribute('aria-hidden','true');(document.querySelector('.bg-wrap')||header).appendChild(cv); /* v200 萤火在背景层 */
 var ctx=cv.getContext('2d');var W=0,H=0,mx=0,my=0,tx=0,ty=0,raf=0,last=0,t0=performance.now();
 var flies=[],clouds=[];
 function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
 function resize(){var r=header.getBoundingClientRect();W=cv.width=Math.min(1600,Math.round(r.width));H=cv.height=Math.round(r.height);
-flies=[];for(var i=0;i<18;i++){var zone=i%3,fx0,fy0;
+flies=[];for(var i=0;i<26;i++){var zone=i%3,fx0,fy0;
 if(zone===0){fx0=W*(.02+Math.random()*.21);fy0=H*(.28+Math.random()*.58)}        /* 左侧 */
 else if(zone===1){fx0=W*(.77+Math.random()*.21);fy0=H*(.28+Math.random()*.58)}   /* 右侧 */
 else{fx0=W*(.05+Math.random()*.90);fy0=H*(.72+Math.random()*.24)}                /* 底部 */
@@ -479,8 +479,10 @@ ctx.fillRect(x,y,c.w,14);ctx.fillRect(x+18,y-12,c.w*.55,12);ctx.fillRect(x+34,y+
 flies.forEach(function(f){f.p+=dt*f.s;var x=f.x+Math.sin(f.p*1.7)*26,y=f.y+Math.cos(f.p*1.3)*18;
 /* v199 中间名字区禁入：x 27%-73% 且 y 15%-65% 内不画，漂移也不进名字 */
 if(x>W*.27&&x<W*.73&&y>H*.15&&y<H*.65)return;
-var a=(dusk?.95:.45)*(.45+.55*Math.abs(Math.sin(f.p*2.2)));
-ctx.beginPath();ctx.arc(x,y,2.4,0,6.29);ctx.fillStyle='rgba(255,235,150,'+a+')';ctx.shadowColor='rgba(255,220,100,.9)';ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;});
+var a=(dusk?.62:.3)*(.4+.6*Math.abs(Math.sin(f.p*2.2)));
+var g=ctx.createRadialGradient(x,y,0,x,y,9);g.addColorStop(0,'rgba(255,242,190,'+a+')');g.addColorStop(.35,'rgba(255,224,150,'+(a*.32)+')');g.addColorStop(1,'rgba(255,224,150,0)');
+ctx.beginPath();ctx.arc(x,y,9,0,6.29);ctx.fillStyle=g;ctx.fill();
+ctx.beginPath();ctx.arc(x,y,1.2,0,6.29);ctx.fillStyle='rgba(255,246,210,'+(a*.85)+')';ctx.fill();});
 }
 addEventListener('resize',resize,{passive:true});resize();raf=requestAnimationFrame(draw);
 /* 按钮波纹 */
