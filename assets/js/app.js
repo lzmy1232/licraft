@@ -24,15 +24,10 @@ function endIntro(){
   if(!motionOn()||!boot){finish();return}
   /* v176 光圈扩散过渡：mask 圆孔自中心扩开露出海滩主页，pointer-events none 不挡首击 */
   const portal=document.createElement("div");portal.className="portal";portal.setAttribute("aria-hidden","true");
-  /* v223 漩涡传送：螺旋臂加速旋转+切向光痕螺旋吸入中心+画面被吸入 */
-  let dots="",streaks="",arcs="";for(let n=0;n<0;n++){arcs+='<span style="--r0:'+(n*67%360)+'deg;--in:'+(n*3.6).toFixed(1)+'%;--bw:'+(26-n*1.4).toFixed(1)+'px;--t:'+(2.6-n*.13).toFixed(2)+'s;animation-direction:'+(n%3===2?"reverse":"normal")+'"></span>'}for(let n=0;n<12;n++){dots+='<span style="--a:'+(n*47%360)+'deg;--r:'+(70+(n%5)*34)+'px;--d:'+(-(n%11)*.16).toFixed(2)+'s;--s:'+(3+(n%4)*2)+'px"></span>'}
-  for(let n=0;n<18;n++){streaks+='<span style="--a:'+(n*37%360)+'deg;--r:'+(120+(n%6)*52)+'px;--d:'+(-(n%14)*.13).toFixed(2)+'s;--t:'+(0.95+(n%5)*.14).toFixed(2)+'s;--len:'+(26+(n%4)*16)+'px"></span>'}
-  let spiralD="";for(let n=0;n<=90;n++){const th=n/90*Math.PI*4.2,r=7+13.2*th;spiralD+=(n?"L":"M")+(200+r*Math.cos(th)).toFixed(1)+" "+(200+r*Math.sin(th)).toFixed(1)}
-  const spiral='<svg class="vortex-spiral" viewBox="0 0 400 400" aria-hidden="true"><defs><linearGradient id="vgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#7df0ff"/><stop offset="1" stop-color="#40beff"/></linearGradient></defs><path d="'+spiralD+'"/><path d="'+spiralD+'" transform="rotate(120 200 200)"/><path d="'+spiralD+'" transform="rotate(240 200 200)"/></svg>';
-  portal.innerHTML='<div class="vortex"><div class="vortex-halo"></div><div class="vortex-arms a1"></div>'+spiral+'<div class="vortex-streaks">'+streaks+'</div><div class="gate-pixels">'+dots+'</div><div class="vortex-core"></div></div><div class="gate-flash"></div>';
+  portal.innerHTML="<i></i><i></i><i></i><b></b>";
   document.body.appendChild(portal);
   root.classList.add("boot-leaving","portal-warp");
-  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2900);
+  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2700);
 }
 if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
