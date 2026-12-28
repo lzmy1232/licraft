@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=220") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=221") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1754,3 +1754,86 @@ html.hero-off:not(.no-motion):not(.still) .logo-wrap{animation-play-state:paused
 
 /* v220 li：项目大卡片不晃 */
 .project-card:hover,.project-card.tilting{transform:none!important}
+
+/* v221 li：传送门重做——MC黑曜石下界门，紫漩涡+方块粒子，镜头穿门，丝滑 */
+.portal{background:radial-gradient(ellipse 70% 60% at 50% 46%,transparent 0 34%,rgba(18,6,38,.45) 68%,rgba(6,2,18,.88) 100%);animation:portal-bg2 2.45s ease both}
+.portal>i,.portal>b{display:none}
+@keyframes portal-bg2{0%{opacity:0}14%{opacity:1}72%{opacity:1}100%{opacity:0}}
+.portal .gate{position:relative;width:min(44vmin,360px);height:min(70vmin,560px);z-index:2;
+  background:
+    linear-gradient(135deg,rgba(124,92,255,.35),transparent 42%),
+    repeating-linear-gradient(0deg,transparent 0 34px,rgba(0,0,0,.55) 34px 37px),
+    repeating-linear-gradient(90deg,transparent 0 34px,rgba(0,0,0,.45) 34px 37px),
+    linear-gradient(160deg,#2b1b4d,#150c2b 55%,#0d0720);
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+  box-shadow:0 0 70px rgba(139,92,246,.65),0 0 160px rgba(124,58,237,.4);
+  animation:gate-through 2.45s cubic-bezier(.45,0,.25,1) both;will-change:transform,opacity}
+@keyframes gate-through{
+  0%{transform:scale(.8) translateY(26px);opacity:0}
+  16%{transform:scale(1) translateY(0);opacity:1}
+  42%{transform:scale(1.035) translateY(-4px);opacity:1}
+  58%{transform:scale(1.16);opacity:1}
+  80%{transform:scale(3.1);opacity:1}
+  100%{transform:scale(6.5);opacity:0}}
+.portal .gate-inner{position:absolute;inset:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#c084fc 0,#7c3aed 38%,#4c1d95 68%,#2e1065 100%);
+  box-shadow:inset 0 0 0 4px rgba(10,4,28,.85),inset 0 0 46px rgba(216,180,254,.75);
+  animation:gate-inner-fade 2.45s ease both}
+@keyframes gate-inner-fade{0%,66%{opacity:1}88%,100%{opacity:0}}
+.portal .gate-swirl{position:absolute;inset:-55%;
+  background:conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.0) 0deg,rgba(233,213,255,.55) 38deg,transparent 92deg,rgba(168,85,247,.65) 150deg,transparent 205deg,rgba(216,180,254,.5) 262deg,transparent 318deg,rgba(255,255,255,.0) 360deg);
+  animation:gate-swirl-spin 5.2s linear infinite;will-change:transform}
+.portal .gate-swirl::after{content:"";position:absolute;inset:12%;
+  background:conic-gradient(from 180deg at 50% 50%,transparent 0deg,rgba(76,29,149,.7) 60deg,transparent 130deg,rgba(192,132,252,.55) 200deg,transparent 270deg,rgba(59,7,100,.65) 330deg,transparent 360deg);
+  animation:gate-swirl-spin 3.4s linear infinite reverse}
+@keyframes gate-swirl-spin{to{transform:rotate(360deg)}}
+.portal .gate-inner::before{content:"";position:absolute;inset:0;z-index:2;
+  background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(46,16,101,.35) 22px 24px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(46,16,101,.3) 22px 24px)}
+.portal .gate-pixels{position:absolute;inset:0;z-index:3}
+.portal .gate-pixels span{position:absolute;left:var(--x);bottom:-4%;width:var(--s);height:var(--s);
+  background:#e9d5ff;box-shadow:0 0 8px rgba(216,180,254,.95);opacity:0;
+  animation:gate-rise 1.7s linear infinite;animation-delay:var(--d)}
+.portal .gate-pixels span:nth-child(3n){background:#a855f7}
+.portal .gate-pixels span:nth-child(4n){background:#f5d0fe}
+@keyframes gate-rise{0%{transform:translateY(0);opacity:0}14%{opacity:.95}82%{opacity:.8}100%{transform:translateY(-560px) translateX(10px);opacity:0}}
+.portal .gate-glow{position:absolute;left:50%;top:calc(50% + min(36vmin,290px));width:min(56vmin,460px);height:56px;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse,rgba(168,85,247,.75),transparent 68%);z-index:1;
+  animation:gate-glow-anim 2.45s ease both}
+@keyframes gate-glow-anim{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1}58%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}82%,100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
+.portal .gate-flash{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 46%,rgba(255,255,255,.98) 0,rgba(233,213,255,.85) 34%,rgba(168,85,247,.35) 62%,transparent 82%);
+  animation:gate-flash-anim 2.45s ease both}
+@keyframes gate-flash-anim{0%,64%{opacity:0}80%{opacity:.92}100%{opacity:0}}
+html.portal-warp .bg-wrap{animation:portal-warp2 2.45s cubic-bezier(.22,1,.36,1) both!important}
+@keyframes portal-warp2{0%{transform:scale(1.14);filter:brightness(.72) saturate(1.25)}55%{transform:scale(1.05);filter:brightness(.92) saturate(1.12)}100%{transform:scale(1);filter:none}}
+html.portal-warp .menu-inner{animation:portal-menu2 .8s cubic-bezier(.22,1,.36,1) 1.62s both}
+@keyframes portal-menu2{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+  .portal .gate{width:min(58vw,300px);height:min(62vh,480px)}
+  .portal .gate-inner{inset:20px}
+  .portal .gate-pixels span:nth-child(n+13){display:none}
+}
+@media (prefers-reduced-motion:reduce){.portal{display:none}}
+
+/* v221b 门框加厚+漩涡柔化（自看截图修正） */
+.portal .gate{width:min(40vmin,340px);height:min(68vmin,540px);
+  background:
+    radial-gradient(circle at 18% 22%,rgba(168,85,247,.5) 0 3px,transparent 4px),
+    radial-gradient(circle at 82% 68%,rgba(168,85,247,.45) 0 3px,transparent 4px),
+    radial-gradient(circle at 70% 12%,rgba(216,180,254,.4) 0 2px,transparent 3px),
+    linear-gradient(135deg,rgba(167,139,250,.4),transparent 40%),
+    repeating-linear-gradient(0deg,transparent 0 42px,rgba(0,0,0,.7) 42px 46px),
+    repeating-linear-gradient(90deg,transparent 0 42px,rgba(0,0,0,.6) 42px 46px),
+    linear-gradient(160deg,#34205e,#170d33 55%,#0d0720)}
+.portal .gate-inner{inset:44px;background:radial-gradient(ellipse at 50% 40%,#d8b4fe 0,#a855f7 34%,#6d28d9 66%,#3b0764 100%)}
+.portal .gate-swirl{inset:-70%;opacity:.75;
+  -webkit-mask:radial-gradient(circle,transparent 6%,#000 42%,#000 72%,transparent 96%);
+  mask:radial-gradient(circle,transparent 6%,#000 42%,#000 72%,transparent 96%)}
+.portal .gate-inner::before{background:repeating-linear-gradient(0deg,transparent 0 34px,rgba(59,7,100,.28) 34px 36px),repeating-linear-gradient(90deg,transparent 0 34px,rgba(59,7,100,.24) 34px 36px)}
+@keyframes gate-through{
+  0%{transform:scale(.78) translateY(30px);opacity:0}
+  15%{transform:scale(1) translateY(0);opacity:1}
+  38%{transform:scale(1.03) translateY(-4px);opacity:1}
+  54%{transform:scale(1.28);opacity:1}
+  78%{transform:scale(3.4);opacity:1}
+  100%{transform:scale(7);opacity:0}}
+@media (max-width:760px){.portal .gate{width:min(62vw,300px);height:min(60vh,470px)}.portal .gate-inner{inset:34px}}
