@@ -264,7 +264,7 @@ hud.addEventListener("keydown",e=>{
 const bgPar=$("#bg-parallax"),inner=$("#menu-inner"),cv=$("#sea-canvas"),ctx=cv?cv.getContext("2d"):null;
 const fxCv=$("#fx-canvas"),fxCtx=fxCv?fxCv.getContext("2d"):null;
 let fxW=0,fxH=0,particles=[];
-const flies=Array.from({length:7},(_,i)=>({x:(i*.61803)%1,y:.55+((i*43)%10)/10*.4,
+const flies=Array.from({length:3},(_,i)=>({x:(i*.61803)%1,y:.55+((i*43)%10)/10*.4,
   ph:i*2.399,sp:.5+((i*31)%10)/10*.7}));
 function resizeFx(){
   if(fxCv){const w=Math.max(160,Math.round(fxCv.clientWidth/3)),h=Math.max(90,Math.round(fxCv.clientHeight/3));
@@ -444,14 +444,14 @@ var c=(r.top+r.height/2-vh/2)/vh;var py=Math.max(-10,Math.min(10,-c*14));s.style
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd,{passive:true});new MutationObserver(upd).observe(root,{attributes:true,attributeFilter:['class']});upd()})();
 
-/* v196 动态（萤火减量）：云漂/萤火/粒子/按钮波纹（无海浪、无鼠标视差），单canvas限帧，可关 */
+/* v197 动态（萤火再减量 23→10）：云漂/萤火/粒子/按钮波纹（无海浪、无鼠标视差），单canvas限帧，可关 */
 ;(function(){var root=document.documentElement;var header=document.querySelector('header')||document.body;
 var cv=document.createElement('canvas');cv.id='mega-fx';cv.setAttribute('aria-hidden','true');header.appendChild(cv);
 var ctx=cv.getContext('2d');var W=0,H=0,mx=0,my=0,tx=0,ty=0,raf=0,last=0,t0=performance.now();
 var flies=[],sparks=[],clouds=[];
 function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
 function resize(){var r=header.getBoundingClientRect();W=cv.width=Math.min(1600,Math.round(r.width));H=cv.height=Math.round(r.height);
-flies=[];for(var i=0;i<16;i++)flies.push({x:Math.random()*W,y:H*.35+Math.random()*H*.6,p:Math.random()*6.28,s:.4+Math.random()});
+flies=[];for(var i=0;i<7;i++)flies.push({x:Math.random()*W,y:H*.35+Math.random()*H*.6,p:Math.random()*6.28,s:.4+Math.random()});
 sparks=[];for(var j=0;j<55;j++)sparks.push({x:Math.random()*W,y:Math.random()*H,p:Math.random()*6.28,r:1+Math.random()*2});
 clouds=[];for(var k=0;k<6;k++)clouds.push({x:Math.random()*W,y:20+Math.random()*H*.22,w:90+Math.random()*150,v:4+Math.random()*7});}
 function draw(now){raf=requestAnimationFrame(draw);if(now-last<33)return;var dt=Math.min(.05,(now-last)/1000||.033);last=now;
