@@ -24,12 +24,13 @@ function endIntro(){
   if(!motionOn()||!boot){finish();return}
   /* v176 光圈扩散过渡：mask 圆孔自中心扩开露出海滩主页，pointer-events none 不挡首击 */
   const portal=document.createElement("div");portal.className="portal";portal.setAttribute("aria-hidden","true");
-  /* v221 MC下界门：黑曜石框+紫漩涡+方块粒子，镜头穿门 */
-  let dots="";for(let n=0;n<22;n++){dots+='<span style="--x:'+(6+((n*37)%88))+'%;--d:'+(-(n%11)*.28).toFixed(2)+'s;--s:'+(4+(n%4)*2)+'px"></span>'}
-  portal.innerHTML='<div class="gate"><div class="gate-inner"><div class="gate-swirl"></div><div class="gate-pixels">'+dots+'</div></div></div><div class="gate-glow"></div><div class="gate-flash"></div>';
+  /* v222 精致下界门+穿越镜头重做：黑曜石框+紫漩涡+方块粒子，镜头穿门 */
+  let dots="",orbit="";for(let n=0;n<36;n++){dots+='<span style="--x:'+(4+((n*37)%92))+'%;--d:'+(-(n%13)*.22).toFixed(2)+'s;--s:'+(3+(n%4)*2)+'px;--w:'+((n%5-2)*14)+'px"></span>'}
+  for(let n=0;n<20;n++){orbit+='<span style="--a:'+(n*18)+'deg;--r:'+(150+(n%4)*46)+'px;--d:'+(-(n%10)*.18).toFixed(2)+'s;--s:'+(3+(n%3)*2)+'px"></span>'}
+  portal.innerHTML='<div class="gate-orbit">'+orbit+'</div><div class="gate"><div class="gate-inner"><div class="gate-tunnel"></div><div class="gate-swirl"></div><div class="gate-rays"></div><div class="gate-core"></div><div class="gate-pixels">'+dots+'</div></div></div><div class="gate-glow"></div><div class="gate-warp"></div><div class="gate-flash"></div>';
   document.body.appendChild(portal);
   root.classList.add("boot-leaving","portal-warp");
-  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2450);
+  setTimeout(()=>{finish();root.classList.remove("portal-warp");portal.remove()},2600);
 }
 if(root.classList.contains("intro")){
   /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
