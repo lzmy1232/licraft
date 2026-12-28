@@ -444,15 +444,14 @@ var c=(r.top+r.height/2-vh/2)/vh;var py=Math.max(-10,Math.min(10,-c*14));s.style
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd,{passive:true});new MutationObserver(upd).observe(root,{attributes:true,attributeFilter:['class']});upd()})();
 
-/* v197 动态（萤火再减量 23→10）：云漂/萤火/粒子/按钮波纹（无海浪、无鼠标视差），单canvas限帧，可关 */
+/* v198 动态（粒子点点全去，只留萤火3+7=10）：云漂/萤火/按钮波纹（无海浪、无鼠标视差），单canvas限帧，可关 */
 ;(function(){var root=document.documentElement;var header=document.querySelector('header')||document.body;
 var cv=document.createElement('canvas');cv.id='mega-fx';cv.setAttribute('aria-hidden','true');header.appendChild(cv);
 var ctx=cv.getContext('2d');var W=0,H=0,mx=0,my=0,tx=0,ty=0,raf=0,last=0,t0=performance.now();
-var flies=[],sparks=[],clouds=[];
+var flies=[],clouds=[];
 function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
 function resize(){var r=header.getBoundingClientRect();W=cv.width=Math.min(1600,Math.round(r.width));H=cv.height=Math.round(r.height);
 flies=[];for(var i=0;i<7;i++)flies.push({x:Math.random()*W,y:H*.35+Math.random()*H*.6,p:Math.random()*6.28,s:.4+Math.random()});
-sparks=[];for(var j=0;j<55;j++)sparks.push({x:Math.random()*W,y:Math.random()*H,p:Math.random()*6.28,r:1+Math.random()*2});
 clouds=[];for(var k=0;k<6;k++)clouds.push({x:Math.random()*W,y:20+Math.random()*H*.22,w:90+Math.random()*150,v:4+Math.random()*7});}
 function draw(now){raf=requestAnimationFrame(draw);if(now-last<33)return;var dt=Math.min(.05,(now-last)/1000||.033);last=now;
 if(off()||document.hidden||scrollY>H*1.2){ctx.clearRect(0,0,W,H);return}
@@ -466,10 +465,7 @@ ctx.fillRect(x,y,c.w,14);ctx.fillRect(x+18,y-12,c.w*.55,12);ctx.fillRect(x+34,y+
 flies.forEach(function(f){f.p+=dt*f.s;var x=f.x+Math.sin(f.p*1.7)*26,y=f.y+Math.cos(f.p*1.3)*18;
 var a=(dusk?.95:.45)*(.45+.55*Math.abs(Math.sin(f.p*2.2)));
 ctx.beginPath();ctx.arc(x,y,2.4,0,6.29);ctx.fillStyle='rgba(255,235,150,'+a+')';ctx.shadowColor='rgba(255,220,100,.9)';ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;});
-/* 粒子 上浮光点 */
-sparks.forEach(function(s){s.y-=dt*14;s.p+=dt;if(s.y<-4){s.y=H+4;s.x=Math.random()*W}
-ctx.beginPath();ctx.arc(s.x+Math.sin(s.p)*10,s.y,s.r,0,6.29);
-ctx.fillStyle='rgba(190,240,255,'+(.25+.35*Math.abs(Math.sin(s.p*2)))+')';ctx.fill();});}
+}
 addEventListener('resize',resize,{passive:true});resize();raf=requestAnimationFrame(draw);
 /* 按钮波纹 */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.mc-btn');if(!b||off())return;
