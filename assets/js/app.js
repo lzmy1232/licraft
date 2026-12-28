@@ -106,7 +106,8 @@ function cancelDuskLoad(){
 }
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 function syncThemeColor(on){if(themeMeta)themeMeta.setAttribute("content",on?"#2b1a33":"#07222e")} /* theme-color 随黄昏切换 */
-async function setDusk(on,persist){
+function sayLive(t){var lv=document.getElementById("live-status");if(lv){lv.textContent="";setTimeout(function(){lv.textContent=t},30)}}
+async function setDusk(on,persist,announce){ /* v234 播报由状态机直写，不再轮询猜标签 */
   const gen=++duskGen; /* 代次：旧 await 不得回滚新一轮加载（黄昏竞态） */
   if(duskState==="loading"){
     /* 加载中再点 = 取消 */
@@ -135,7 +136,7 @@ async function setDusk(on,persist){
       btnDusk.setAttribute("aria-pressed","false");
       btnDusk.setAttribute("aria-label","黄昏背景加载失败，点击重试");
       btnDusk.title="黄昏背景加载失败，点击重试";
-      labelDusk.textContent="重试";syncThemeColor(false);
+      labelDusk.textContent="重试";syncThemeColor(false);if(announce)sayLive("黄昏背景加载失败，可点击重试");
       return;
     }
     duskState="dusk";
@@ -151,9 +152,10 @@ async function setDusk(on,persist){
   btnDusk.title=on?"切换白天模式":"切换黄昏模式";
   labelDusk.textContent=on?"白天":"黄昏";
   if(persist)safeSet("licraft-dusk",on?"1":"0");
+  if(announce)sayLive(on?"已切换黄昏模式":"已切换白天模式");
 }
 /* v160: 取消 hover 预载黄昏图，停留读标签不再白下载 */
-btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true));
+btnDusk.addEventListener("click",()=>setDusk(duskState!=="dusk",true,true));
 if(saveData&&root.classList.contains("dusk-pending")){root.classList.remove("dusk-pending");btnDusk.setAttribute("aria-pressed","false");btnDusk.setAttribute("aria-label","黄昏模式未开启，点击切换黄昏");btnDusk.title="切换黄昏模式";labelDusk.textContent="黄昏";syncThemeColor(false)}
 else if(!root.classList.contains("dusk-pending")){btnDusk.setAttribute("aria-pressed","false");btnDusk.setAttribute("aria-label","黄昏模式未开启，点击切换黄昏");btnDusk.title="切换黄昏模式";labelDusk.textContent="黄昏";syncThemeColor(false)}
 if(root.classList.contains("dusk-pending")&&!saveData){
