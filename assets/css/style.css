@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=230") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=231") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1842,3 +1842,20 @@ html{background:#07222e}
    修：摘portal-warp前先加warp-done锁animation:none（终态与portal动画
    终点scale1/opacity1/无位移完全一致，零视觉变化），finish时一并摘掉。 */
 html.warp-done .bg-wrap,html.warp-done .menu-inner,html.warp-done .topbar{animation:none!important}
+
+/* v231 手机端转场结束仍闪（电脑不闪）仔细排查：
+   桌面无以下手机规则，finish同帧在手机叠了四件事：
+   1) #mega-fx display:none->block 整层重建+画布重绘，云/萤火弹出；
+   2) logo-wrap/splash/menu-corner-r 动画全程paused，finish解冻，
+      splash的splash-in被冻在opacity0、解冻换base动画直接弹出；
+   3) topbar visibility:hidden直到finish才visible，整条弹出；
+   4) boot层与状态类同帧拆除（JS已延后800ms）。
+   修：萤火层改opacity淡入保层不重建；动画在boot-leaving即解冻，
+   splash-in在传送门期间播完；topbar随boot-menu-in淡入即visible。
+   终态版式/颜色/时长不变。 */
+@media (max-width:760px){
+ html.intro #mega-fx,html.boot-leaving #mega-fx{display:block!important;opacity:0}
+ #mega-fx{transition:opacity .5s ease}
+ html.intro.boot-leaving .logo-wrap,html.intro.boot-leaving .splash,html.intro.boot-leaving .menu-corner-r{animation-play-state:running}
+}
+html.intro.boot-leaving .topbar{visibility:visible}
