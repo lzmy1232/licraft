@@ -1754,3 +1754,24 @@ html.hero-off:not(.no-motion):not(.still) .logo-wrap{animation-play-state:paused
 
 /* v220 li：项目大卡片不晃 */
 .project-card:hover,.project-card.tilting{transform:none!important}
+
+/* v226 手机开机→主页性能优化：不改显示效果/时长/版式，只停不可见层与合成优化 */
+@media (max-width:760px){
+ .boot,.portal{contain:strict}
+ .portal i,.portal b{will-change:transform,opacity}
+ /* 开机遮罩后不可见的动画暂停，露出主页时恢复 */
+ html.intro .logo-wrap,html.intro .splash,html.intro .menu-corner-r{animation-play-state:paused}
+ /* 光圈扩散 .95s 后 boot 已全透明：隐藏整层，免得全屏 mask 继续参与合成到 2.7s；
+    不支持 @property 的 WebView 也不会残留暗幕（与设计显示一致） */
+ html.boot-leaving .boot{animation:boot-aperture .95s cubic-bezier(.6,0,.2,1) both,boot-hide .01s linear 1s forwards}
+ @keyframes boot-hide{to{visibility:hidden}}
+ /* 云漂移 margin-left 改 transform，等效位移免布局重排 */
+ .boot-cloud.c1{animation:boot-cloud-x1 7s linear both}
+ .boot-cloud.c2{animation:boot-cloud-x2 10s linear both}
+ .boot-cloud.c3{animation:boot-cloud-x3 12s linear both}
+ @keyframes boot-cloud-x1{from{transform:translateX(0)}to{transform:translateX(16vw)}}
+ @keyframes boot-cloud-x2{from{transform:scale(.65) translateX(0)}to{transform:scale(.65) translateX(24.62vw)}}
+ @keyframes boot-cloud-x3{from{transform:scale(.45) translateX(0)}to{transform:scale(.45) translateX(35.56vw)}}
+ /* 点击粒子画布空闲隐藏，有粒子时 JS 显示 */
+ #interact-fx{visibility:hidden}
+}
