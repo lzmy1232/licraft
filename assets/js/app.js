@@ -107,7 +107,7 @@ function cancelDuskLoad(){
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 function syncThemeColor(on){if(themeMeta)themeMeta.setAttribute("content",on?"#2b1a33":"#07222e")} /* theme-color 随黄昏切换 */
 function sayLive(t){var lv=document.getElementById("live-status");if(lv){lv.textContent="";setTimeout(function(){lv.textContent=t},30)}}
-async function setDusk(on,persist,announce){ /* v234 播报由状态机直写，不再轮询猜标签 */
+async function setDusk(on,persist,announce){ /* v235 播报由状态机直写，不再轮询猜标签 */
   const gen=++duskGen; /* 代次：旧 await 不得回滚新一轮加载（黄昏竞态） */
   if(duskState==="loading"){
     /* 加载中再点 = 取消 */
