@@ -1938,3 +1938,5 @@ html:not(.no-motion):not(.still) .inv-slot{transition:transform .45s cubic-bezie
 html:not(.no-motion):not(.still) .inv-slot.tilting{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-3px)!important;transition:box-shadow .35s ease,background .3s ease!important;will-change:transform;z-index:3}
 html:not(.no-motion):not(.still) .inv-icon{transition:transform .4s cubic-bezier(.22,.8,.3,1)}
 @media(hover:hover) and (pointer:fine){html:not(.no-motion):not(.still) .inv-slot:hover .inv-icon{transform:translateY(-2px) scale(1.06)}}
+/* v238 项目图上下蓝边改白（li） */
+.project-shot,.project-shot img{background:#fff!important}
