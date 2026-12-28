@@ -1879,3 +1879,48 @@ html.no-motion #bg-life,html.still #bg-life{display:none}
   #scroll-progress{box-shadow:none!important}
   .float-xp,.float-heart{text-shadow:1px 1px 0 rgba(0,0,0,.7)!important}
 }
+
+/* ===== v217 海云烟叶草在背景里（li：要在背景里不是你这样）=====
+   删假云/绿叶方块/霓虹草/海光线/烟泡精灵。改法：同一张背景图按区域羽化裁切成层，
+   动的是背景图本身的像素（云层缓漂、海面微移波光、烟柱上升、树冠轻晃、草地微摆），
+   层在 .bg-parallax 内与背景图同盒同 cover 定位，随背景一起缩放/昼夜切换。 */
+#bg-life{display:none!important}
+.bg-live{position:absolute;inset:-28px;pointer-events:none;overflow:hidden}
+.bg-live i,.bg-live b{position:absolute;inset:0;display:block;background-size:cover;background-repeat:no-repeat;background-position:58% 55%}
+.bg-live i{background-image:url("../img/pano-day-1920.webp")}
+.bg-live b{background-image:url("../img/pano-dusk-1920.webp");opacity:0;transition:opacity 1.1s ease}
+html.dusk .bg-live b,html.dusk-pending .bg-live b{opacity:1}
+html.dusk-pending .bg-live i{opacity:0}
+/* 云：天空带羽化，整层背景缓漂，图里真云在动 */
+.bg-live-sky{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 26%,transparent 44%);mask-image:linear-gradient(180deg,#000 0,#000 26%,transparent 44%)}
+html:not(.no-motion):not(.still) .bg-live-sky{animation:bg-sky-drift 46s ease-in-out infinite alternate}
+@keyframes bg-sky-drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+/* 海：左下海面羽化，微移+波光呼吸 */
+.bg-live-sea{-webkit-mask-image:linear-gradient(102deg,#000 0,#000 30%,transparent 50%),linear-gradient(180deg,transparent 46%,#000 62%);-webkit-mask-composite:source-in;mask-image:linear-gradient(102deg,#000 0,#000 30%,transparent 50%),linear-gradient(180deg,transparent 46%,#000 62%);mask-composite:intersect}
+html:not(.no-motion):not(.still) .bg-live-sea{animation:bg-sea-move 8s ease-in-out infinite alternate}
+@keyframes bg-sea-move{from{transform:translate(-7px,2px);filter:brightness(1)}to{transform:translate(7px,-2px);filter:brightness(1.09) saturate(1.08)}}
+/* 树叶：两棵树冠椭圆羽化，轻晃 */
+.bg-live-tree{-webkit-mask-image:radial-gradient(17% 24% at 70% 38%,#000 55%,transparent 78%),radial-gradient(13% 22% at 94% 40%,#000 55%,transparent 78%);mask-image:radial-gradient(17% 24% at 70% 38%,#000 55%,transparent 78%),radial-gradient(13% 22% at 94% 40%,#000 55%,transparent 78%);transform-origin:72% 62%}
+html:not(.no-motion):not(.still) .bg-live-tree{animation:bg-tree-sway 7s ease-in-out infinite alternate}
+@keyframes bg-tree-sway{from{transform:rotate(-.35deg) translateX(-2px);filter:brightness(1)}to{transform:rotate(.35deg) translateX(2px);filter:brightness(1.06)}}
+/* 草：右下草地羽化，微摆+光泽 */
+.bg-live-grass{-webkit-mask-image:linear-gradient(84deg,transparent 40%,#000 62%),linear-gradient(180deg,transparent 64%,#000 84%);-webkit-mask-composite:source-in;mask-image:linear-gradient(84deg,transparent 40%,#000 62%),linear-gradient(180deg,transparent 64%,#000 84%);mask-composite:intersect;transform-origin:75% 100%}
+html:not(.no-motion):not(.still) .bg-live-grass{animation:bg-grass-sway 6s ease-in-out infinite alternate}
+@keyframes bg-grass-sway{from{transform:skewX(-.45deg);filter:brightness(1)}to{transform:skewX(.45deg);filter:brightness(1.07)}}
+/* 烟：烟囱烟柱小椭圆羽化，两层错相上升淡出，图里真烟在升 */
+.bg-live-smoke{-webkit-mask-image:radial-gradient(4.5% 13% at 86.4% 31%,#000 45%,transparent 75%);mask-image:radial-gradient(4.5% 13% at 86.4% 31%,#000 45%,transparent 75%);opacity:0}
+html:not(.no-motion):not(.still) .bg-live-smoke{animation:bg-smoke-rise 5.2s linear infinite}
+html:not(.no-motion):not(.still) .bg-live-smoke2{animation-delay:-2.6s}
+@keyframes bg-smoke-rise{0%{transform:translate(0,10px);opacity:0}25%{opacity:.85}70%{opacity:.55}100%{transform:translate(9px,-26px);opacity:0}}
+html.no-motion .bg-live,html.still .bg-live{animation:none!important}
+html.no-motion .bg-live-smoke,html.still .bg-live-smoke{display:none}
+html.hero-off .bg-live{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.bg-live{animation:none!important}.bg-live-smoke{display:none}}
+@media(max-width:760px){
+  .bg-live i,.bg-live b{background-position:30% 55%}
+  .bg-live i{background-image:url("../img/mobile-day-810.webp")}
+  .bg-live b{background-image:url("../img/mobile-dusk-810.webp")}
+  /* 手机减负：只留海/云/烟三层动，树草静止（仍是背景图本身） */
+  .bg-live-tree,.bg-live-grass{animation:none!important}
+}
+@media print{.bg-live{display:none!important}}
