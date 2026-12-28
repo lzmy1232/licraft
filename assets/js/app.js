@@ -39,19 +39,19 @@ function endIntro(){
     requestAnimationFrame(()=>requestAnimationFrame(finish))},2700);
 }
 if(root.classList.contains("intro")){
-  /* 不设 inert：开屏只是视觉动画，首击必须直达按钮 */
+  document.querySelectorAll(".topbar,.menu-btns").forEach(el=>el.setAttribute("inert","")); /* v236 开机期键盘不盲达，endIntro摘除 */
   ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>
     addEventListener(ev,endIntro,{once:true,passive:true}));
   const fill=$("#boot-fill"),pct=$("#boot-pct"),st=$("#boot-status");
   const stages=["生成地形…","加载区块…","点亮海滩…","唤醒世界…"];
-  const t0=performance.now();
+  const t0=window.__licraftBootT0||performance.now();
   let lastV=-1;
   (function tick(now){const k=Math.min(1,(now-t0)/3100) /* v219 开机延长1秒，进度匀速 */;const v=Math.round(k*100);
     if(v!==lastV){lastV=v; /* v228 整数变化才写，少布局绘制，视觉一致 */
     if(fill)fill.style.width=v+"%";if(pct)pct.textContent=v+"%";
     if(st)st.textContent=stages[Math.min(3,Math.floor(k*4))];}
     if(k<1&&root.classList.contains("intro")&&!introEnding)requestAnimationFrame(tick)})(t0);
-  setTimeout(endIntro,3300);
+  setTimeout(endIntro,Math.max(0,3300-(performance.now()-t0)));
 }else{try{sessionStorage.setItem("licraft-intro","1")}catch(e){}}
 
 /* ---- splash：固定定位句，随机一条 ---- */
@@ -64,7 +64,7 @@ const duskImgs=[...document.querySelectorAll(".bg-dusk")];
 let duskState="day"; /* day | loading | dusk */
 function armDuskSources(){
   document.querySelectorAll("source[data-srcset]").forEach(s=>{s.srcset=saveData?s.dataset.srcset.split(",")[0].trim():s.dataset.srcset});
-  duskImgs.forEach(img=>{
+  duskImgs.forEach(img=>{img.style.display="";
     if(saveData){img.removeAttribute("srcset");img.src="assets/img/pano-dusk-1280.webp"}
     else{if(img.dataset.srcset)img.srcset=img.dataset.srcset;if(img.dataset.src)img.src=img.dataset.src}
   });
@@ -107,7 +107,7 @@ function cancelDuskLoad(){
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 function syncThemeColor(on){if(themeMeta)themeMeta.setAttribute("content",on?"#2b1a33":"#07222e")} /* theme-color 随黄昏切换 */
 function sayLive(t){var lv=document.getElementById("live-status");if(lv){lv.textContent="";setTimeout(function(){lv.textContent=t},30)}}
-async function setDusk(on,persist,announce){ /* v235 播报由状态机直写，不再轮询猜标签 */
+async function setDusk(on,persist,announce){ /* v236 播报由状态机直写，不再轮询猜标签 */
   const gen=++duskGen; /* 代次：旧 await 不得回滚新一轮加载（黄昏竞态） */
   if(duskState==="loading"){
     /* 加载中再点 = 取消 */
@@ -454,7 +454,6 @@ window.__licraftReady=true;clearTimeout(window.__licraftWatchdog);root.classList
 (function(){var live=document.getElementById("live-status");if(!live)return;
 function say(t){live.textContent="";setTimeout(function(){live.textContent=t},30)}
 var d=document.getElementById("btn-daynight"),m=document.getElementById("btn-motion");
-if(d)d.addEventListener("click",function(){if(window.__licraftLiveIv)clearInterval(window.__licraftLiveIv);var lab0=document.getElementById("label-daynight");if(lab0&&lab0.textContent==="白天")window.__licraftWasDusk=true;var n=0;var iv=window.__licraftLiveIv=setInterval(function(){n++;var lab=document.getElementById("label-daynight");var tx=lab?lab.textContent:"";if(tx==="白天"&&n>1){window.__licraftWasDusk=true;say("已切换黄昏模式");clearInterval(iv)}else if(tx==="取消"&&n===1){say("黄昏背景加载中")}else if(tx==="黄昏"&&n>2){if(window.__licraftWasDusk)say("已切换白天模式");window.__licraftWasDusk=false;clearInterval(iv)}else if(tx==="重试"){say("黄昏背景加载失败，可点击重试");clearInterval(iv)}else if(n>200){clearInterval(iv)}},100)}); /* v232 点击时捕获黄昏态，默认黄昏切白天也播报且不空轮询20秒 */
 if(m)m.addEventListener("click",function(){if(document.documentElement.classList.contains("still"))return;setTimeout(function(){say("动效设置："+({auto:"自动（当前"+(document.documentElement.classList.contains("no-motion")?"关":"开")+"）",on:"开",off:"关"}[document.documentElement.dataset.motion||"auto"]))},60)});
 })();
 
@@ -486,7 +485,8 @@ function off(){return root.classList.contains('no-motion')||root.classList.conta
 function resize(){var r=header.getBoundingClientRect();var sc=coarseFx?.5:1;
 var w=Math.min(1600,Math.round(r.width*sc)),h=Math.round(r.height*sc);
 if(w===W&&h===H&&flies.length)return; /* v219 尺寸未变不重建，地址栏伸缩不跳 */
-W=cv.width=w;H=cv.height=h;
+var ow=W,oh=H;W=cv.width=w;H=cv.height=h;
+if(flies.length&&ow&&oh){flies.forEach(function(f){f.x*=W/ow;f.y*=H/oh});clouds.forEach(function(c){c.x*=W/ow;c.y*=H/oh});return}
 flies=[];for(var i=0;i<26;i++){var zone=i%3,fx0,fy0;
 if(zone===0){fx0=W*(.02+Math.random()*.21);fy0=H*(.28+Math.random()*.58)}
 else if(zone===1){fx0=W*(.77+Math.random()*.21);fy0=H*(.28+Math.random()*.58)}
@@ -503,7 +503,7 @@ var sc=coarseFx?.5:1;
 clouds.forEach(function(c){c.x+=c.v*dt;if(c.x-c.w>W)c.x=-c.w;var x=c.x,y=c.y;
 ctx.fillRect(x,y,c.w,14*sc);ctx.fillRect(x+18*sc,y-12*sc,c.w*.55,12*sc);ctx.fillRect(x+34*sc,y+14*sc,c.w*.4,10*sc);});
 flies.forEach(function(f){f.p+=dt*f.s;var x=f.x+Math.sin(f.p*1.7)*26*sc,y=f.y+Math.cos(f.p*1.3)*18*sc;
-if(x>W*.27&&x<W*.73&&y>H*.15&&y<H*.65)return;
+if(f.x<W*.5&&f.y<H*.7)x=Math.min(x,W*.25);else if(f.x>=W*.5&&f.y<H*.7)x=Math.max(x,W*.75);else y=Math.max(y,H*.68); /* v236 钳制漂移，萤火不硬消失/不进名字区 */
 var a=(dusk?.62:.3)*(.4+.6*Math.abs(Math.sin(f.p*2.2)));
 ctx.globalAlpha=a;var gs=18*sc;ctx.drawImage(glow,x-gs/2,y-gs/2,gs,gs);
 ctx.globalAlpha=a*.85;ctx.beginPath();ctx.arc(x,y,1.2*sc,0,6.29);ctx.fillStyle='rgba(255,246,210,1)';ctx.fill();});
@@ -527,7 +527,7 @@ var root=document.documentElement;
 function off(){return root.classList.contains('no-motion')||root.classList.contains('still')}
 var cv=document.createElement('canvas');cv.id='interact-fx';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
 var ctx=cv.getContext('2d');if(!ctx)return;var W=0,H=0,parts=[],raf=0,last=0;var coarseFx=matchMedia('(pointer:coarse)').matches;
-function resize(){if(innerWidth===W&&innerHeight===H&&W)return;W=cv.width=innerWidth;H=cv.height=innerHeight} /* v232 地址栏伸缩后粒子坐标不偏移 */
+function resize(){if(innerWidth===W&&innerHeight===H&&W)return;W=innerWidth;H=innerHeight;var rs=coarseFx?.5:1;cv.width=Math.round(W*rs);cv.height=Math.round(H*rs);ctx.setTransform(rs,0,0,rs,0,0)} /* v236 手机粒子画布半分辨率 */ /* v232 地址栏伸缩后粒子坐标不偏移 */
 var rzI;addEventListener('resize',function(){clearTimeout(rzI);rzI=setTimeout(resize,150)},{passive:true});resize();
 var PALETTES={
   creeper:['#6cc349','#3c8527','#b6ff7a','#ffffff'],enderman:['#a64df0','#d8a6ff','#5b2a86','#ffffff'],
@@ -567,7 +567,7 @@ function fireworks(){
   },k*180)})(i);
 }
 /* 成就提示（MC advancement 式） */
-var toast=document.createElement('div');toast.className='mc-toast';toast.setAttribute('aria-live','polite');
+var toast=document.createElement('div');toast.className='mc-toast';toast.setAttribute('aria-live','polite');toast.setAttribute('aria-atomic','true');
 toast.innerHTML='<b>成就达成！</b><span></span>';document.body.appendChild(toast);
 var toastT=0;
 function achieve(text,title){
@@ -578,7 +578,7 @@ function achieve(text,title){
 }
 function floatText(x,y,text,cls){
   if(off()||document.querySelectorAll('.float-xp,.float-heart').length>=12)return;
-  var s=document.createElement('span');s.className=cls||'float-xp';s.textContent=text;
+  var s=document.createElement('span');s.className=cls||'float-xp';s.setAttribute('aria-hidden','true');s.textContent=text;
   s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
   setTimeout(function(){s.remove()},1200);
 }
@@ -600,8 +600,13 @@ function mobOf(el){
 var combo=0,comboT=0,creeperHits=0,logoHits=0,avatarHits=0,seen={};
 function pop(el,cls){if(!el||off())return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);
   clearTimeout(el._popT);el._popT=setTimeout(function(){el.classList.remove(cls)},900)}
+document.addEventListener('dragstart',function(e){e.preventDefault()}); /* v236 原生拖图不劫持挖掘 */
 /* 全站点击：粒子+连击；生物食物专属 */
-document.addEventListener('pointerdown',function(e){
+var tapStart=null;
+document.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'){tapStart={x:e.clientX,y:e.clientY,t:performance.now(),target:e.target};return}handleTap(e)},{passive:true});
+document.addEventListener('pointerup',function(e){if(e.pointerType!=='touch'||!tapStart)return;var dx=e.clientX-tapStart.x,dy=e.clientY-tapStart.y;if(dx*dx+dy*dy<144&&performance.now()-tapStart.t<600)handleTap({clientX:e.clientX,clientY:e.clientY,button:0,target:tapStart.target});tapStart=null},{passive:true});
+document.addEventListener('pointercancel',function(){tapStart=null},{passive:true});
+function handleTap(e){
   if(off()||e.button>0)return;
   var mobEl=e.target.closest&&e.target.closest('.ui-mob');
   var key=mobOf(mobEl);
@@ -623,7 +628,7 @@ document.addEventListener('pointerdown',function(e){
     }
   }
   if(btn){pop(btn,'btn-pop');floatText(e.clientX,e.clientY-26,'+1 XP')}
-},{passive:true});
+}
 /* 按住拖拽 = 挖掘轨迹（不是鼠标视差，背景不动） */
 var dragging=false,lastTrail=0;
 addEventListener('pointerdown',function(e){dragging=e.pointerType!=='touch'&&e.button===0&&e.isPrimary},{passive:true}); /* v219 触摸滚动不喷挖掘粒子 */
@@ -676,11 +681,13 @@ if(menu)menu.addEventListener('dblclick',function(e){
   if(off()||(e.target.closest&&e.target.closest('a,button')))return;
   burst(e.clientX,e.clientY,'gold',46,1.8);achieve('双击烟花！');
 });
-var typed='';
+var typed='',typedT=0;
 addEventListener('keydown',function(e){
-  if(off()||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1)return;
+  if(e.repeat||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1)return;
+  var now=performance.now();if(now-typedT>2500)typed='';typedT=now;
   typed=(typed+e.key.toLowerCase()).slice(-7);
-  if(typed==='licraft'){typed='';fireworks();achieve('输入 licraft，世界为你点亮！')}
+  if(typed==='licraft'){typed='';if(!off())fireworks();achieve('输入 licraft，世界为你点亮！')}
 });
+addEventListener('blur',function(){typed=''});
 window.__licraftInteract={burst:burst,fireworks:fireworks,achieve:achieve};
 })();
