@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=227") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=228") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1809,4 +1809,14 @@ html.hero-off:not(.no-motion):not(.still) .logo-wrap{animation-play-state:paused
  .icon-btn::before,.mc-btn::before{mix-blend-mode:normal;opacity:.12}
  /* 世界区顶部渐变自带透明收尾，mask 冗余，摘掉少一层 */
  .world::before{-webkit-mask-image:none;mask-image:none}
+}
+
+/* v228 黑块审计补修：零视觉变化项 + 还原 world 焦散 mask（v227 误摘） */
+@media (max-width:760px){
+ .world::before{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+ .fx-canvas{display:none!important} /* 手机粒子走 interact-fx，此空层永不绘制 */
+ html.boot-leaving .boot-scene,html.boot-leaving .boot-cloud,
+ html.boot-leaving .boot-sun,html.boot-leaving .boot-shade{animation-play-state:paused}
+ .bg-parallax{transform:translate3d(0,0,0)}
+ .portal i,.portal b{will-change:scale,rotate,opacity}
 }
