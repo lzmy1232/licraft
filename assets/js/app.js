@@ -604,7 +604,21 @@ addEventListener('pointermove',function(e){
   var now=performance.now();if(now-lastTrail<45)return;lastTrail=now;
   burst(e.clientX,e.clientY,'gold',3,.45);
 },{passive:true});
-/* v210 卡片3D倾斜已关（li：大卡片太晃看着晕），卡片保持静止 */
+/* 卡片轻微3D倾斜（li：倾斜一点点就行，不要全关；原±3.5deg太晃，现±1deg，大卡片更稳） */
+if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.inv-slot,.project-card').forEach(function(card){
+    var amp=card.classList.contains('project-card')?1.6:2.4; /* 总摆幅：大卡±0.8deg，小卡±1.2deg */
+    card.addEventListener('pointermove',function(e){
+      if(off())return;
+      var r=card.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--ry',((px-.5)*amp).toFixed(2)+'deg');
+      card.style.setProperty('--rx',((.5-py)*amp).toFixed(2)+'deg');
+      card.classList.add('tilting');
+    },{passive:true});
+    card.addEventListener('pointerleave',function(){card.classList.remove('tilting')},{passive:true});
+  });
+}
 document.addEventListener('click',function(e){
   if(off())return;
   var card=e.target.closest&&e.target.closest('.inv-slot,.p-rows li,.skill-line');
