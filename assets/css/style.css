@@ -1681,7 +1681,7 @@ html.no-motion .menu-corner-r,html.still .menu-corner-r{animation:none}
 @media(prefers-reduced-motion:reduce){.ui-mob{transition:none}.mc-btn:hover .ui-mob,.slot:hover .ui-mob{transform:none}}
 
 /* v206 村民猪换狐狸蜜蜂猫狼 */
-.mob-fox{box-shadow:0 3px 10px rgba(232,116,36,.55),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
-.mob-bee{box-shadow:0 3px 10px rgba(250,198,52,.6),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
-.mob-cat{box-shadow:0 3px 10px rgba(244,166,88,.55),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
-.mob-wolf{box-shadow:0 3px 10px rgba(148,154,162,.55),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
+.food-honey{box-shadow:0 3px 10px rgba(245,176,65,.65),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
+.food-carrot{box-shadow:0 3px 10px rgba(244,124,32,.6),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
+.food-cake{box-shadow:0 3px 10px rgba(244,114,182,.5),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
+.food-apple{box-shadow:0 3px 10px rgba(220,38,38,.55),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 6px rgba(0,0,0,.3)}
