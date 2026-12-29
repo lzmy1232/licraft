@@ -1,5 +1,5 @@
 /* LiCraft 第四轮：全景构图/Ore分级/性能储备；纹理程序自绘，无原版贴图 */
-@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=236") format("woff2");font-display:swap}
+@font-face{font-family:"Fusion Pixel";src:url("../fonts/fusion-pixel.woff2?v=240") format("woff2");font-display:swap}
 :root{
   color-scheme:dark;
   --ink:#f4f9fb;--ink-dim:rgba(244,249,251,.94);--ink-faint:rgba(244,249,251,.82);
@@ -1973,3 +1973,60 @@ html:not(.no-motion):not(.still) .inv-icon{transition:transform .42s cubic-bezie
 @keyframes resume-load{to{width:100%}}
 html.resume-leaving .menu-inner,html.resume-leaving .world{transition:transform .5s cubic-bezier(.22,.8,.3,1),opacity .5s ease;transform:scale(.985);opacity:.75}
 @media(prefers-reduced-motion:reduce){.resume-warp{display:none}}
+
+/* v240 100倍优化层（6路审计落地，只追加不推翻v239基准）：
+   动效token、退出快于进入、扫光/飘字/进度条改合成器、整页焦散改transform、
+   黄昏去filter过渡、手机transition收缩、对比度余量、触屏按下反馈。 */
+:root{--dur-press:120ms;--dur-fast:160ms;--dur-med:240ms;--dur-slow:420ms;--ease-out:cubic-bezier(.22,.8,.3,1);--ease-in:cubic-bezier(.5,0,.75,0);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+html{touch-action:manipulation}
+/* 整页焦散：background-position逐帧重绘 -> transform合成位移（桌面，手机本已停动画） */
+@media screen and (min-width:761px){
+  .world::before{inset:-180px!important;will-change:transform}
+  html:not(.no-motion):not(.still) .world::before{animation:caustics-drift 16s ease-in-out infinite alternate!important}
+  @keyframes caustics-drift{from{transform:translate3d(-70px,-35px,0)}to{transform:translate3d(70px,45px,0)}}
+}
+/* 黄昏：只留opacity交叉淡化，去全屏filter/渐变重绘，终态不变 */
+.bg-img{transition:opacity 1.4s ease!important}
+html:not(.dusk) .bg-img{transition-duration:.9s!important}
+.menu-overlay{transition:none!important}
+/* 扫光 left -> transform（按钮/技能卡/木牌） */
+.mc-btn::after{left:0!important;transform:translateX(-170%) skewX(-20deg)}
+html:not(.no-motion):not(.still) .mc-btn:hover::after{animation:btn-shine-x .7s var(--ease-out)}
+@keyframes btn-shine-x{to{transform:translateX(280%) skewX(-20deg)}}
+.inv-slot::after,.skill-line::after{left:0!important;transform:translateX(-170%) skewX(-18deg)}
+html:not(.no-motion):not(.still) .inv-slot::after,html:not(.no-motion):not(.still) .skill-line::after{transition:transform .55s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){html:not(.no-motion):not(.still) .inv-slot:hover::after,html:not(.no-motion):not(.still) .skill-line:hover::after{left:0!important;transform:translateX(260%) skewX(-18deg)}}
+/* 飘字 margin-top -> transform */
+@keyframes float-up{0%{opacity:0;transform:translate(-50%,calc(-50% + 6px))}18%{opacity:1}100%{opacity:0;transform:translate(-50%,calc(-50% - 52px))}}
+/* 简历进度 width -> scaleX */
+.resume-warp-bar i{width:100%!important;transform:scaleX(0);transform-origin:left}
+.resume-warp.on .resume-warp-bar i{animation:resume-load-x .62s var(--ease-out) forwards}
+@keyframes resume-load-x{to{transform:scaleX(1)}}
+@media(max-width:760px){html.resume-leaving .world{transform:none!important;transition:opacity .5s ease!important}}
+/* toast/HUD 退出快于进入 */
+.mc-toast{transition:transform .18s var(--ease-in),opacity .16s ease}
+.mc-toast.show{transition:transform .28s var(--ease-spring),opacity .2s ease}
+/* 技能卡 hover 进240出160，离开不拖泥 */
+html:not(.no-motion):not(.still) .inv-slot,html:not(.no-motion):not(.still) .skill-line{transition:transform var(--dur-fast) var(--ease-in),box-shadow .2s ease,background .2s ease,border-color .2s ease}
+@media(hover:hover) and (pointer:fine){html:not(.no-motion):not(.still) .inv-slot:hover,html:not(.no-motion):not(.still) .skill-line:hover{transition-duration:var(--dur-med),.25s,.25s,.25s}}
+/* avatar-bob暂停条件修正：头像在下半页，hero离屏时正可见，不该暂停 */
+html.hero-off:not(.no-motion):not(.still) .avatar-slot{animation-play-state:running!important}
+/* 对比度余量：左下小字底加深、联系主按钮/档案标签加深一档 */
+.menu-corner-l{background:rgba(10,24,14,.72)!important}
+.sign-btn-main{background:#357a22!important}
+/* 触屏按下反馈 */
+@media(hover:none){.inv-slot:active,.skill-line:active,.p-rows li:active{transform:translateY(1px) scale(.99)!important;transition:transform var(--dur-press) ease!important}}
+/* 手机transition收缩：只动transform/opacity，终态瞬时到达 */
+@media(max-width:760px),(pointer:coarse){
+  .mc-btn,.ui-mob,.p-rows li{transition:transform var(--dur-fast) ease,opacity var(--dur-fast) ease!important}
+  .gui .eyebrow,.gui .gui-title,.sign-wrap .eyebrow{will-change:auto!important}
+}
+/* 链接下划线生长（原点感知） */
+.text-link,.chest-links a{position:relative;text-decoration:none}
+.text-link::after,.chest-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--dur-fast) var(--ease-out)}
+@media(hover:hover){.text-link:hover::after,.chest-links a:hover::after{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.world::before{animation:none!important}}
+
+.boot-scene{background-image:url("../img/boot-768.webp")!important}
+
+.boot-bar i{width:100%!important;clip-path:inset(0 100% 0 0)}
